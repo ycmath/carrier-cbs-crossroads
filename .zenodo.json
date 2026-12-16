@@ -1,0 +1,174 @@
+{
+  "upload_type": "software",
+  "title": "Algebraic Bridges and Scoped Separations Between Odd-Carrier Operator Hierarchies and Coffee Bean Systems (Companion Release 26)",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Yang, Won Chul",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0004-6447-2688"
+    }
+  ],
+  "description": "Companion Release 26 (v1.0.0, 2026-12-16) of the Dual-Rail Carrier Program (ycmath/carrier-cbs-crossroads), continuing the cross-domain synthesis of the Joint Bridge Note (10.5281/zenodo.25184326) across Dual-Rail Carrier Releases 14-21 (building on Release 13 and extending through Release 21 v1.0.1, 10.5281/zenodo.25284190; concept 10.5281/zenodo.25221839) and Coffee Bean Systems (CBS-4, CBS-7, CBS-8 at 10.5281/zenodo.25284779, and cbs-lean v1.5.0 at 10.5281/zenodo.25284657). Releases 22-24 and the planned Companion Release 25 slot lie outside the core surveyed scope and are noted for future extension, with a single direct comparison to Release 24 Proposition 3.3. Establishes three crossroads with explicit separation walls and the Homonym Firewall (keeping D_n(k), (n, k) <-> O_{k,n} as restrictions to R^n, |L(n, k)|, fiber_n(k), |O_{k,n}|, M(n, k), and M'(n, k) strictly distinct): (A) Universal rooted-tree LCA semiring factorization (Theorem A1) with four specializations; unconditional uniqueness of the floor-preserving s-rail scaling from (D)+(U) alone and exact CancelAmp identity (Theorem A2'); commutative action characterization (a commutative unital semiring S admits an action iff a unital semiring homomorphism to R_{>=0} exists; some non-zerosumfree semirings admit actions, witnessed by R_{>=0} x Z), universal nonnegative inequality K(x,x)K(y,y) >= K(x,y)K(y,x) restricting ancestor-factored realizations of rho^{d_T} to rho in [0, 1] on every nontrivial tree, and Horner subtree-exclusion lift for all rho > 0 (Theorem A3); full endomorphism semiring characterization End(A_f^{(s)}) via admissible triples (M, eps, T), solving former Open Problem 6.3, including fiber count 1 + 2^{s - |C(M)|}, M_n(R_{>=0}) and B x M_2(R_{>=0}) obstructions, and strict dimension hierarchy S_n acts iff n | s (Theorem A3+); plus tree-class incomparability of GTree vs TD_L subsetneq G_L subsetneq N_L (Proposition A4). (B) Generic Galois adjunction and lower-unitriangular transport remark (Remark B0, retiring unrestricted Wall 3 without claiming a domain bridge), four-pillar Scoped Separation Theorem B1 upgraded to uniform all D >= 3 fibers P_D^{-1}(1) = {2, ..., D + 1} and P_D^{-1}(2) = {D + 2} (Theorem B1(i)+), and maximal simultaneous-adjunction subsystem Theorem B2 (B+) uniquely isolating the Reed-Muller degree flag {F_0, ..., F_{q+1}} with f(F_r) = N_D(r) and g(x) = F_{b(x)}. (C) Graded slot-generating partition polynomial Z_{k,n}(z), EKR block vs gap-slot caps, three-way diffuse decomposition, optimal compressed exact guards, and exact total named-predicate optimum P_min = n - 1 (b = 1) and n + C(b, 2) (b >= 2) (Theorems C1 and C1(iv)+); coprimality gcd(M'(n, k), n A(k, n-1)) = 1 crediting Release 21 v1.0.1 Theorem 4.2 (Wall 4A); for odd primes, canonical direct-sum splitting H^2(C_p^N; F_p) = ker(comm) (+) ker(pow_p), universal isotropy bound rk_p rho(G) >= q for nondegenerate connecting commutator on C_p^{2q}, r_min([c]) = (1/2) rk(comm(c)) for pow_p(c) = 0, and general mixed-class rank formula r_min^{(m)}(omega, ell) = t - 1_{m=1, ell != 0, ell(R_omega) = 0} with minimum action rank t and action-rank rigidity {t, ..., min(N, r_* + 1)} alongside the p = 2 exception (Theorems C2 and C2+, Wall 4B); universal group completion Gr(A_f^{(s)}) = (R^s, +) forcing triviality into finite or bounded-exponent groups (Proposition C3); and exact variable-width homomorphism criterion (k_{i-1} | k_i or k_i = 1) upgraded to block-divisible and mixed Bockstein identities, arbitrary-width defect recurrence D_{i+1}, maximal additive subgroup L_K, exact additive-pair probability, universal Bockstein identity, and max h_K, solving former Open Problem 6.4 (Theorems C4 and C4+). Preserves Wall 1 (strictly distinguishing three 2-adic objects: (1) the CBS2 Kummer 2-adic valuation, (2) Haruna's external CSS-code Bockstein obstruction, distinguished from carrier connecting maps in Release 10, and (3) the carrier's internal split-positive 2-adic tower delta_m(e_m) = eta in Release 12) and Wall 2 (strictly separated domain definitions; zero carrier vocabulary in pure CBS code and statements). Claim ceiling: published baseline anchors retain their published status; every new theorem, counterexample, and separation result is proved analytically and supported by finite pure-stdlib Python checks (exact int and fractions.Fraction arithmetic for all algebraic and combinatorial checks in both verifiers; IEEE 754 float for the A1.2 tropical comparison and Maslov log-sum-exp sandwich check, whose reported max errors 0.005126, 0.0, 0.0 are rounded to 6 decimal places), covering 199,808 C1 compressed-guard evaluations, 31,419 C2 connecting-cocycle checks (29,004 exhaustive + 2,415 structured-sample), 406 C4 width vectors, 137,277 C4 integer coboundary pairs, 1,024 semimodule axiom checks, and 11,163 and 2,867 Galois adjunction checks in the baseline suite, plus 348 C4+ width vectors (928,139 ordered pairs, 597,152 additive), 889 exhaustive C2+ classes constructed (7,017 exhaustive + 283,002 structured-sample pair checks), 205,735 C1(iv)+ optimal-guard R^n evaluations (61 exact set-cover checks), 5/41/1,241 A3+ binary triples, and 417,199 B2 q = 3 subspaces (24,307 chain positions) in the companion extension suite. None of the new crossroad theorems is machine-checked in Lean 4 yet (pending Lean 4 formalization). Dual-licensed: Apache-2.0 for Python code and JSON data (LICENSE); CC BY 4.0 for manuscript and prose (LICENSE-text).",
+  "license": "apache-2.0",
+  "notes": "Dual-licensed: Python verification code, release gate, and frozen JSON data (src/, data/, verification/) are licensed under Apache-2.0 (LICENSE); the companion manuscript and expository prose (paper/, README.md) are licensed under CC BY 4.0 (LICENSE-text). All algebraic and combinatorial finite checks in src/verify_l5_crossroads_v2.py use exact pure-stdlib int and fractions.Fraction arithmetic; the A1.2 tropical comparison and Maslov log-sum-exp sandwich check use IEEE 754 float (with reported max errors 0.005126, 0.0, 0.0 rounded to 6 decimal places). All checks in src/verify_l5_extensions.py use exact int and fractions.Fraction arithmetic exclusively, while keeping data/l5_crossroads_v2_verification.json byte-identical. Only the two verification scripts in src/ write replay JSON to the OS temporary directory by default. All new results in Release 26 are proved analytically and supported by finite Python checks; none of the new crossroad theorems is machine-checked in Lean 4 yet (pending Lean 4 formalization). Companion Release 25 (odd-carrier-cover-ratios-ext, DOI pending) occupies the preceding slot in the Dual-Rail Carrier Program. The separate Memory paper (10.5281/zenodo.22071007) is referenced read-only and is not revised by this release.",
+  "keywords": [
+    "dual-rail carrier",
+    "odd flat carriers",
+    "coffee bean systems",
+    "nested multichains",
+    "Macaulay's theorem",
+    "semiring factorization",
+    "Galois connection",
+    "group cohomology",
+    "Heisenberg-Weyl group",
+    "exact verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25184326",
+      "relation": "continues",
+      "resource_type": "publication-workingpaper",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21887403",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22069704",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24722511",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24722581",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25030085",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25030131",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25030209",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179277",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25179276",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25284190",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25221839",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25226088",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25265366",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25265560",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23373846",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25046132",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25182279",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25182657",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25220714",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25284779",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25284778",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25284657",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22070763",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

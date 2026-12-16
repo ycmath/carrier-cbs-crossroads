@@ -1,0 +1,234 @@
+cff-version: 1.2.0
+type: software
+message: "If you use the Python verification code or JSON data (Apache-2.0) or the companion manuscript and prose (CC BY 4.0), please cite this release as below."
+title: "Algebraic Bridges and Scoped Separations Between Odd-Carrier Operator Hierarchies and Coffee Bean Systems"
+authors:
+  - family-names: Yang
+    given-names: Won Chul
+    orcid: "https://orcid.org/0009-0004-6447-2688"
+    email: wcy0969@gmail.com
+    affiliation: Independent Researcher
+version: 1.0.0
+date-released: 2026-12-16
+repository-code: "https://github.com/ycmath/carrier-cbs-crossroads"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - "dual-rail carrier"
+  - "odd flat carriers"
+  - "coffee bean systems"
+  - "nested multichains"
+  - "Macaulay's theorem"
+  - "semiring factorization"
+  - "Galois connection"
+  - "group cohomology"
+  - "Heisenberg-Weyl group"
+  - "exact verification"
+references:
+  - type: generic
+    title: "Structural Bridges Between Four-Valued Lattice Circuits, Weighted Poset Odometers, and Exact Tree-Kernel Streaming"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25184326
+  - type: software
+    title: "Clone Counting on Flat Carriers: Corrections and the Per-Signature Theory"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.21887403
+    repository-code: "https://github.com/ycmath/flat-clone-counting-corrected"
+    notes: "Dual-Rail Carrier Program, Companion Release 13 (Zenodo concept DOI)"
+  - type: software
+    title: "The One-Hot Law and the Assembly Dichotomy on Odd Flat Carriers"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.22069704
+    repository-code: "https://github.com/ycmath/onehot-assembly-dichotomy"
+    notes: "Dual-Rail Carrier Program, Companion Release 14 (Zenodo concept DOI)"
+  - type: software
+    title: "From the Twisted Carry Defect to the Weyl-Clifford Operator Atlas: Central-Extension Realization, F4 Graeco-Latin Interleaving, and Epistemic Dual-Rail Holography"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.24722511
+    repository-code: "https://github.com/ycmath/dual-rail-weyl-clifford-atlas"
+    notes: "Dual-Rail Carrier Program, Companion Release 15 (Zenodo concept DOI)"
+  - type: software
+    title: "Native Phase-Polynomial Execution, Optimal Deep Boundary Identification, and the Single-Hadamard Mixing Dichotomy on the Flat Weyl Operator Chart"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.24722581
+    repository-code: "https://github.com/ycmath/weyl-chart-boundary-identification"
+    notes: "Dual-Rail Carrier Program, Companion Release 16 (Zenodo concept DOI)"
+  - type: software
+    title: "Multi-Seam Weyl-Chart Minimax Complexity, Symplectic Bruhat Stratification, and Tied-Library Nonlocal Gauge Collapse"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25030085
+    repository-code: "https://github.com/ycmath/weyl-chart-multiseam-gauges"
+    notes: "Dual-Rail Carrier Program, Companion Release 17 (Zenodo concept DOI)"
+  - type: software
+    title: "Epistemic Dual-Rail Holographic Space Programming for Degree-Growing Hierarchical Circuits: Mixed-Difference LCA Recovery and Noisy Physical Sample Complexity"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25030131
+    repository-code: "https://github.com/ycmath/edroh-hierarchical-tree-programming"
+    notes: "Dual-Rail Carrier Program, Companion Release 18 (Zenodo concept DOI)"
+  - type: software
+    title: "Odd-Prime Heisenberg-Weyl Operator Atlases, Multi-Evidence s-Rail Holography, and Covering-Free Self-Addressing Demodulation"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25030209
+    repository-code: "https://github.com/ycmath/odd-prime-srail-edroh-atlas"
+    notes: "Dual-Rail Carrier Program, Companion Release 19 (Zenodo concept DOI)"
+  - type: software
+    title: "All-Strata Assembly on Odd Flat Carriers: Direct Constant-Free Normal Forms, Covering-Graph Counts, and the Diffuse Ratio"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.0"
+    year: 2026
+    doi: 10.5281/zenodo.25179277
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25179276
+        description: "Zenodo Concept DOI (all versions of Release 20)"
+    repository-code: "https://github.com/ycmath/odd-carrier-all-strata-assembly"
+  - type: software
+    title: "Non-Integrality of Odd Flat Carrier Cover Ratios: Exact Arity Closures, Quotient-Modulus Certificates, and Proth-Prime Shift Families (Release 21)"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.1"
+    year: 2026
+    doi: 10.5281/zenodo.25284190
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25221839
+        description: "Zenodo Concept DOI (all versions of Release 21)"
+    repository-code: "https://github.com/ycmath/odd-carrier-cover-ratios"
+  - type: software
+    title: "ycmath/gapb-adaptivity-price: Two-Gate Adaptivity Surcharge and Dual Resource Loci of Contradiction"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "0.4.0"
+    year: 2026
+    doi: 10.5281/zenodo.25226088
+    repository-code: "https://github.com/ycmath/gapb-adaptivity-price"
+    notes: "Dual-Rail Carrier Program, Companion Release 22 (Zenodo concept DOI)"
+  - type: software
+    title: "Cubic Weyl-Chart Compilation and Collision Defect in Dual-Rail Operator Holography"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.1"
+    year: 2026
+    doi: 10.5281/zenodo.25265366
+    repository-code: "https://github.com/ycmath/cubic-weyl-dual-rail-defect"
+    notes: "Dual-Rail Carrier Program, Companion Release 23 (Zenodo concept DOI)"
+  - type: software
+    title: "Exact Clone Counting on Odd Flat Carriers and the Covering One-Hot Law"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.1"
+    year: 2026
+    doi: 10.5281/zenodo.25265560
+    repository-code: "https://github.com/ycmath/odd-flat-clone-counting"
+    notes: "Dual-Rail Carrier Program, Companion Release 24 (Zenodo concept DOI)"
+  - type: generic
+    title: "A Macaulay-Type Lower Bound for Nested Multichains and Lecture Hall Polytopes"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.23373846
+  - type: generic
+    title: "Corrigendum to A Macaulay-Type Lower Bound for Nested Multichains and Lecture Hall Polytopes"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25046132
+  - type: generic
+    title: "Tail-Dominated Trees, Threshold Growth, and Extremal Shadow Bounds"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25182279
+  - type: generic
+    title: "Artinian Hyperplane Restriction, Box Minimization, and Characteristic Thresholds"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25182657
+  - type: generic
+    title: "Sharp Excess Constants, Exact Linear Cutoffs, and Boundary Laws for Nested Multichain Systems"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    year: 2026
+    doi: 10.5281/zenodo.25220714
+  - type: generic
+    title: "Slope Spectra, Higher-Dimensional Second-Order Excess, and Mixed-Word Laws for Nested Multichain Systems"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "1.0.0"
+    year: 2026
+    doi: 10.5281/zenodo.25284779
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25284778
+        description: "Zenodo Concept DOI (all versions of CBS-8)"
+  - type: software
+    title: "ycmath/cbs-lean: v1.5.0 -- Exact slope/intercept structure theory and mixed-word equivalence"
+    authors:
+      - family-names: Yang
+        given-names: Won Chul
+        orcid: "https://orcid.org/0009-0004-6447-2688"
+    version: "v1.5.0"
+    year: 2026
+    doi: 10.5281/zenodo.25284657
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.22070763
+        description: "Zenodo Concept DOI (all versions of cbs-lean)"
+    repository-code: "https://github.com/ycmath/cbs-lean"

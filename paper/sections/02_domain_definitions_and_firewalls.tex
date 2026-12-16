@@ -1,0 +1,132 @@
+\FloatBarrier
+\section{Domain Definitions, Separation Walls, and Homonym Firewall}\label{sec:domains}
+
+Write $[n] := \{1, \dots, n\}$ for a positive integer $n$, and $\NN_{>0} := \{1, 2, \dots\}$. Following Wall~2, Sections~\ref{subsec:domain-one} and~\ref{subsec:domain-two} record the primitives of the two programs in isolation prior to any cross-domain theorem. Section~\ref{subsec:walls-homonyms} records the permanent separation walls and the homonym firewall.
+
+\subsection{Domain I. Odd-carrier operator hierarchies}\label{subsec:domain-one}
+
+\paragraph{Hierarchical monomial tree circuits.}
+Following Release~18~\cite{Yang2026R18}, a \emph{general monomial tree} (\texttt{GTree}) is an unordered rooted tree $T$ with leaf set $\{0, \dots, n - 1\}$ in which every internal node $v \in \intr(T)$ has fan-in at least $2$ and carries a nonzero real weight $\theta_v \in \RR \setminus \{0\}$. A \emph{binary monomial tree} (\texttt{BTree}) is the special case in which every internal node has fan-in $2$. Write $S_v \subseteq \{0, \dots, n - 1\}$ for the set of leaves descending from $v$. The tree evaluates the Boolean-input polynomial
+\begin{equation}\label{eq:tree-eval}
+f(x) := \sum_{v \in \intr(T)} \theta_v \prod_{j \in S_v} x_j \qquad \bigl(x \in \{0, 1\}^n\bigr).
+\end{equation}
+For distinct leaves $i, j$, let $\Delta_{ij} f := f(\onev) - f(\onev - e_i) - f(\onev - e_j) + f(\onev - e_i - e_j)$, where $\onev = (1, \dots, 1)$ and $e_i$ is the $i$-th standard basis vector. Because $\{i, j\} \subseteq S_v$ holds if and only if $v \preceq \lca(i, j)$ in the ancestor order rooted at the root $\emptyset$, the mixed difference equals the signed root-to-LCA sum $h^{(p)}(i, j) := \sum_{u \preceq \lca(i, j)} \theta_u$. Splitting $\theta_u = \theta_u^+ - \theta_u^-$ with $\theta_u^\pm := \max(\pm \theta_u, 0)$ yields the nonnegative support rail $h^{(s)}(i, j) := \sum_{u \preceq \lca(i, j)} \lvert \theta_u \rvert$ and the epistemic conflict defect
+\begin{equation}\label{eq:edroh-defect2}
+\Delta_2^{\mathrm{EDROH}}(i, j) := h^{(s)}(i, j) - \bigl\lvert h^{(p)}(i, j) \bigr\rvert = 2 \min\bigl(M_+(\lca(i, j)),\, M_-(\lca(i, j))\bigr),
+\end{equation}
+where $M_\pm(w) := \sum_{u \preceq w} \theta_u^\pm$. On \texttt{BTree}, $h^{(s)}$ obeys strict three-point ultrametricity (the sorted triple of pairwise values takes the form $(a, a, b)$ with $a < b$). On \texttt{GTree}, it obeys weak three-point ultrametricity ($a \le b$).
+
+\paragraph{The \texorpdfstring{$s$}{s}-rail idempotent-floor summary monoid.}
+Following Releases~15 and~19~\cite{Yang2026R15,Yang2026R19}, fix $s \ge 1$ and a positive floor $f > 0$. Set $\smon := \{0_s\} \cup I$, where $0_s = (0, \dots, 0) \in \RR^s$ is the unresolved element (\texttt{UNK}) and $I := [f, \infty)^s = \{\sfK(m) : m \in \RR_{\ge 0}^s\}$ with $\sfK(m) := m + f \onev_s$ is the set of admitted states. Equip $\smon$ with the commutative associative binary operation
+\begin{equation}\label{eq:srail-op}
+u \sstar v :=
+\begin{cases}
+v & \text{if } u = 0_s, \\
+u & \text{if } v = 0_s, \\
+u + v - f \onev_s & \text{if } u, v \in I.
+\end{cases}
+\end{equation}
+In $(\smon, \sstar, 0_s)$, the element $0_s$ is the monoid identity, $I$ is a semigroup ideal, and $0_R := \sfK(0) = f \onev_s \neq 0_s$ is the identity element of the admitted submonoid $I$, satisfying $0_R \sstar 0_R = 0_R$. The \emph{decoded mass map} $\mu : \smon \to \RR_{\ge 0}^s$ defined by $\mu(0_s) := 0$ and $\mu(\sfK(m)) := m$ obeys $\mu(u \sstar v) = \mu(u) + \mu(v)$ for all $u, v \in \smon$. The \emph{floor-adjusted defect} is $\Delta_f^{(s)}(u) := \sum_{r=1}^s \mu_r(u) - \max_{1 \le r \le s} \mu_r(u)$, which reduces at $s = 2$ to $\Delta_f^{(2)}(\sfK(m_1, m_2)) = \min(m_1, m_2)$.
+
+\paragraph{Reed--Muller shift peeling on the flat Weyl chart.}
+Following Release~16~\cite{Yang2026R16} and~\cite{MacWilliamsSloane1977}, let $\RM(t, q)$ denote the binary Reed--Muller code of order $t \ge 0$ in $q \ge 1$ variables, of dimension $D_{t, q} := \sum_{\ell=0}^{t} \binom{q}{\ell}$ over $\FF_2$ (setting $D_{-1, q} := 0$ and $\binom{q}{\ell} = 0$ for $\ell > q$). An unknown library represented as an ordered indexed tuple $((a_1, P_1), \dots, (a_m, P_m)) \in (\FF_2^q \times \RM(t, q))^m$ is probed on gate words $w_1, \dots, w_k$ with $\FF_2$-valued parity incidence matrix $B \in \FF_2^{k \times m}$. Each generator acts by $U_{(a, P)} \lvert x \rangle = (-1)^{P(x)} \lvert x \oplus a \rangle$, and each shift $T_a(P)(x) := P(x \oplus a)$ satisfies $T_a^2 = \id$ and $(T_a - I)^2 = 0$, preserves $\RM(d, q)$, and fixes top-degree algebraic normal form (ANF) coefficients. Write $\mathcal{M}_{\mathrm{ANF}}$ for the $\FF_2$-linear Boolean M\"obius transform mapping truth tables to ANF coefficients ($\mathcal{M}_{\mathrm{ANF}}^2 = \id$). Once the shifts $a_j$ are recovered, full column rank $\rk_{\FF_2}(B) = m$ gives exact top-down degree-peeling identifiability ($\mathrm{RM}\text{-}\mathrm{peel}$) in $Q = m(q + D_{t, q})$ binary queries. When $\ker_{\FF_2}(B) \neq \{0\}$, adding a constant vector $c \in \ker_{\FF_2}(B)$ to $(P_1, \dots, P_m)$ acts freely on the library space and preserves all observations, so every observation fiber is a disjoint union of free gauge orbits of size $2^{\dim \ker B}$.
+
+\paragraph{Odd flat carriers, covering graphs, and Heisenberg--Weyl atlases.}
+Following Releases~13, 14, 19, 20, and~21~\cite{Yang2026R13,Yang2026R14,Yang2026R19,Yang2026R20,Yang2026R21}, for $k \ge 1$ the \emph{odd flat carrier} $M_k$ has $2k + 3$ elements consisting of bounds $\bot, \top$, a fixed atom $e$, and $2k$ paired atoms $A := \{a_j^+, a_j^-\}_{j=1}^k$, with atom set $R := A \cup \{e\}$ of size $2k + 1$. The order-two involution $P$ swaps $a_j^+$ with $a_j^-$ and fixes $\bot, e, \top$. Distinct elements of $R$ meet at $\bot$ and join at $\top$. Let $\CloneTerm(n)$ be the constant-free $n$-ary clone generated by $\{\wedge, \vee, P\}$, let $O_{k, n} := \{t|_{R^n} : t \in \CloneTerm(n),\ t(R^n) \subseteq R\}$ be the set of restrictions to $R^n$ of its $R$-preserving operations~\cite[Definition~2.1]{Yang2026R20}, and let $\Gamma := C_2^k \rtimes S_k$ be the symmetry group permuting the $k$ pairs and flipping individual pairs. A tuple $x \in R^n$ has $e$-block $B(x) := \{i \in [n] : x_i = e\}$. It is a \emph{proper gap} if $B(x) \in \Pstar(n) := 2^{[n]} \setminus \{\emptyset, [n]\}$, and its $\Gamma$-orbit $g = (B, \pi)$ is determined by $B$ together with its pairwise $(S, C, X)$-signature $\pi$ (same atom, conjugate atom, or distinct pair) on $C := [n] \setminus B$. With $S(m, b)$ denoting Stirling numbers of the second kind, the number of $\Gamma$-orbits on $m \ge 1$ non-fixed coordinates and the odd-carrier block factor are
+\begin{equation}\label{eq:rkm-akm}
+r_k(m) := \sum_{b=1}^{\min(k, m)} S(m, b)\, 2^{m - b},
+\qquad
+A(k, m) := \prod_{b=1}^{\min(k, m)} (2b + 1)^{S(m, b)\, 2^{m - b}}.
+\end{equation}
+For $n \ge 3$, the \emph{covering graph} $\Cover_n$ has vertex set $\Pstar(n)$ and edges joining distinct blocks $B_1, B_2$ whenever $B_1 \cup B_2 = [n]$. Assign block weights $w_{k, n}(B) := A(k, n - \lvert B \rvert) - 1$ and write $e_{(k)} := A(k, n - 1)$. Letting $F(k, n)$ count the admissible even-base routing profiles on $A^n$, Release~20~\cite[Theorems~4.7 and~5.2]{Yang2026R20} establishes $\lvert O_{k, n} \rvert = F(k, n)\,\fib_n(k)$ with
+\begin{equation}\label{eq:fiber-dnk}
+\fib_n(k) = Z_{\Cover_n}(w_{k, n}) = e_{(k)}^{n - 1}\bigl(e_{(k)}\, d_{\mathrm{inact}}(n, k) + 2n\, d_{\mathrm{act}}(n, k)\bigr),
+\end{equation}
+where $d_{\mathrm{inact}}(n, k)$ and $d_{\mathrm{act}}(n, k)$ are the inactive and active diffuse factors over complements $X \subseteq [n]$ with $2 \le \lvert X \rvert \le n - 2$ (equal to $1$ at $n = 3$). Defining the layer count $\lvert L(n, k) \rvert := e_{(k)}^{n - 1}(e_{(k)} + 2n)$, the unreduced modulus $M(n, k) := e_{(k)} + 2n$, and the reduced modulus $M'(n, k) := M(n, k)/\gcd(e_{(k)}, n)$, the \emph{diffuse cover ratio} is $D_n(k) := \fib_n(k) / \lvert L(n, k) \rvert \in \QQ$, and $D_n(k) \in \ZZ$ holds if and only if $M'(n, k)$ divides the diffuse discrepancy $\Delta_{\mathrm{diff}}(n, k) := d_{\mathrm{inact}}(n, k) - d_{\mathrm{act}}(n, k)$~\cite[Lemma~2.1]{Yang2026R21}.
+
+To guard orbits inside $\CloneTerm(n)$, Release~19~\cite[Section~5]{Yang2026R19} defines the unary indicator $\nu(z) := z \vee Pz$, the asymmetric binary gates
+\begin{equation}\label{eq:r19-beta}
+\beta(z, w) := \bigl((z \wedge Pz) \vee w\bigr) \wedge \bigl((z \wedge Pz) \vee Pw\bigr),
+\qquad
+\bar\beta(z, w) := \bigl(w \wedge \nu(z)\bigr) \vee \bigl(Pw \wedge \nu(z)\bigr),
+\end{equation}
+and the pairwise detectors $D_S(u, v) := (u \wedge v) \vee (Pu \wedge Pv)$, $D_C(u, v) := (u \wedge Pv) \vee (Pu \wedge v)$, and $D_X(u, v) := (u \vee v) \wedge (u \vee Pv) \wedge (Pu \vee v) \wedge (Pu \vee Pv)$. For example, the binary term $t(x, y) := x \wedge (\nu(y) \vee \beta(y, x)) \in \CloneTerm(2)$ agrees with the first projection on every pair $(x, y) \in R^2$ (since $\nu(a) = \top$ and $\beta(e, a) = \top$ for $a \in A$, while $\nu(e) = \beta(e, e) = e$), yet satisfies $t(a, \bot) = \bot \neq a$ for every $a \in A$. Hence $t$ and the first projection define distinct operations on $M_k^2$ with the same restriction in $O_{k, 2}$.
+
+Finally, for an odd prime $p \ge 3$ and $q \ge 1$, the extraspecial Heisenberg--Weyl group $p_+^{1 + 2q}$ of~\cite{Yang2026R19} is the central extension of $G := C_p^{2q}$ by $C_p \cong \FF_p$ of exponent $p$ given by the normalized $2$-cocycle
+\begin{equation}\label{eq:cpq-def}
+c_{p, q}\bigl((a_1, b_1),\, (a_2, b_2)\bigr) := \langle b_1, a_2 \rangle_p \in \FF_p \qquad \bigl(a_i, b_i \in \FF_p^q\bigr),
+\end{equation}
+where $\langle b, a \rangle_p := \sum_{r=1}^q b_r a_r \bmod p$.
+
+\subsection{Domain II. Coffee bean systems}\label{subsec:domain-two}
+
+\paragraph{Causal tree-distance ancestor-prefix streaming.}
+Following~\cite[Section~5]{Yang2026Bridge}, let $a_0, \dots, a_{n - 1}$ be node labels in a rooted prefix tree $T$ with root $\emptyset$, depths $D_i := \lvert a_i \rvert$, and ancestor chains $a_{i, 0} = \emptyset \prec a_{i, 1} \prec \dots \prec a_{i, D_i} = a_i$. Let $\lcp(a_i, a_j) := \lvert \lca(a_i, a_j) \rvert$ and $d_T(a_i, a_j) := D_i + D_j - 2\,\lcp(a_i, a_j)$. Given payloads $v_i \in \RR^d$ and a decay parameter $\rho := e^{-\lambda}$ ($\lambda \ge 0$), the causal tree-distance output is $y_i := \sum_{j < i} \rho^{d_T(a_i, a_j)} v_j$. Maintaining $S_i(a) := \sum_{j < i\colon a \preceq a_j} \rho^{D_j - \lvert a \rvert} v_j$ computes $y_i$ without division in $O(D_i + 1)$ operations per step. For scalar payloads $v_j \in \RR$, whenever $y_i \neq 0$, the cancellation amplification ratio is
+\begin{equation}\label{eq:cancelamp}
+\CancelAmp(i) := \frac{\sum_{j < i} \rho^{d_T(a_i, a_j)} \lvert v_j \rvert}{\lvert y_i \rvert}.
+\end{equation}
+
+\paragraph{Macaulay operators, nested multichains, and entry words.}
+Following~\cite{Macaulay1927,Yang2026Macaulay,Yang2026Corrigendum,Yang2026CBS7,Yang2026CBS8}, set $N_j(n) := \binom{n + j - 1}{j}$ for $j \ge 1$ and $n \ge 0$, with $N_0(0) := 0$ and $N_0(n) := 1$ for $n \ge 1$, so $N_1(n) = n$ and $N_2(n) = T_n := \binom{n + 1}{2}$. For $D \ge 1$ and $n \ge 1$, the $n$-th band is $\band{D}{n} := \{x \in \ZZ : N_D(n - 1) < x \le N_D(n)\}$, of cardinality $N_{D - 1}(n)$. Each $x \ge 1$ admits a unique $D$-Macaulay expansion $x = \sum_{j=t}^{D} \binom{a_j}{j}$ with $a_D > \dots > a_t \ge t \ge 1$, with upper shadow $U_D(x) := \sum_{j=t}^{D} \binom{a_j + 1}{j + 1}$ ($U_D(0) := 0$) and lower multiset shadow $\partial^D(x) = x_{\langle D \rangle} := \sum_{j=t}^{D} \binom{a_j - 1}{j - 1}$ (setting $\binom{a_j - 1}{0} = 1$). Green's hyperplane-restriction operator~\cite{Green1989} is $S_D(x) := x - x_{\langle D \rangle}$. The \emph{complementary Macaulay operator} is $\Phid{D}(0) := 0$, $\Phid{1}(x) := \binom{x + 1}{2}$, and
+\begin{equation}\label{eq:comp-phi}
+\Phid{D}(x) := N_{D + 1}(n) - U_{D - 1}\bigl(N_D(n) - x\bigr) \qquad \bigl(D \ge 2,\ x \in \band{D}{n}\bigr).
+\end{equation}
+For $D \ge 2$ and $x \ge 0$, the lower threshold and backward peel are $L_D(x) := \max\{y \in \ZZ_{\ge 0} : y \le x,\ \Phid{D - 1}(y) \le x\}$ and $P_D(x) := x - L_D(x)$, satisfying $\Phid{D}(x) = \sum_{r=0}^{n - 1} P_D^r(x)$ on $\band{D}{n}$.
+
+A \emph{valid $D$-word} is a sequence $w = w_1 \cdots w_m$ over $\{1, \dots, D\}$ with $m \ge 1$ and $w_1 = 1$, and $\Wd_D$ denotes the set of valid $D$-words. Starting from $(H_0, H_1, \dots, H_{D + 1}) = (1, 0, \dots, 0)$, the fixed-letter Pascal extension $H' = \ext_g(H)$ for $g \in \{1, \dots, D\}$ is defined by
+\begin{equation}\label{eq:ext-word}
+H'_i = H_i \quad (0 \le i < g), \qquad H'_i = H_i + H'_{i - 1} \quad (g \le i \le D + 1).
+\end{equation}
+Write $H_i(w)$ for the resulting $i$-th coordinate, which coincides with the degree-$i$ multichain count of the associated nested chain $A_1 \subseteq \dots \subseteq A_{D + 1}$, and write $\Delta_d^{\mathrm{word}}(w) := N_d(\lvert w \rvert) - H_d(w)$ for the word deficit. The nested minimum, excess, and exact locus are
+\begin{equation}\label{eq:fnest-locus}
+\begin{aligned}
+\Fnest{D}(x) &:= \min\{H_{D + 1}(w) : w \in \Wd_D,\ H_D(w) = x\}, \\
+\delta_D(x) &:= \Fnest{D}(x) - \Phid{D}(x), \qquad \exactE_D := \{x \ge 1 : \delta_D(x) = 0\}.
+\end{aligned}
+\end{equation}
+By~\cite[Theorems~2.2 and~3.1]{Yang2026CBS7}, $\exactE_D$ is characterized bijectively by canonical $P_D$-trajectories and by a greedy suffix degree-matching automaton. For $D \ge 3$, $\lvert \exactE_D \cap \band{D}{n} \rvert = s_D n + b_D$ for all $n \ge D$, with $s_D$ and $b_D$ given in closed form in~\cite{Yang2026CBS8}.
+
+\paragraph{Tail-dominated ordered trees.}
+Following~\cite[Definitions~3.1 and~5.1, and Theorems~5.2 and~5.5]{Yang2026CBS4}, an \emph{ordered $0$-tree} is a single leaf, and for $L \ge 1$ an \emph{ordered $L$-tree} is $T = \mathrm{node}(T_1, \dots, T_R)$ with $R \ge 1$ ordered $(L - 1)$-subtrees, allowing unary edges ($R = 1$). Write $\sigma_j(T)$ for the number of nodes at depth $j$ ($\sigma_0(T) = 1$), $\tail(T) := \mathrm{node}(T_2, \dots, T_R)$ for the tree obtained by dropping $T_1$ (the empty-tail node $\mathrm{node}()$ with zero children when $R = 1$), and $\trunc_h(T)$ for the truncation to depth $h$. Write $A \sqsubseteq_h B$ for the left-aligned ordered root- and depth-preserving embedding, holding identically at $h = 0$ and defined for $h \ge 1$ by $\mathrm{node}(A_1, \dots, A_p) \sqsubseteq_h \mathrm{node}(B_1, \dots, B_q)$ if and only if $p \le q$ and $A_i \sqsubseteq_{h - 1} B_i$ for every $1 \le i \le p$ (so no ordered $h$-tree embeds into $\mathrm{node}()$). Write $A \preceq_h B$ for an unordered injective root- and depth-preserving embedding. At $L = 1$, set $\TD_1 = \classG_1 = \classN_1$ to be all ordered $1$-trees. For $L \ge 2$, $T = \mathrm{node}(T_1, \dots, T_R)$ lies in $\TD_L$ if every $T_i \in \TD_{L - 1}$ and $T_{i + 1} \sqsubseteq_{L - 1} \tail(T_i)$ for $1 \le i \le R - 1$. It lies in $\classG_L$ if every $T_i \in \classG_{L - 1}$, $T_{i + 1} \preceq_{L - 1} T_i$ for $1 \le i \le R - 1$, and $\trunc_{L - 1}(\mathrm{node}(T_i, \dots, T_R)) \preceq_{L - 1} T_i$ for $1 \le i \le R$. It lies in $\classN_L$ if every $T_i \in \classN_{L - 1}$ and $\sigma_j(T_i) \ge \sum_{i' = i}^R \sigma_{j - 1}(T_{i'})$ for all $1 \le i \le R$ and $1 \le j \le L - 1$. Every $T \in \classN_L$ satisfies $\sigma_{d + 1}(T) \ge \Phid{d}(\sigma_d(T))$ for $1 \le d \le L - 1$, with $\TD_L \subseteq \classG_L \subseteq \classN_L$ for $L \ge 2$ and strict inclusions $\TD_L \subsetneq \classG_L \subsetneq \classN_L$ for all $L \ge 3$~\cite[Theorems~5.2 and~5.5]{Yang2026CBS4} (the full binary tree $B_L$ lies in $\classG_L \setminus \TD_L$ already for all $L \ge 2$).
+
+\paragraph{Variable-width carry numerators.}
+Following~\cite{Yang2026VW,SavageSchuster2012} and~\cite[Section~2.2]{Yang2026Bridge}, fix a positive integer width vector $K = (k_1, \dots, k_H)$ and a digit tuple $b = (b_1, \dots, b_H) \in \prod_{i=1}^H \{0, \dots, k_i - 1\}$. The cumulative carry sequence is $A_1(b) := b_1$ and $A_i(b) := b_i + \lceil k_i A_{i - 1}(b) / k_{i - 1} \rceil$ for $2 \le i \le H$. The closed exponent is $c_K(b) := \lceil A_H(b) / k_H \rceil$, and the residue map is $\Psi_K(b) := (A_i(b) \bmod k_i)_{i=1}^H$. The modular negation bijection $\Phi_K(b)_i := (-A_i(b)) \bmod k_i$ satisfies $c_K(b) = \ascK(\Phi_K(b))$ pointwise for the ascent statistic of~\cite{SavageSchuster2012}. At constant width $K = (p)^H$ ($p \ge 2$), $c(b) = \lceil (\sum_{i=1}^H b_i) / p \rceil$ equals the cyclic descent count $\dec(f)$ of $f(0) = p - 1$, $f(i) = (f(i - 1) + b_i) \bmod p$. For $x, y \in \{0, \dots, p - 1\}$, write $\kappa_p(x, y) := \lfloor (x + y) / p \rfloor \in \{0, 1\}$ for the base-$p$ positional carry.
+
+\subsection{Separation walls and the homonym firewall}\label{subsec:walls-homonyms}
+
+Three permanent conventions prevent false identifications across the two domains.
+
+\begin{enumerate}
+\item \emph{Wall~1 (distinct $2$-adic invariants).} Three $2$-adic objects remain strictly separate. The first is the Kummer $2$-adic valuation $v_2\binom{k + L - 1}{L}$ in the CBS lattice-count and scheduling series~\cite{Yang2026Memory,Yang2026VW}. The second is Haruna's external CSS-code Bockstein obstruction $\beta_m$, distinguished from the dual-rail carrier connecting maps in Release~10~\cite{Yang2026R10}. The third is the dual-rail carrier's internal split-positive $2$-adic tower $\delta_m(e_m) = \eta$ in Release~12~\cite{Yang2026R12}.
+\item \emph{Wall~2 (domain-definition separation).} Pure Domain~II definitions and statements exclude carrier terminology, and cross-domain bridges are formulated only after both domains are stated independently, as in Sections~\ref{subsec:domain-one} and~\ref{subsec:domain-two}.
+\item \emph{Homonym firewall.} Table~\ref{tab:homonyms} records the six recurring core homonyms exercised in this paper together with the four newly added cross-domain extensions (items~29--32), covering solely the colliding entries active here.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Homonym firewall for the six recurring core homonyms exercised here and four newly added cross-domain extensions (items~29--32).}
+\label{tab:homonyms}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Symbol or term & Distinct meanings kept separate & Disambiguated notation \\
+\midrule
+$D$, $D_n(k)$, $D_i$, $D_{t,q}$ & Diffuse cover ratio vs.\ multichain degree, prefix depth, and Reed--Muller dimension & $D_n(k)$ explicit with both arguments; $D$, $D_i$, $D_{t,q}$ \\
+$(n, k)$ vs.\ $O_{k, n}$ & Arity $n$ first in $(n, k)$ and $D_n(k)$; width $k$ first in $M_k$ and $O_{k, n}$ & $(n, k) \leftrightarrow O_{k, n}$ always aligned \\
+Clone counts & Layer count, fixed-base fiber, $R$-preserving restriction count, unreduced and reduced moduli & $\lvert L(n,k)\rvert$, $\fib_n(k)$, $\lvert O_{k,n}\rvert$, $M(n,k)$, $M'(n,k)$ \\
+$\Phi$ & Complementary Macaulay map vs.\ maximality map~\cite{Yang2026Maximality} vs.\ carry negation bijection & $\Phid{D}$ (\texttt{Macaulay.Phi}), \texttt{CbMax.Phi}, $\Phi_K$ \\
+$S_D$ vs.\ $\partial^D$ & Green hyperplane restriction vs.\ multiset lower shadow & $S_D(x) = x - x_{\langle D\rangle}$ vs.\ $\partial^D(x) = x_{\langle D\rangle}$ \\
+$\mu$ & Decoded mass on $\smon$ vs.\ Boolean M\"obius transform & $\mu : \smon \to \RR_{\ge 0}^s$ vs.\ $\mathcal{M}_{\mathrm{ANF}}$ \\
+peeling (item~29) & Degree subtraction in~\cite{Yang2026R16} vs.\ backward peel vs.\ subadditive inequality in~\cite{Yang2026CBS4} & $\mathrm{RM}\text{-}\mathrm{peel}$, $P_D^{\mathrm{Mac}} = P_D$, $(L_\Phi)$ \\
+defect / $\Delta$ (item~30) & Collision defect vs.\ word deficit vs.\ diffuse discrepancy & $\Delta_2^{\mathrm{EDROH}}, \Delta_f^{(s)}$, $\Delta_d^{\mathrm{word}}(w)$, $\Delta_{\mathrm{diff}}(n,k)$ \\
+odd (item~31) & Odd prime characteristic/exponent~\cite{Yang2026R19} vs.\ odd flat carrier ($2k+1$ atoms) & odd prime $p \ge 3$ vs.\ odd flat carrier $M_k$ \\
+rooted tree (item~32) & Unordered fan-in $\ge 2$ tree vs.\ ordered $L$-tree vs.\ prefix label tree & \texttt{GTree}/\texttt{BTree}, $L$-tree, prefix tree \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several auxiliary symbols carry local section-scoped notation. First, $\beta$ denotes Haruna's CSS-code Bockstein obstruction $\beta_m$, the binary gate~\eqref{eq:r19-beta}, the Maslov parameter in Corollary~\ref{cor:A1-spec}(ii), the Bockstein map $\beta_p$ in Theorem~\ref{thm:C2}(i), and the mixed Bockstein map $\beta_{k, d}$ in Theorem~\ref{thm:C4plus}. Second, $K$ denotes the kernel $K(x, y)$ in Section~\ref{sec:crossroad-a}, the subgroup $p^m\ZZ/p^{m + 1}\ZZ \oplus 0$ in Section~\ref{subsec:C2-C3}, and a width vector $(k_1, \dots, k_H)$ in Sections~\ref{subsec:domain-two} and~\ref{subsec:C4}. Third, $R$ denotes a semiring and path product $R(y, u)$ in Section~\ref{sec:crossroad-a}, the atom set $A \cup \{e\}$ in Section~\ref{subsec:C1}, and a child count in ordered $L$-trees. Fourth, $D_i$ denotes prefix depth in Section~\ref{sec:crossroad-a}, whereas $D_i(x, y)$ (always written with two arguments) denotes the additive defect in Theorem~\ref{thm:C4plus}. Finally, the endomorphism semiring of $\smon$ is denoted $\EndS_s$ in Theorem~\ref{thm:A3plus} to keep it distinct from the Macaulay exact locus $\exactE_D$.
+
+Two additional separation walls arise in Section~\ref{sec:crossroad-c}. Wall~4A (Proposition~\ref{prop:W4A}) establishes $\gcd(M'(n, k), n A(k, n-1)) = 1$. Wall~4B (Theorem~\ref{thm:C2} and Proposition~\ref{prop:C3}) isolates the symmetric carry sector from the alternating Heisenberg--Weyl sector and records the triviality of monoid homomorphisms from $\smon$ into finite or bounded-exponent groups. The unrestricted Wall~3 conjectured prior to Remark~\ref{rem:B0} is retired and replaced by the scoped separation of Theorem~\ref{thm:B1} and the maximal simultaneous-adjunction subsystem of Theorem~\ref{thm:B2}.

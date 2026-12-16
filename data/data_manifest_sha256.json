@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "release": "carrier-cbs-crossroads",
+  "companion_release": 26,
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "author": {
+    "name": "Won Chul Yang",
+    "affiliation": "Independent Researcher",
+    "email": "wcy0969@gmail.com",
+    "orcid": "0009-0004-6447-2688"
+  },
+  "file_count": 4,
+  "total_bytes": 202436,
+  "files": [
+    {
+      "file": "data/l5_crossroads_v2_verification.json",
+      "bytes": 6504,
+      "sha256": "ae88312467738a9552ac527e029d90915658fb9596c587b119829aa99b7b56ec",
+      "lf_only": true,
+      "description": "Strictly deterministic verification output emitted by src/verify_l5_crossroads_v2.py (Crossroads A, B, C baseline; zero timestamps or host paths; preserved byte-identical)"
+    },
+    {
+      "file": "data/l5_extensions_verification.json",
+      "bytes": 6411,
+      "sha256": "6a137325a5df03f95fb8fb855e3d6912c0882e5b93762949d8ac091f14789933",
+      "lf_only": true,
+      "description": "Strictly deterministic verification output emitted by src/verify_l5_extensions.py (C4+, B1(i)+, C2+, C1(iv)+, A3+, B2/B+; exact int/Fraction only; zero timestamps or host paths)"
+    },
+    {
+      "file": "src/verify_l5_crossroads_v2.py",
+      "bytes": 99381,
+      "sha256": "22010d14222ecf9bc92aa3744d4d593a042f65a1534b89dc1f10e119c8f63a50",
+      "lf_only": true,
+      "description": "Pure-stdlib baseline verification script (exact int/Fraction for algebraic and combinatorial checks, IEEE 754 float for the tropical comparison and Maslov A1.2 bound; defaults --out to OS temp directory)"
+    },
+    {
+      "file": "src/verify_l5_extensions.py",
+      "bytes": 90140,
+      "sha256": "639d880f34113ba1024e166260f50d2942d88001ed6050e12c70d9dc898d3826",
+      "lf_only": true,
+      "description": "Pure-stdlib companion breakthrough verification script covering C4+, B1(i)+, C2+, C1(iv)+, A3+, and B2/B+ (exact int/Fraction only; Wall-2 Section 1 pure CBS; defaults --out to OS temp directory)"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Build and compiled artifacts
+.lake/
+target/
+*.exe
+*.pdb
+*.obj
+*.dll
+*.so
+*.dylib
+
+# TeX temporary build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS metadata
+.DS_Store
+Thumbs.db

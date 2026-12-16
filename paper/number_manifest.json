@@ -1,0 +1,1448 @@
+{
+  "schema_version": "1.1",
+  "release": "carrier-cbs-crossroads",
+  "version": "1.0.0",
+  "locked_artifacts": {
+    "src/verify_l5_crossroads_v2.py": {
+      "bytes": 99381,
+      "sha256": "22010d14222ecf9bc92aa3744d4d593a042f65a1534b89dc1f10e119c8f63a50"
+    },
+    "data/l5_crossroads_v2_verification.json": {
+      "bytes": 6504,
+      "sha256": "ae88312467738a9552ac527e029d90915658fb9596c587b119829aa99b7b56ec"
+    },
+    "src/verify_l5_extensions.py": {
+      "bytes": 90140,
+      "sha256": "639d880f34113ba1024e166260f50d2942d88001ed6050e12c70d9dc898d3826"
+    },
+    "data/l5_extensions_verification.json": {
+      "bytes": 6411,
+      "sha256": "6a137325a5df03f95fb8fb855e3d6912c0882e5b93762949d8ac091f14789933"
+    },
+    "data/data_manifest_sha256.json": {
+      "bytes": 1989,
+      "sha256": "cf335297af250802e91f2c2ab1248cb1a9b98a6d103b7c1e8d6dff7cf93ccdf0"
+    }
+  },
+  "dois": {
+    "Brown1961": "10.2307/2311150",
+    "Brown1982": "10.1007/978-1-4684-9327-6",
+    "ErdosKoRado1961": "10.1093/qmath/12.1.313",
+    "Green1989": "10.1007/BFb0085925",
+    "Kruskal1963": "10.1525/9780520319875-014",
+    "Macaulay1927": "10.1112/plms/s2-26.1.531",
+    "MacWilliamsSloane1977": "10.1016/S0924-6509(08)X7030-8",
+    "SavageSchuster2012": "10.1016/j.jcta.2011.12.005",
+    "Yang2026R10": "10.5281/zenodo.21869871",
+    "Yang2026R12": "10.5281/zenodo.21871946",
+    "Yang2026R13": "10.5281/zenodo.21887403",
+    "Yang2026R14": "10.5281/zenodo.22069704",
+    "Yang2026R15": "10.5281/zenodo.24722511",
+    "Yang2026R16": "10.5281/zenodo.24722581",
+    "Yang2026R17": "10.5281/zenodo.25030085",
+    "Yang2026R18": "10.5281/zenodo.25030131",
+    "Yang2026R19": "10.5281/zenodo.25030209",
+    "Yang2026R20": "10.5281/zenodo.25179277",
+    "Yang2026R21": "10.5281/zenodo.25284190",
+    "Yang2026R22": "10.5281/zenodo.25226088",
+    "Yang2026R23": "10.5281/zenodo.25265366",
+    "Yang2026R24": "10.5281/zenodo.25265560",
+    "Yang2026Baseline": "10.5281/zenodo.22071069",
+    "Yang2026Memory": "10.5281/zenodo.22075228",
+    "Yang2026VW": "10.5281/zenodo.22074703",
+    "Yang2026Maximality": "10.5281/zenodo.22740806",
+    "Yang2026Macaulay": "10.5281/zenodo.23373846",
+    "Yang2026Corrigendum": "10.5281/zenodo.25046132",
+    "Yang2026CBS4": "10.5281/zenodo.25182279",
+    "Yang2026CBS5": "10.5281/zenodo.25182657",
+    "Yang2026CBS7": "10.5281/zenodo.25220714",
+    "Yang2026CBS8": "10.5281/zenodo.25284779",
+    "Yang2026LeanV15": "10.5281/zenodo.25284657",
+    "Yang2026Bridge": "10.5281/zenodo.25184326"
+  },
+  "note_dois": {
+    "Yang2026R20": [
+      "10.5281/zenodo.25179276"
+    ],
+    "Yang2026R21": [
+      "10.5281/zenodo.25221839"
+    ],
+    "Yang2026Memory": [
+      "10.5281/zenodo.22071007"
+    ],
+    "Yang2026VW": [
+      "10.5281/zenodo.23374665"
+    ],
+    "Yang2026Maximality": [
+      "10.5281/zenodo.23374553"
+    ],
+    "Yang2026Macaulay": [
+      "10.5281/zenodo.23373845"
+    ],
+    "Yang2026Corrigendum": [
+      "10.5281/zenodo.23373846"
+    ],
+    "Yang2026CBS4": [
+      "10.5281/zenodo.25182278"
+    ],
+    "Yang2026CBS5": [
+      "10.5281/zenodo.25182656"
+    ],
+    "Yang2026CBS7": [
+      "10.5281/zenodo.25220713"
+    ],
+    "Yang2026CBS8": [
+      "10.5281/zenodo.25284778"
+    ],
+    "Yang2026LeanV15": [
+      "10.5281/zenodo.22070763"
+    ],
+    "Yang2026Bridge": [
+      "10.5281/zenodo.25184325"
+    ]
+  },
+  "isbns": {
+    "MacWilliamsSloane1977": "978-0-444-85193-2"
+  },
+  "bib_entry_count": 36,
+  "tables": {
+    "tab:main-results": {
+      "file": "sections/01_introduction.tex",
+      "headers": [
+        "Result (tag)",
+        "Mathematical content",
+        "Classification",
+        "Evidence"
+      ],
+      "expected_rows": [
+        [
+          "Theorem~\\ref{thm:A1} (A1)",
+          "Rooted-tree LCA semiring factorization and stream",
+          "bridge",
+          "proved"
+        ],
+        [
+          "Corollary~\\ref{cor:A1-spec} (A1)",
+          "Four specializations of the tree-kernel recurrence",
+          "bridge",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:A2} (A2')",
+          "Uniqueness of $\\odot_f$ from (D) and (U), defect law",
+          "bridge",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:A3} (A3)",
+          "Semiring action law, A1 inequality, Horner lift",
+          "obstruction, lift",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:A3plus} (A3+)",
+          "Endomorphism semiring $\\EndS_s$ and $S_n$ hierarchy",
+          "classification",
+          "proved"
+        ],
+        [
+          "Proposition~\\ref{prop:A4} (A4)",
+          "Tree-class incomparability for all $L \\ge 2$",
+          "separation",
+          "proved"
+        ],
+        [
+          "Remark~\\ref{rem:B0} (B0)",
+          "Galois adjunctions and lower-unitriangular $\\ext_g$",
+          "generic parallel",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:B1} (B1)",
+          "Four-pillar separation for all $D \\ge 3$",
+          "scoped separation",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:B2} (B2)",
+          "Maximal simultaneous-adjunction subsystem",
+          "bridge, rigidity",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:C1} (C1)",
+          "Graded $\\mathcal{Z}_{k,n}(z)$, capacities, exact $P_{\\min}$ guards",
+          "bridge",
+          "proved"
+        ],
+        [
+          "Proposition~\\ref{prop:W4A} (W4A)",
+          "Exact coprimality $\\gcd(M'(n,k), n A(k,n-1)) = 1$",
+          "separation wall",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:C2} (C2+)",
+          "All-class $r_{\\min}^{(m)}(\\omega, \\ell)$ and action-rank rigidity",
+          "wall and lift",
+          "proved"
+        ],
+        [
+          "Proposition~\\ref{prop:C3} (C3)",
+          "Completion $\\Gr(\\smon) \\cong (\\RR^s,+)$, triviality",
+          "separation wall",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:C4} (C4)",
+          "Variable-width criterion and integer coboundary",
+          "cohomological",
+          "proved"
+        ],
+        [
+          "Theorem~\\ref{thm:C4plus} (C4+)",
+          "Block-divisible Bockstein, defects, and $L_K$",
+          "cohomological",
+          "proved"
+        ]
+      ]
+    },
+    "tab:homonyms": {
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "headers": [
+        "Symbol or term",
+        "Distinct meanings kept separate",
+        "Disambiguated notation"
+      ],
+      "expected_rows": [
+        [
+          "$D$, $D_n(k)$, $D_i$, $D_{t,q}$",
+          "Diffuse cover ratio vs.\\ multichain degree, prefix depth, and Reed--Muller dimension",
+          "$D_n(k)$ explicit with both arguments; $D$, $D_i$, $D_{t,q}$"
+        ],
+        [
+          "$(n, k)$ vs.\\ $O_{k, n}$",
+          "Arity $n$ first in $(n, k)$ and $D_n(k)$; width $k$ first in $M_k$ and $O_{k, n}$",
+          "$(n, k) \\leftrightarrow O_{k, n}$ always aligned"
+        ],
+        [
+          "Clone counts",
+          "Layer count, fixed-base fiber, $R$-preserving restriction count, unreduced and reduced moduli",
+          "$\\lvert L(n,k)\\rvert$, $\\fib_n(k)$, $\\lvert O_{k,n}\\rvert$, $M(n,k)$, $M'(n,k)$"
+        ],
+        [
+          "$\\Phi$",
+          "Complementary Macaulay map vs.\\ maximality map~\\cite{Yang2026Maximality} vs.\\ carry negation bijection",
+          "$\\Phid{D}$ (\\texttt{Macaulay.Phi}), \\texttt{CbMax.Phi}, $\\Phi_K$"
+        ],
+        [
+          "$S_D$ vs.\\ $\\partial^D$",
+          "Green hyperplane restriction vs.\\ multiset lower shadow",
+          "$S_D(x) = x - x_{\\langle D\\rangle}$ vs.\\ $\\partial^D(x) = x_{\\langle D\\rangle}$"
+        ],
+        [
+          "$\\mu$",
+          "Decoded mass on $\\smon$ vs.\\ Boolean M\\\"obius transform",
+          "$\\mu : \\smon \\to \\RR_{\\ge 0}^s$ vs.\\ $\\mathcal{M}_{\\mathrm{ANF}}$"
+        ],
+        [
+          "peeling (item~29)",
+          "Degree subtraction in~\\cite{Yang2026R16} vs.\\ backward peel vs.\\ subadditive inequality in~\\cite{Yang2026CBS4}",
+          "$\\mathrm{RM}\\text{-}\\mathrm{peel}$, $P_D^{\\mathrm{Mac}} = P_D$, $(L_\\Phi)$"
+        ],
+        [
+          "defect / $\\Delta$ (item~30)",
+          "Collision defect vs.\\ word deficit vs.\\ diffuse discrepancy",
+          "$\\Delta_2^{\\mathrm{EDROH}}, \\Delta_f^{(s)}$, $\\Delta_d^{\\mathrm{word}}(w)$, $\\Delta_{\\mathrm{diff}}(n,k)$"
+        ],
+        [
+          "odd (item~31)",
+          "Odd prime characteristic/exponent~\\cite{Yang2026R19} vs.\\ odd flat carrier ($2k+1$ atoms)",
+          "odd prime $p \\ge 3$ vs.\\ odd flat carrier $M_k$"
+        ],
+        [
+          "rooted tree (item~32)",
+          "Unordered fan-in $\\ge 2$ tree vs.\\ ordered $L$-tree vs.\\ prefix label tree",
+          "\\texttt{GTree}/\\texttt{BTree}, $L$-tree, prefix tree"
+        ]
+      ]
+    },
+    "tab:defect-boundaries": {
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "headers": [
+        "State $y \\in A_f^{(2)}$",
+        "$\\mu(y)$",
+        "$\\pi_{\\mathrm{val}}(y)$",
+        "$\\pi_{\\mathrm{supp}}(y)$",
+        "$2\\Delta_f^{(2)}(y)$",
+        "$\\CancelAmp$"
+      ],
+      "expected_rows": [
+        [
+          "$0_s$ (\\texttt{UNK})",
+          "$(0, 0)$",
+          "$0$",
+          "$0$",
+          "$0$",
+          "undefined ($\\pi_{\\mathrm{val}} = 0$)"
+        ],
+        [
+          "$0_R = \\sfK(0, 0)$",
+          "$(0, 0)$",
+          "$0$",
+          "$0$",
+          "$0$",
+          "undefined ($\\pi_{\\mathrm{val}} = 0$)"
+        ],
+        [
+          "$\\sfK(t, 0)$",
+          "$(t, 0)$",
+          "$t$",
+          "$t$",
+          "$0$",
+          "$1$"
+        ],
+        [
+          "$\\sfK(t, t)$",
+          "$(t, t)$",
+          "$0$",
+          "$2t$",
+          "$2t$",
+          "undefined ($\\pi_{\\mathrm{val}} = 0$)"
+        ],
+        [
+          "$\\sfK(m_1, m_2)$",
+          "$(m_1, m_2)$",
+          "$m_1 - m_2$",
+          "$m_1 + m_2$",
+          "$2\\min(m_1, m_2)$",
+          "$1 + 2\\Delta_f^{(2)} / \\lvert \\pi_{\\mathrm{val}} \\rvert$"
+        ]
+      ]
+    },
+    "tab:d8-d10": {
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "headers": [
+        "Degree $D$",
+        "$n = D - 1$",
+        "$n = D$",
+        "$n = D + 1$",
+        "Affine slope $s_D$"
+      ],
+      "rows": 3,
+      "slopes": {
+        "8": 6,
+        "9": 6,
+        "10": 7
+      }
+    },
+    "tab:graded-Z": {
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "headers": [
+        "$(n, k)$",
+        "$[z^0]\\mathcal{Z}_{k, n}$",
+        "$[z^1]\\mathcal{Z}_{k, n}$",
+        "$\\deg \\mathcal{Z}_{k, n}$",
+        "$\\mathcal{Z}_{k, n}(1) = \\fib_n(k)$"
+      ],
+      "pairs": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "tab:c2-regimes": {
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "headers": [
+        "Class regime",
+        "$r_{\\min}^{(1)}$",
+        "$r_{\\min}^{(m)}$ ($m \\ge 2$)",
+        "$\\min \\rkp\\,\\rho(G)$",
+        "Action ranks at $r_*$"
+      ],
+      "expected_rows": [
+        [
+          "$\\omega = 0$, any $\\ell$",
+          "$0$",
+          "$0$",
+          "$0$",
+          "$\\{0, 1\\}$"
+        ],
+        [
+          "$\\ell = 0$, $t \\ge 1$",
+          "$t$",
+          "$t$",
+          "$t$",
+          "$\\{t, t + 1\\}$"
+        ],
+        [
+          "$\\ell \\neq 0$, $\\ell|_{R_\\omega} = 0$ ($t \\ge 1$)",
+          "$t - 1$",
+          "$t$",
+          "$t$",
+          "$\\{t\\}$ ($m = 1$), $\\{t, t + 1\\}$ ($m \\ge 2$)"
+        ],
+        [
+          "$\\ell|_{R_\\omega} \\neq 0$, $t \\ge 1$",
+          "$t$",
+          "$t$",
+          "$t$",
+          "$\\{t, t + 1\\}$"
+        ]
+      ]
+    },
+    "tab:theorem-checks": {
+      "file": "sections/A_artifact_map.tex",
+      "headers": [
+        "Statement",
+        "Record block",
+        "Scope and exact check counts"
+      ],
+      "expected_col0": [
+        "Theorem~\\ref{thm:A1}, Corollary~\\ref{cor:A1-spec}",
+        "Theorem~\\ref{thm:A2}",
+        "Theorem~\\ref{thm:A3}",
+        "Proposition~\\ref{prop:A4}",
+        "Remark~\\ref{rem:B0}",
+        "Theorem~\\ref{thm:B1}",
+        "Theorem~\\ref{thm:C1}",
+        "Proposition~\\ref{prop:W4A}",
+        "Theorem~\\ref{thm:C2}",
+        "Proposition~\\ref{prop:C3}",
+        "Theorem~\\ref{thm:C4}"
+      ],
+      "expected_blocks": [
+        "A1_1--A1_4",
+        "A2_prime_unconditional_and_streaming",
+        "A3_repaired_and_horner_lift",
+        "A4_tree_separation_repaired",
+        "B0_galois_and_unitriangular",
+        "B1_scoped_pillars",
+        "C1_graded_and_compressed_guards",
+        "Wall4A_coprimality_upgrade",
+        "C2_repaired_and_sharpened",
+        "C3_universal_completion_and_finite_group_triviality",
+        "C4_cbs_d08_homomorphism_and_coboundary"
+      ]
+    },
+    "tab:ext-checks": {
+      "file": "sections/A_artifact_map.tex",
+      "headers": [
+        "Statement",
+        "Record block",
+        "Scope and exact check counts"
+      ],
+      "expected_col0": [
+        "Theorem~\\ref{thm:A3plus} (A3+)",
+        "Theorem~\\ref{thm:B1}(i)",
+        "Theorem~\\ref{thm:B2} (B2)",
+        "Theorem~\\ref{thm:C1}(iv)",
+        "Theorem~\\ref{thm:C2} (C2+)",
+        "Theorem~\\ref{thm:C4plus} (C4+)"
+      ],
+      "expected_blocks": [
+        "A3_plus_endomorphism_semiring",
+        "B1_i_plus_uniform_fibers",
+        "B2_maximal_adjunction_subsystem",
+        "C1_iv_plus_optimal_guard",
+        "C2_plus_mixed_class_rank",
+        "C4_plus_variable_width"
+      ]
+    },
+    "tab:c4-spotlight": {
+      "file": "sections/A_artifact_map.tex",
+      "headers": [
+        "Width vector $K$",
+        "Additive pairs",
+        "Total pairs",
+        "$\\lvert L_K \\rvert$",
+        "$\\max h_K$"
+      ],
+      "vectors": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          6,
+          12
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          1,
+          5
+        ]
+      ]
+    },
+    "tab:c2-checks": {
+      "file": "sections/A_artifact_map.tex",
+      "headers": [
+        "$(q, p)$",
+        "Mode",
+        "Pair checks ($m = 1..3$)",
+        "$\\rk(\\comm)$",
+        "$\\rkp\\,\\rho(G)$"
+      ],
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    "tab:verif-map": {
+      "file": "sections/A_artifact_map.tex",
+      "headers": [
+        "Artifact",
+        "Bytes",
+        "Role and SHA-256"
+      ],
+      "first_column": [
+        "\\texttt{src/verify\\_l5\\_crossroads\\_v2.py}",
+        "\\texttt{data/l5\\_crossroads\\_v2\\_verification.json}",
+        "\\texttt{src/verify\\_l5\\_extensions.py}",
+        "\\texttt{data/l5\\_extensions\\_verification.json}",
+        "\\texttt{data/data\\_manifest\\_sha256.json}",
+        "\\texttt{verification/verify\\_release26\\_gate.py}",
+        "\\texttt{verification/test\\_release26\\_gate.py}",
+        "\\texttt{paper/verify\\_paper\\_numbers.py}",
+        "\\texttt{paper/number\\_manifest.json}",
+        "\\texttt{paper/build\\_paper.py}"
+      ]
+    }
+  },
+  "positional_claims": [
+    {
+      "id": "abs_odi1",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "evaluates ancestor-factored streams in \\$(O\\(D_i \\+ 1\\))\\$ operations",
+      "expected": [
+        "O(D_i + 1)"
+      ]
+    },
+    {
+      "id": "abs_a3_f03_iff",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "(some) non-zerosumfree semirings admit non-faithful actions, and a commutative unital semiring (admits an action if and only if) it admits a unital homomorphism to \\$(\\\\RR_\\{\\\\ge 0\\})\\$",
+      "expected": [
+        "some",
+        "admits an action if and only if",
+        "\\RR_{\\ge 0}"
+      ]
+    },
+    {
+      "id": "abs_a3plus",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "\\\\End\\(A_f\\^\\{\\(s\\)\\}\\) \\\\cong (\\\\EndS_s).*?1 \\+ 2\\^\\{s - \\\\lvert C\\(M\\) \\\\rvert\\}.*?M_n\\(\\\\RR_\\{\\\\ge 0\\}\\).*?S_n.*?if and only if \\$(n \\\\mid s)\\$",
+      "expected": [
+        "\\EndS_s",
+        "n \\mid s"
+      ]
+    },
+    {
+      "id": "abs_ineq_rho_nontrivial",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "K\\(x,x\\)K\\(y,y\\)\\s*(\\\\ge)\\s*K\\(x,y\\)K\\(y,x\\).*?(ancestor-factored in the sense of~\\\\eqref\\{eq:ancestor-kernel\\}) to \\$\\\\rho\\s*\\\\in\\s*\\[(\\d+),(\\d+)\\]\\$ on every (nontrivial) tree.*?all\\s*\\$\\\\rho\\s*(>)\\s*(\\d+)\\$",
+      "expected": [
+        "\\ge",
+        "ancestor-factored in the sense of~\\eqref{eq:ancestor-kernel}",
+        "0",
+        "1",
+        "nontrivial",
+        ">",
+        "0"
+      ]
+    },
+    {
+      "id": "abs_c_block",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "P_\\{\\\\min\\} = n - (\\d+)\\$ \\(\\$b = 1\\$\\) and \\$n \\+ \\\\binom\\{b\\}\\{(\\d+)\\}\\$ \\(\\$b \\\\ge 2\\$\\).*?\\\\gcd\\(M'\\(n,k\\),\\s*n\\s*A\\(k,n-1\\)\\)\\s*=\\s*(\\d+).*?H\\^2\\(C_p\\^N; \\\\FF_p\\) = \\\\ker\\(\\\\comm\\) \\\\oplus \\\\ker\\(\\\\powp\\)\\$ for (odd primes) \\$p\\$.*?(r_\\{\\\\min\\}\\^\\{\\(m\\)\\}\\(\\\\omega, \\\\ell\\)).*?(\\\\\\{t, \\\\dots, \\\\min\\(N, r_\\* \\+ 1\\)\\\\\\})",
+      "expected": [
+        "1",
+        "2",
+        "1",
+        "odd primes",
+        "r_{\\min}^{(m)}(\\omega, \\ell)",
+        "\\{t, \\dots, \\min(N, r_* + 1)\\}"
+      ]
+    },
+    {
+      "id": "abs_open_lean",
+      "file": "sections/00_title_abstract.tex",
+      "regex": "All new results are (proved) analytically and supported by (finite) checks.*?Lean~4 formalization remains (open)\\.",
+      "expected": [
+        "proved",
+        "finite",
+        "open"
+      ]
+    },
+    {
+      "id": "intro_wall1_3way",
+      "file": "sections/01_introduction.tex",
+      "regex": "Wall~1 keeps (three) \\$2\\$-adic invariants (strictly separate), namely the Kummer \\$2\\$-adic valuation \\$v_2\\\\binom\\{k\\+L-1\\}\\{L\\}\\$.*?Haruna's external CSS-code Bockstein obstruction \\$\\\\beta_m\\$ \\((distinguished from) dual-rail carrier connecting maps in Release~10.*?internal split-positive \\$2\\$-adic tower \\$(\\\\delta_m\\(e_m\\) = \\\\eta)\\$ in Release~12",
+      "expected": [
+        "three",
+        "strictly separate",
+        "distinguished from",
+        "\\delta_m(e_m) = \\eta"
+      ]
+    },
+    {
+      "id": "intro_maslov_bound",
+      "file": "sections/01_introduction.tex",
+      "regex": "Maslov sandwich bound \\$(\\(\\\\log i\\)/\\\\beta)\\$",
+      "expected": [
+        "(\\log i)/\\beta"
+      ]
+    },
+    {
+      "id": "intro_a3_nontrivial",
+      "file": "sections/01_introduction.tex",
+      "regex": "(ancestor-factored in the sense of~\\\\eqref\\{eq:ancestor-kernel\\}) to \\$\\\\rho \\\\in \\[(\\d+), (\\d+)\\]\\$ on every nontrivial tree \\(\\$\\\\lvert V\\(T\\) \\\\rvert \\\\ge (\\d+)\\$\\)",
+      "expected": [
+        "ancestor-factored in the sense of~\\eqref{eq:ancestor-kernel}",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "intro_a4_hierarchy",
+      "file": "sections/01_introduction.tex",
+      "regex": "\\$(\\\\TD_L \\\\subseteq \\\\classG_L \\\\subseteq \\\\classN_L)\\$ \\(strict for all \\$L \\\\ge (\\d+)\\$, with \\$B_L \\\\in \\\\classG_L \\\\setminus \\\\TD_L\\$ already for \\$L \\\\ge (\\d+)\\$\\)",
+      "expected": [
+        "\\TD_L \\subseteq \\classG_L \\subseteq \\classN_L",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "intro_c1_guards",
+      "file": "sections/01_introduction.tex",
+      "regex": "block caps \\$\\\\binom\\{n-1\\}\\{s-1\\}\\$.*?exact minimum \\$P_\\{\\\\min\\} = n - (\\d+)\\$ \\(\\$b = 1\\$\\) and \\$n \\+ \\\\binom\\{b\\}\\{(\\d+)\\}\\$",
+      "expected": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "intro_c2_qualified",
+      "file": "sections/01_introduction.tex",
+      "regex": "H\\^2\\(C_p\\^N; \\\\FF_p\\) = \\\\ker\\(\\\\comm\\) \\\\oplus \\\\ker\\(\\\\powp\\)\\$ for (odd primes) \\$p\\$ and all \\$N \\\\ge (\\d+)\\$.*?universal isotropy bound \\$\\\\rkp\\\\,\\\\rho\\(G\\)\\s*(\\\\ge)\\s*t\\$.*?r_\\* = r_\\{\\\\min\\}\\^\\{\\(m\\)\\}\\(\\\\omega, \\\\ell\\) = (t - \\\\mathbf\\{1\\}_\\{\\\\\\{m = 1,\\\\, \\\\ell \\\\neq 0,\\\\, \\\\ell\\|_\\{R_\\\\omega\\} = 0\\\\\\}\\})",
+      "expected": [
+        "odd primes",
+        "1",
+        "\\ge",
+        "t - \\mathbf{1}_{\\{m = 1,\\, \\ell \\neq 0,\\, \\ell|_{R_\\omega} = 0\\}}"
+      ]
+    },
+    {
+      "id": "intro_c4_iff",
+      "file": "sections/01_introduction.tex",
+      "regex": "if and only if \\$(k_\\{i-1\\})\\s*\\\\mid\\s*(k_i)\\$ or \\$(k_i)\\s*=\\s*(\\d+)\\$",
+      "expected": [
+        "k_{i-1}",
+        "k_i",
+        "k_i",
+        "1"
+      ]
+    },
+    {
+      "id": "intro_no_lean",
+      "file": "sections/01_introduction.tex",
+      "regex": "None of the new statements in Table~\\\\ref\\{tab:main-results\\} is (machine-checked) in Lean~4\\.",
+      "expected": [
+        "machine-checked"
+      ]
+    },
+    {
+      "id": "s02_rm_tuple_and_dm1",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "setting \\$(D_\\{-1, q\\} := 0)\\$.*?ordered indexed tuple \\$\\(\\(a_1, P_1\\), \\\\dots, \\(a_m, P_m\\)\\) \\\\in \\(\\\\FF_2\\^q \\\\times \\\\RM\\(t, q\\)\\)\\^m\\$",
+      "expected": [
+        "D_{-1, q} := 0"
+      ]
+    },
+    {
+      "id": "s02_mk_size",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "\\$M_k\\$ has \\$(2k \\+ \\d+)\\$ elements.*?of size \\$(2k \\+ \\d+)\\$",
+      "expected": [
+        "2k + 3",
+        "2k + 1"
+      ]
+    },
+    {
+      "id": "s02_okn_restriction_def",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "\\$O_\\{k, n\\} := \\\\\\{(t\\|_\\{R\\^n\\}) : t \\\\in \\\\CloneTerm\\(n\\),\\\\ t\\(R\\^n\\) \\\\subseteq R\\\\\\}\\$ be the set of (restrictions) to \\$R\\^n\\$.*?\\\\cite\\[Definition~2\\.1\\]\\{Yang2026R20\\}",
+      "expected": [
+        "t|_{R^n}",
+        "restrictions"
+      ]
+    },
+    {
+      "id": "s02_r20_thms_locator",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "Release~20~\\\\cite\\[(Theorems~4\\.7 and~5\\.2)\\]\\{Yang2026R20\\}",
+      "expected": [
+        "Theorems~4.7 and~5.2"
+      ]
+    },
+    {
+      "id": "s02_f02_witness",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "\\$t\\(x, y\\) := x \\\\wedge \\(\\\\nu\\(y\\) \\\\vee \\\\beta\\(y, x\\)\\) \\\\in \\\\CloneTerm\\(2\\)\\$.*?\\$t\\(a, \\\\bot\\) = \\\\bot \\\\neq a\\$",
+      "expected": []
+    },
+    {
+      "id": "s02_ltree_base_and_cbs4_locators",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "Following~\\\\cite\\[(Definitions~3\\.1 and~5\\.1, and Theorems~5\\.2 and~5\\.5)\\]\\{Yang2026CBS4\\}, an \\\\emph\\{ordered \\$(\\d+)\\$-tree\\} is a single leaf, and for \\$L \\\\ge (\\d+)\\$.*?(empty-tail) node \\$\\\\mathrm\\{node\\}\\(\\)\\$.*?(left-aligned) ordered root- and depth-preserving embedding",
+      "expected": [
+        "Definitions~3.1 and~5.1, and Theorems~5.2 and~5.5",
+        "0",
+        "1",
+        "empty-tail",
+        "left-aligned"
+      ]
+    },
+    {
+      "id": "s02_wall1_3way",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "Wall~1 \\(distinct \\$2\\$-adic invariants\\)\\.\\} (Three) \\$2\\$-adic objects remain (strictly separate)\\. The first is the Kummer \\$2\\$-adic valuation \\$v_2\\\\binom\\{k \\+ L - 1\\}\\{L\\}\\$.*?The second is Haruna's external CSS-code Bockstein obstruction \\$\\\\beta_m\\$, (distinguished from) the dual-rail carrier connecting maps in Release~10.*?The third is the dual-rail carrier's internal split-positive \\$2\\$-adic tower \\$(\\\\delta_m\\(e_m\\) = \\\\eta)\\$ in Release~12",
+      "expected": [
+        "Three",
+        "strictly separate",
+        "distinguished from",
+        "\\delta_m(e_m) = \\eta"
+      ]
+    },
+    {
+      "id": "s02_ends_note",
+      "file": "sections/02_domain_definitions_and_firewalls.tex",
+      "regex": "endomorphism semiring of \\$\\\\smon\\$ is denoted \\$(\\\\EndS_s)\\$ in Theorem~\\\\ref\\{thm:A3plus\\} to keep it distinct from the Macaulay exact locus \\$(\\\\exactE_D)\\$",
+      "expected": [
+        "\\EndS_s",
+        "\\exactE_D"
+      ]
+    },
+    {
+      "id": "a1_query_and_update",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "\\\\mathrm\\{acc\\}_p := (\\\\ell\\(x_\\{p - 1\\} \\\\to x_p\\)) \\\\odot \\\\mathrm\\{acc\\}_\\{p - 1\\} \\\\oplus_M \\\\delta\\(x_p\\) \\\\odot S_i\\(x_p\\).*?R_\\{p - 1\\} := (r\\(x_\\{p - 1\\} \\\\to x_p\\)) \\\\otimes R_p.*?Set \\$(S_\\{i \\+ 1\\}\\(x_p\\) := S_i\\(x_p\\) \\\\oplus_M R_p \\\\odot v_i)\\$",
+      "expected": [
+        "\\ell(x_{p - 1} \\to x_p)",
+        "r(x_{p - 1} \\to x_p)",
+        "S_{i + 1}(x_p) := S_i(x_p) \\oplus_M R_p \\odot v_i"
+      ]
+    },
+    {
+      "id": "a1_maslov_sandwich",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "(\\d+)\\s*(\\\\le)\\s*\\\\frac\\{1\\}\\{\\\\beta\\}\\s*\\\\log y_i\\^\\{\\(\\\\beta\\)\\}\\s*-\\s*y_i\\^\\{\\\\mathrm\\{trop\\}\\}\\s*(\\\\le)\\s*\\\\frac\\{\\\\log i\\}\\{\\\\beta\\}",
+      "expected": [
+        "0",
+        "\\le",
+        "\\le"
+      ]
+    },
+    {
+      "id": "a2_defect_divfree",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "\\\\pi_\\{\\\\mathrm\\{supp\\}\\}\\(y\\)\\s*-\\s*\\\\bigl\\\\lvert\\s*\\\\pi_\\{\\\\mathrm\\{val\\}\\}\\(y\\)\\s*\\\\bigr\\\\rvert\\s*=\\s*(\\d+)\\\\,\\\\Delta_f\\^\\{\\((\\d+)\\)\\}\\(y\\)",
+      "expected": [
+        "2",
+        "2"
+      ]
+    },
+    {
+      "id": "a2_tab3_caption_m1m2",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "with \\$(m_1 \\\\neq m_2)\\$ in the final column of the last row",
+      "expected": [
+        "m_1 \\neq m_2"
+      ]
+    },
+    {
+      "id": "a3_raw_fail",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "a\\(u \\\\sstar v\\) - \\(au\\) \\\\sstar \\(av\\) = \\(1 - a\\) f \\\\onev_s\\s*(\\\\neq)\\s*(\\d+)",
+      "expected": [
+        "\\neq",
+        "0"
+      ]
+    },
+    {
+      "id": "a3_rge0_x_z",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "(Some) non-zerosumfree semirings admit non-faithful actions, exemplified by \\$S = (\\\\RR_\\{\\\\ge 0\\} \\\\times \\\\ZZ)\\$",
+      "expected": [
+        "Some",
+        "\\RR_{\\ge 0} \\times \\ZZ"
+      ]
+    },
+    {
+      "id": "a3_comm_iff",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "a commutative unital semiring \\$S\\$ admits a left \\$S\\$-semimodule action on \\$\\\\smon\\$ (if and only if) there exists a unital semiring homomorphism \\$\\\\chi : S \\\\to \\\\RR_\\{\\\\ge 0\\}\\$",
+      "expected": [
+        "if and only if"
+      ]
+    },
+    {
+      "id": "a3_positivity_hyp",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "every choice of (nonnegative) weights \\$\\\\ell, r : E\\(T\\) \\\\to (\\\\RR_\\{\\\\ge 0\\})\\$ and \\$\\\\delta : V\\(T\\) \\\\to (\\\\RR_\\{\\\\ge 0\\})\\$",
+      "expected": [
+        "nonnegative",
+        "\\RR_{\\ge 0}",
+        "\\RR_{\\ge 0}"
+      ]
+    },
+    {
+      "id": "a3_univ_ineq",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "K\\(x, x\\)\\\\, K\\(y, y\\)\\s*(\\\\ge)\\s*K\\(x, y\\)\\\\, K\\(y, x\\)",
+      "expected": [
+        "\\ge"
+      ]
+    },
+    {
+      "id": "a3_rho_iff",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "If \\$\\\\lvert V\\(T\\) \\\\rvert \\\\ge (\\d+)\\$ and \\$\\\\rho \\\\in \\\\RR\\$,.*?if and only if \\$(\\d+)\\s*(\\\\le)\\s*\\\\rho\\s*(\\\\le)\\s*(\\d+)\\$",
+      "expected": [
+        "2",
+        "0",
+        "\\le",
+        "\\le",
+        "1"
+      ]
+    },
+    {
+      "id": "a3_horner_rho_pos",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "for all \\$(\\\\rho > 0)\\$\\.\\} Let \\$(\\\\rho > 0)\\$ be arbitrary",
+      "expected": [
+        "\\rho > 0",
+        "\\rho > 0"
+      ]
+    },
+    {
+      "id": "a3plus_core",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "\\\\EndS_s \\\\xrightarrow\\{\\\\;\\\\sim\\\\;\\} \\\\End\\(A\\).*?exact cardinality \\$(1 \\+ 2\\^\\{s - \\\\lvert C\\(M\\) \\\\rvert\\})\\$.*?\\\\Aut\\(A\\) \\\\cong \\(\\\\RR_\\{>0\\}\\)\\^s \\\\rtimes S_s.*?M_n\\(\\\\RR_\\{\\\\ge 0\\}\\)\\$ admits (no) left semimodule action.*?\\\\BB \\\\times M_2\\(\\\\RR_\\{\\\\ge 0\\}\\)\\$ admits (no) left semimodule action.*?\\\\smon \\\\iff (n \\\\mid s)",
+      "expected": [
+        "1 + 2^{s - \\lvert C(M) \\rvert}",
+        "no",
+        "no",
+        "n \\mid s"
+      ]
+    },
+    {
+      "id": "a3plus_hypotheses",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "P_\\\\sigma\\^\\{-1\\},\\\\, \\\\varepsilon,\\\\, (\\\\sigma\\(T\\))\\).*?For each integer \\$(n \\\\ge 2)\\$, the subset \\$S_n",
+      "expected": [
+        "\\sigma(T)",
+        "n \\ge 2"
+      ]
+    },
+    {
+      "id": "b2_fwd_intertwine",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "(f \\\\circ \\\\mathcal\\{D\\} = P_D \\\\circ f)\\s*\\\\qquad \\\\text\\{and\\} \\\\qquad\\s*(f \\\\circ \\\\mathcal\\{U\\} = J \\\\circ f)",
+      "expected": [
+        "f \\circ \\mathcal{D} = P_D \\circ f",
+        "f \\circ \\mathcal{U} = J \\circ f"
+      ]
+    },
+    {
+      "id": "c2plus_m_ge_1",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "Let \\$p \\\\ge 3\\$ be odd, \\$(m \\\\ge 1)\\$, and \\$\\[c\\] \\\\in H\\^2\\(G; \\\\FF_p\\)\\$",
+      "expected": [
+        "m \\ge 1"
+      ]
+    },
+    {
+      "id": "a3plus_ops",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "\\(M, \\\\varepsilon, T\\)\\(N, \\\\eta, U\\) &:= \\\\bigl\\(MN,\\\\, \\\\varepsilon \\\\eta,\\\\, \\(\\\\varepsilon U\\) \\\\cup N\\^\\{-1\\}_\\{\\\\mathrm\\{supp\\}\\}\\(T\\)\\\\bigr\\)",
+      "expected": []
+    },
+    {
+      "id": "a4_t42_triples",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "\\\\binom\\{(\\d+)\\}\\{(\\d+)\\} = (\\d+)\\$ leaf triples \\(\\$(\\d+)\\$ strict triples with sorted heights \\$\\((\\d+, \\d+, \\d+)\\)\\$ and \\$(\\d+)\\$ equilateral triples \\$\\((\\d+, \\d+, \\d+)\\)\\$\\)\\. Yet \\$\\\\sigma_1\\(T_\\{4, 2\\}\\) = (\\d+)\\$ and \\$\\\\sigma_2\\(T_\\{4, 2\\}\\) = (\\d+)\\s*(<)\\s*(\\d+) = \\\\Phid\\{1\\}\\(4\\)\\$",
+      "expected": [
+        "8",
+        "3",
+        "56",
+        "24",
+        "1, 1, 2",
+        "32",
+        "1, 1, 1",
+        "4",
+        "8",
+        "<",
+        "10"
+      ]
+    },
+    {
+      "id": "a4_p3_weights",
+      "file": "sections/03_crossroad_a_tree_semirings.tex",
+      "regex": "weight triples \\$\\((\\d+, \\d+, \\d+)\\)\\$ and \\$\\((\\d+, \\d+, \\d+)\\)\\$ both evaluate via~\\\\eqref\\{eq:tree-eval\\} to \\$(\\d+) x_0\\$",
+      "expected": [
+        "1, 2, 1",
+        "2, 1, 1",
+        "4"
+      ]
+    },
+    {
+      "id": "b0_step_01",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "L_D\\(x \\+ 1\\) - L_D\\(x\\) \\\\in \\\\\\{([0-9, ]+)\\\\\\}.*?P_D\\(x \\+ 1\\) - P_D\\(x\\) \\\\in \\\\\\{([0-9, ]+)\\\\\\}",
+      "expected": [
+        "0, 1",
+        "0, 1"
+      ]
+    },
+    {
+      "id": "b1_all_d_fibers",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "P_D\\^\\{-1\\}\\(1\\) = \\\\\\{2, \\\\dots, D \\+ 1\\\\\\}, \\\\qquad P_D\\^\\{-1\\}\\(2\\) = \\\\\\{D \\+ 2\\\\\\}",
+      "expected": []
+    },
+    {
+      "id": "b1_p3_vals",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\\\bigl\\(P_3\\(1\\), \\\\dots, P_3\\(10\\)\\\\bigr\\) = \\(([0-9, ]+)\\)",
+      "expected": [
+        "0, 1, 1, 1, 2, 3, 3, 4, 4, 4"
+      ]
+    },
+    {
+      "id": "b1_pd_nonadd",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\$P_D\\(1 \\+ 1\\) = (\\d+)\\s*(>)\\s*(\\d+) = 2 P_D\\(1\\)\\$ and \\$P_D\\(2 \\+ 2\\) = (\\d+)\\s*(<)\\s*(\\d+) = 2 P_D\\(2\\)\\$",
+      "expected": [
+        "1",
+        ">",
+        "0",
+        "1",
+        "<",
+        "2"
+      ]
+    },
+    {
+      "id": "b1_u2_vals",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\$\\(U_2\\(1\\), \\\\dots, U_2\\(5\\)\\) = \\(([0-9, ]+)\\)\\$ obeys \\$U_2\\(1 \\+ 2\\) = (\\d+)\\s*(>)\\s*(\\d+)",
+      "expected": [
+        "1, 2, 4, 5, 7",
+        "4",
+        ">",
+        "3"
+      ]
+    },
+    {
+      "id": "b1_p3_fibers",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "P_3\\^\\{-1\\}\\(2\\) = \\\\\\{([0-9, ]+)\\\\\\}, \\\\qquad P_3\\^\\{-1\\}\\(3\\) = \\\\\\{([0-9, ]+)\\\\\\}, \\\\qquad P_3\\^\\{-1\\}\\(4\\) = \\\\\\{([0-9, ]+)\\\\\\}",
+      "expected": [
+        "5",
+        "6, 7",
+        "8, 9, 10"
+      ]
+    },
+    {
+      "id": "b1_d4_initial",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\$(2n - 1)\\$ for all \\$n \\\\ge 1\\$ at \\$D = 3\\$, and \\$([0-9, ]+)\\$ for \\$n = 1, 2, 3\\$ followed by \\$(3n - 2)\\$",
+      "expected": [
+        "2n - 1",
+        "1, 4, 9",
+        "3n - 2"
+      ]
+    },
+    {
+      "id": "b1_density_formula",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\\\sim (s_D \\(D - 1\\)!\\\\, n\\^\\{-\\(D - 2\\)\\})",
+      "expected": [
+        "s_D (D - 1)!\\, n^{-(D - 2)}"
+      ]
+    },
+    {
+      "id": "b1_density_d3_d4",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "giving \\$(\\d+/n)\\$ at \\$D = 3\\$ and \\$(\\d+/n\\^2)\\$ at \\$D = 4\\$",
+      "expected": [
+        "4/n",
+        "18/n^2"
+      ]
+    },
+    {
+      "id": "b1_gg_fibers",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "the \\$(\\d+)\\$ libraries partition into two observation fibers of sizes \\$(\\d+)\\$ and \\$(\\d+)\\$, both divisible by \\$(\\d+)\\$",
+      "expected": [
+        "8",
+        "6",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "id": "b1_six_holes",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\\\holes_3 := \\\\\\{([0-9, ]+)\\\\\\}",
+      "expected": [
+        "2, 5, 8, 12, 23, 33"
+      ]
+    },
+    {
+      "id": "b1_hole_threshold",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\$(n \\\\ge 2c \\+ 1)\\$",
+      "expected": [
+        "n \\ge 2c + 1"
+      ],
+      "count": 2
+    },
+    {
+      "id": "b1_fnest_dips",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\\\Fnest\\{3\\}\\(8\\) = (\\d+)\\s*(>)\\s*(\\d+) = \\\\Fnest\\{3\\}\\(9\\)\\$ and \\$\\\\Fnest\\{3\\}\\(18\\) = (\\d+)\\s*(>)\\s*(\\d+) = \\\\Fnest\\{3\\}\\(19\\)\\$",
+      "expected": [
+        "15",
+        ">",
+        "14",
+        "36",
+        ">",
+        "34"
+      ],
+      "count": 2
+    },
+    {
+      "id": "b1_d_ge_9_drop",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "from \\$n = D - 1\\$ to \\$n = D\\$ for all \\$D \\\\ge (\\d+)\\$",
+      "expected": [
+        "9"
+      ]
+    },
+    {
+      "id": "b1_rm_pascal_proof",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\$D_\\{t, q \\+ 1\\} - D_\\{t, q\\} = (D_\\{t - 1, q\\})\\$ for all \\$t \\\\ge 0\\$ \\(equal to \\$0\\$ when \\$t = 0\\$, and equal to \\$(\\\\sum_\\{j = 0\\}\\^\\{t - 1\\} \\\\binom\\{q\\}\\{j\\}) \\\\ge \\\\binom\\{q\\}\\{0\\} = 1 > 0\\$ for every \\$t \\\\ge 1\\$\\) and \\$D_\\{t \\+ 1, q\\} - D_\\{t, q\\} = (\\\\binom\\{q\\}\\{t \\+ 1\\})\\$",
+      "expected": [
+        "D_{t - 1, q}",
+        "\\sum_{j = 0}^{t - 1} \\binom{q}{j}",
+        "\\binom{q}{t + 1}"
+      ]
+    },
+    {
+      "id": "b1_s8_t9",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "At \\$m = (\\d+)\\$, \\$S_8 = (\\d+)\\$.*?\\[(\\d+), (\\d+)\\] = \\[34, S_8 - 34\\].*?\\$T_9 = (\\d+)\\s*(\\\\le)\\s*(\\d+) = S_8 - (\\d+)\\$",
+      "expected": [
+        "8",
+        "120",
+        "34",
+        "86",
+        "45",
+        "\\le",
+        "53",
+        "67"
+      ]
+    },
+    {
+      "id": "b1_mod2_order",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\$D \\+ 2 \\\\in \\\\\\{([0-9, ]+)\\\\\\}\\$ and mod-\\$2\\$ order \\$(\\d+)\\$",
+      "expected": [
+        "5, 6, 7",
+        "8"
+      ]
+    },
+    {
+      "id": "b2_theorem",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\\\mathcal\\{X\\} = \\\\\\{F_0, F_1, \\\\dots, F_\\{q \\+ 1\\}\\\\\\}\\$ and \\$(f\\(F_r\\) = N_D\\(r\\))\\$.*?unique map \\$g : C \\\\to \\\\mathcal\\{L\\}_q\\$ \\(with no monotonicity assumed\\) satisfying \\$g \\\\circ P_D = \\\\mathcal\\{D\\} \\\\circ g\\$ and \\$g \\\\circ J = \\\\mathcal\\{U\\} \\\\circ g\\$ is \\$(g\\(x\\) = F_\\{b\\(x\\)\\})\\$",
+      "expected": [
+        "f(F_r) = N_D(r)",
+        "g(x) = F_{b(x)}"
+      ]
+    },
+    {
+      "id": "b2_phi_step",
+      "file": "sections/04_crossroad_b_scoped_separation.tex",
+      "regex": "\\\\Phid\\{d\\}\\\\bigl\\(N_d\\(m\\) \\+ 1\\\\bigr\\) = N_\\{d \\+ 1\\}\\(m\\) \\+ m \\+ 1",
+      "expected": []
+    },
+    {
+      "id": "c1_ekr_522",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\$(\\d+)\\$ blocks and \\$(\\d+)\\$ gap orbits at \\$n = (\\d+)\\$, \\$s = (\\d+)\\$, \\$k = (\\d+)\\$",
+      "expected": [
+        "4",
+        "12",
+        "5",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "id": "c1_deg_piecewise",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\sum_\\{s = (\\(\\s*n \\+ 1\\s*\\)/2)\\}\\^\\{(n - 1)\\} \\\\binom\\{n\\}\\{s\\}\\\\, r_k\\(s\\) & \\\\text\\{if \\} n \\\\text\\{ is odd\\}.*?(\\\\frac\\{1\\}\\{2\\}\\\\binom\\{n\\}\\{n/2\\})\\\\, r_k\\(n/2\\) \\+ \\\\sum_\\{s = (n/2 \\+ 1)\\}\\^\\{(n - 1)\\} \\\\binom\\{n\\}\\{s\\}\\\\, r_k\\(s\\) & \\\\text\\{if \\} n \\\\text\\{ is even\\}",
+      "expected": [
+        "(n + 1)/2",
+        "n - 1",
+        "\\frac{1}{2}\\binom{n}{n/2}",
+        "n/2 + 1",
+        "n - 1"
+      ]
+    },
+    {
+      "id": "c1_nonstar_lower",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "d_\\{\\\\mathrm\\{nonstar\\}\\}\\(n, k\\)\\s*(\\\\ge)\\s*\\\\binom\\{n\\}\\{(\\d+)\\}\\(A\\(k, 2\\) - 1\\)\\^3",
+      "expected": [
+        "\\ge",
+        "3"
+      ],
+      "count": 2
+    },
+    {
+      "id": "c1_diffuse_n4",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\$([0-9{,}]+) = ([0-9{,}]+) \\+ ([0-9{,}]+) \\+ ([0-9{,}]+)\\$ at \\$k = 1\\$ and \\$([0-9{,}]+) = ([0-9{,}]+) \\+ ([0-9{,}]+) \\+ ([0-9{,}]+)\\$ at \\$k = 2\\$",
+      "expected": [
+        "4{,}913",
+        "729",
+        "2{,}136",
+        "2{,}048",
+        "704{,}969",
+        "91{,}125",
+        "273{,}108",
+        "340{,}736"
+      ]
+    },
+    {
+      "id": "c1_r22_proof",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "r_2\\(2\\) = S\\(2, 1\\) \\\\cdot (\\d+) \\+ S\\(2, 2\\) \\\\cdot (\\d+) = (\\d+)",
+      "expected": [
+        "2",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "c1_pmin_guard",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "P_\\{\\\\min\\} =\\s*\\\\begin\\{cases\\}\\s*n - (\\d+) & \\\\text\\{if \\} b = 1, \\\\\\\\\\s*n \\+ \\\\binom\\{b\\}\\{(\\d+)\\} & \\\\text\\{if \\} b \\\\ge 2,\\s*\\\\end\\{cases\\}",
+      "expected": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "w4a_gcd",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\gcd\\\\bigl\\(M'\\(n, k\\),\\\\, n\\\\, A\\(k, n - 1\\)\\\\bigr\\) = (\\d+)",
+      "expected": [
+        "1"
+      ]
+    },
+    {
+      "id": "w4a_prime_bound",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\$p\\s*(>)\\s*(\\d+)\\\\min\\(k, n - 1\\) \\+ (\\d+)\\$",
+      "expected": [
+        ">",
+        "2",
+        "1"
+      ],
+      "count": 2
+    },
+    {
+      "id": "w4a_r21_credit",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "unified coprimality consequence of Release~21 version~1\\.0\\.1~\\\\cite\\[(Theorem~4\\.2)\\]\\{Yang2026R21\\}",
+      "expected": [
+        "Theorem~4.2"
+      ]
+    },
+    {
+      "id": "w4a_s44_example",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "exponent \\$S\\(4, 4\\) 2\\^0 = (\\d+)\\$ in \\$A\\(4, 4\\)\\$",
+      "expected": [
+        "1"
+      ]
+    },
+    {
+      "id": "c2_powp_start_j0",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\comm\\(c\\)\\(g, h\\) := c\\(g, h\\) - c\\(h, g\\) \\\\bmod p,.*?\\\\powp\\(c\\)\\(g\\) := \\\\sum_\\{j = (\\d+)\\}\\^\\{p - 1\\} c\\(jg, g\\) \\\\bmod p",
+      "expected": [
+        "0"
+      ]
+    },
+    {
+      "id": "c2_odd_scoping",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "In parts~\\\\textup\\{\\(i\\)\\}--\\\\textup\\{\\(iii\\)\\}, assume \\$p \\\\ge (\\d+)\\$ is an odd prime\\. Part~\\\\textup\\{\\(iv\\)\\} treats \\$p = (\\d+)\\$\\.",
+      "expected": [
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "c2_h2_dim",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "dimension \\$(N\\(N \\+ \\d+\\)/2)\\$ \\(equal to \\$(q\\(2q \\+ \\d+\\))\\$ when \\$N = 2q\\$\\)",
+      "expected": [
+        "N(N + 1)/2",
+        "q(2q + 1)"
+      ]
+    },
+    {
+      "id": "c2_split",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "H\\^2\\(C_p\\^N; \\\\FF_p\\) = \\\\ker\\(\\\\comm\\) \\\\oplus \\\\ker\\(\\\\powp\\)",
+      "expected": []
+    },
+    {
+      "id": "c2_isotropy",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\rkp\\\\,\\\\rho\\(G\\)\\s*(\\\\ge)\\s*q",
+      "expected": [
+        "\\ge"
+      ]
+    },
+    {
+      "id": "c2plus_rmin",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "r_\\* := r_\\{\\\\min\\}\\^\\{\\(m\\)\\}\\(\\\\omega, \\\\ell\\) &=\\s*\\\\begin\\{cases\\}\\s*(\\\\frac\\{1\\}\\{2\\}\\\\rk\\(\\\\omega\\|_\\{?\\\\ker \\\\ell\\}?\\)).*?(\\\\frac\\{1\\}\\{2\\}\\\\rk\\(\\\\omega\\)).*?(t - \\\\mathbf\\{1\\}_\\{\\\\\\{m = 1,\\\\ \\\\ell \\\\neq 0,\\\\ \\\\ell\\|_\\{R_\\\\omega\\} = 0\\\\\\}\\})",
+      "expected": [
+        "\\frac{1}{2}\\rk(\\omega|_{\\ker \\ell})",
+        "\\frac{1}{2}\\rk(\\omega)",
+        "t - \\mathbf{1}_{\\{m = 1,\\ \\ell \\neq 0,\\ \\ell|_{R_\\omega} = 0\\}}"
+      ]
+    },
+    {
+      "id": "c2plus_rigidity",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\bigl\\\\\\{t,\\\\, t \\+ 1,\\\\, \\\\dots,\\\\, \\\\min\\(N, r_\\* \\+ 1\\)\\\\bigr\\\\\\}",
+      "expected": []
+    },
+    {
+      "id": "c2_r_eq_q_iff",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "realizes \\$\\[c_\\{p, q\\}\\]\\$ if and only if \\$q = (\\d+)\\$\\. At \\$N = 2q\\$ and \\$r = (q)\\$",
+      "expected": [
+        "1",
+        "q"
+      ]
+    },
+    {
+      "id": "c2_explicit_lift",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\rho\\(a, b\\)\\(u, v\\) := \\\\bigl\\(u \\+ p\\^m \\\\langle b, v \\\\rangle \\\\bmod p\\^\\{m \\+ 1\\},\\\\ v\\\\bigr\\),\\s*\\\\qquad\\s*(d\\(a, b\\) := \\(0, a\\))",
+      "expected": [
+        "d(a, b) := (0, a)"
+      ]
+    },
+    {
+      "id": "c2_c32_c52_counts",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "yielding \\$(\\d+)\\$ classes realizable at \\$r = 0\\$ for \\$m = 1\\$ and \\$(\\d+)\\$ for \\$m \\\\ge 2\\$ \\(similarly \\$(\\d+)\\$ of \\$(\\d+)\\$ at \\$m = 1\\$ and \\$(\\d+)\\$ of \\$(\\d+)\\$ at \\$m \\\\ge 2\\$",
+      "expected": [
+        "25",
+        "9",
+        "121",
+        "125",
+        "25",
+        "125"
+      ]
+    },
+    {
+      "id": "c3_completion",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\Gr\\(\\\\smon\\) \\\\cong \\(\\\\RR\\^s, \\+\\)",
+      "expected": []
+    },
+    {
+      "id": "c3_submonoid",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\$\\\\psi\\(\\\\smon\\)\\$ is a (commutative submonoid) of \\$H\\$",
+      "expected": [
+        "commutative submonoid"
+      ]
+    },
+    {
+      "id": "c4_iff_eq",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "(k_\\{i - 1\\})\\s*\\\\mid\\s*(k_i)\\s*\\\\quad\\s*\\\\text\\{or\\}\\s*\\\\quad\\s*(k_i)\\s*=\\s*(\\d+)",
+      "expected": [
+        "k_{i - 1}",
+        "k_i",
+        "k_i",
+        "1"
+      ]
+    },
+    {
+      "id": "c4_int_cob",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\delta c\\(b, b'\\) := c\\(b\\) \\+ c\\(b'\\) - c\\(b \\\\oplus_p b'\\) = \\\\sum_\\{i = 1\\}\\^\\{H\\} \\\\kappa_p\\(b_i, b'_i\\) \\+ \\\\kappa_p\\\\bigl\\(e\\(b\\), e\\(b'\\)\\\\bigr\\)",
+      "expected": []
+    },
+    {
+      "id": "c4plus_core",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "\\\\delta c_K\\(x, y\\) = \\\\sum_\\{i = 1\\}\\^\\{H\\} \\\\kappa_\\{k_i\\}\\(x_i, y_i\\) \\+ \\\\sum_B \\\\kappa_\\{L_B\\}\\\\bigl\\(E_B\\(x\\), E_B\\(y\\)\\\\bigr\\).*?\\\\beta_\\{L_B, d\\}\\(E_B\\) = -\\\\sum_\\{i \\\\in B\\} \\\\beta_\\{k_i, d\\}\\(\\\\pi_i\\).*?D_\\{i \\+ 1\\}\\(x, y\\) := \\\\left\\\\lfloor \\\\frac\\{k_\\{i \\+ 1\\} D_i\\(x, y\\) \\+ s_i\\(x\\) \\+ s_i\\(y\\)\\}\\{k_i\\} \\\\right\\\\rfloor.*?\\[G_K : L_K\\] = \\\\prod_\\{i \\\\in I_\\{>1\\}\\} q_i.*?\\\\prod_\\{i \\\\in I_\\{>1\\}\\} \\\\frac\\{q_i \\+ 1\\}\\{2 q_i\\}.*?\\\\max_\\{x \\\\in G_K\\} h_K\\(x\\) = \\\\left\\\\lfloor \\\\sum_\\{i = 1\\}\\^\\{H\\} \\\\frac\\{k_i - \\\\gcd\\(k_i, k_\\{i \\+ 1\\}\\)\\}\\{k_i k_\\{i \\+ 1\\}\\} \\\\right\\\\rfloor",
+      "expected": []
+    },
+    {
+      "id": "c4plus_neg_witnesses",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "at \\$K = \\(2, 3\\)\\$.*?= (\\d+)\\$ differs from .*?= (\\d+)\\$.*?At \\$K = \\(2, 3, 2\\)\\$.*?\\\\delta c_K = (\\d+)\\$, coordinate-carry sum \\$(\\d+)\\$, canonical terminal carry \\$\\\\kappa_6\\(E\\(x\\), E\\(y\\)\\) = (\\d+)\\$, and correction \\$\\\\delta h_K = (\\d+)\\$",
+      "expected": [
+        "0",
+        "1",
+        "4",
+        "2",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "c4_zero_class_remark",
+      "file": "sections/05_crossroad_c_odd_prime_and_cohomology.tex",
+      "regex": "representing the (zero class) in \\$H\\^2\\(C_p\\^H; \\\\FF_p\\)\\$.*?whose (nonzero) classes lie outside.*?(\\\\ker\\(\\\\comm\\) \\\\cap \\\\ker\\(\\\\powp\\) = \\\\\\{0\\\\\\})",
+      "expected": [
+        "zero class",
+        "nonzero",
+        "\\ker(\\comm) \\cap \\ker(\\powp) = \\{0\\}"
+      ]
+    },
+    {
+      "id": "s06_disclosure_zero_lean",
+      "file": "sections/06_open_problems_and_disclosure.tex",
+      "regex": "with (zero) new Lean~4 formalization",
+      "expected": [
+        "zero"
+      ]
+    },
+    {
+      "id": "app_a12_rounding",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "rounds each reported maximum error to \\$(\\d+)\\$ decimal places",
+      "expected": [
+        "6"
+      ]
+    },
+    {
+      "id": "app_f05_baseline_note",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "\\$67 \\\\times 67 = 4\\{,\\}489\\$.*?\\$40\\$ non-flag and \\$5\\$ flag subspaces \\(\\$45 \\\\times 45 = 2\\{,\\}025\\$ pairs\\).*?\\$2\\^\\{10\\} = 1\\{,\\}024\\$ subsets",
+      "expected": []
+    },
+    {
+      "id": "app_c2_totals",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "totaling \\$([0-9{,}]+)\\$ pair checks.*?totaling \\$([0-9{,}]+)\\$ pair checks.*?combined total of \\$([0-9{,}]+)\\$ connecting-cocycle checks",
+      "expected": [
+        "29{,}004",
+        "2{,}415",
+        "31{,}419"
+      ]
+    },
+    {
+      "id": "app_c1_sum",
+      "file": "sections/A_artifact_map.tex",
+      "regex": "\\$([0-9{,}]+) = (\\d+) \\\\cdot 3\\^4 \\+ (\\d+) \\\\cdot 5\\^4 \\+ (\\d+) \\\\cdot 7\\^4\\$",
+      "expected": [
+        "199{,}808",
+        "32",
+        "62",
+        "66"
+      ]
+    }
+  ]
+}

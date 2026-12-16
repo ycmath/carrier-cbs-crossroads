@@ -1,0 +1,284 @@
+\FloatBarrier
+\section{Crossroad A. Tree Semirings and Floor Monoids}\label{sec:crossroad-a}
+
+\subsection{Universal rooted-tree semiring factorization}\label{subsec:A1}
+
+Let $(R, \oplus, \otimes, \mathbf{0}_R, \mathbf{1}_R)$ be a commutative semiring (with $\mathbf{0}_R \otimes a = \mathbf{0}_R$ for all $a \in R$) and let $(M, \oplus_M, \mathbf{0}_M, \odot)$ be a left $R$-semimodule, so that $(M, \oplus_M, \mathbf{0}_M)$ is a commutative monoid and the action $\odot : R \times M \to M$ satisfies distributivity in both arguments, scalar associativity $(a \otimes b) \odot v = a \odot (b \odot v)$, unitality $\mathbf{1}_R \odot v = v$, and the two zero laws $a \odot \mathbf{0}_M = \mathbf{0}_M$ and $\mathbf{0}_R \odot v = \mathbf{0}_M$. On a rooted tree $T$ with root $\emptyset$, ancestor partial order $\preceq$, edge weights $\ell, r : E(T) \to R$, and node increments $\delta : V(T) \to R$, define the directed path products
+\begin{equation}\label{eq:path-products}
+L(x, u) := \bigotimes_{e \in \mathrm{path}(u \to x)} \ell(e),
+\qquad
+R(y, u) := \bigotimes_{e \in \mathrm{path}(u \to y)} r(e)
+\end{equation}
+whenever $u \preceq x$ and $u \preceq y$, with the empty product equal to $\mathbf{1}_R$, and define the ancestor-factored kernel
+\begin{equation}\label{eq:ancestor-kernel}
+K(x, y) := \bigoplus_{u \preceq \lca(x, y)} L(x, u) \otimes \delta(u) \otimes R(y, u) \qquad \bigl(x, y \in V(T)\bigr).
+\end{equation}
+
+\begin{theorem}[Universal rooted-tree factorization, A1]\label{thm:A1}
+Let $(R, \oplus, \otimes, \mathbf{0}_R, \mathbf{1}_R)$ be a commutative semiring, let $(M, \oplus_M, \mathbf{0}_M, \odot)$ be a left $R$-semimodule, and let $T$ be a rooted tree with weights $\ell, r : E(T) \to R$ and $\delta : V(T) \to R$. Initialize $S_0(u) := \mathbf{0}_M$ for every $u \in V(T)$. Given a sequence of nodes $a_0, \dots, a_{n - 1} \in V(T)$ and payloads $v_0, \dots, v_{n - 1} \in M$, at each step $i \in \{0, \dots, n - 1\}$ with ancestor chain $x_0 = \emptyset \prec x_1 \prec \dots \prec x_{D_i} = a_i$ perform two passes.
+\begin{enumerate}
+\item \emph{Root-down query.} Set $\mathrm{acc}_0 := \delta(x_0) \odot S_i(x_0)$ and, for $1 \le p \le D_i$,
+\[
+\mathrm{acc}_p := \ell(x_{p - 1} \to x_p) \odot \mathrm{acc}_{p - 1} \oplus_M \delta(x_p) \odot S_i(x_p).
+\]
+\item \emph{Bottom-up update.} Set $R_{D_i} := \mathbf{1}_R$ and $R_{p - 1} := r(x_{p - 1} \to x_p) \otimes R_p$ for $p = D_i, \dots, 1$. Set $S_{i + 1}(x_p) := S_i(x_p) \oplus_M R_p \odot v_i$ for $p = D_i, \dots, 0$, and $S_{i + 1}(u) := S_i(u)$ for all $u \notin \{x_0, \dots, x_{D_i}\}$.
+\end{enumerate}
+Then for every $i \in \{0, \dots, n - 1\}$, including $i = 0$ and root-only queries $D_i = 0$, the identities
+\begin{equation}\label{eq:A1-invariants}
+S_i(u) = \bigoplus_{\substack{j < i \\ u \preceq a_j}} R(a_j, u) \odot v_j \quad \bigl(u \in V(T)\bigr),
+\qquad
+\mathrm{acc}_{D_i} = \bigoplus_{j < i} K(a_i, a_j) \odot v_j
+\end{equation}
+hold in $M$. Storing unvisited node accumulators implicitly as $\mathbf{0}_M$, step~$i$ uses $O(D_i + 1)$ algebraic operations in $R$ and $M$, realized in $O(D_i + 1)$ time on a parent-pointer trie.
+\end{theorem}
+
+\begin{proof}
+We first verify the state invariant by induction on $i$. At $i = 0$ every $S_0(u) = \mathbf{0}_M$ matches the empty sum. Assuming the invariant holds at step~$i$, downward induction from $p = D_i$ to $p = 0$ yields $R_p = R(a_i, x_p)$, because $R_{D_i} = \mathbf{1}_R = R(a_i, a_i)$ and $r(x_{p - 1} \to x_p) \otimes R(a_i, x_p) = R(a_i, x_{p - 1})$. Since $u \preceq a_i$ holds if and only if $u \in \{x_0, \dots, x_{D_i}\}$, the update preserves the invariant for $S_{i + 1}(u)$ at every $u \in V(T)$.
+
+Next we show by upward induction on $p \in \{0, \dots, D_i\}$ that
+\[
+\mathrm{acc}_p = \bigoplus_{q = 0}^{p} \bigl(L(x_p, x_q) \otimes \delta(x_q)\bigr) \odot S_i(x_q).
+\]
+At $p = 0$, $L(x_0, x_0) = \mathbf{1}_R$, giving $\delta(x_0) \odot S_i(x_0) = \mathrm{acc}_0$ (including $D_i = 0$, and giving $\mathbf{0}_M$ at $i = 0$ by $a \odot \mathbf{0}_M = \mathbf{0}_M$). For $1 \le p \le D_i$, substituting the induction hypothesis into $\mathrm{acc}_p$ and applying left-distributivity and scalar associativity multiplies the $q$-th term by $\ell(x_{p - 1} \to x_p)$, turning $L(x_{p - 1}, x_q)$ into $L(x_p, x_q)$, while the added term supplies $q = p$ via $L(x_p, x_p) = \mathbf{1}_R$. Setting $p = D_i$, substituting~\eqref{eq:A1-invariants} for $S_i(x_q)$, and expanding yields
+\[
+\mathrm{acc}_{D_i}
+= \bigoplus_{q = 0}^{D_i} \bigoplus_{\substack{j < i \\ x_q \preceq a_j}} \bigl(L(a_i, x_q) \otimes \delta(x_q) \otimes R(a_j, x_q)\bigr) \odot v_j.
+\]
+For each $j < i$, an ancestor $x_q$ of $a_i$ satisfies $x_q \preceq a_j$ if and only if $x_q \preceq \lca(a_i, a_j)$. Exchanging the two finite sums in the commutative monoid $(M, \oplus_M, \mathbf{0}_M)$ gives $\mathrm{acc}_{D_i} = \bigoplus_{j < i} K(a_i, a_j) \odot v_j$. Each pass touches exactly $D_i + 1$ vertices with $O(1)$ operations per vertex.
+\end{proof}
+
+Four specializations connect Theorem~\ref{thm:A1} to Domain~I and Domain~II.
+
+\begin{corollary}[Four specializations of Theorem~\ref{thm:A1}]\label{cor:A1-spec}
+In the setting of Theorem~\ref{thm:A1}, the following hold.
+\begin{enumerate}
+\item \emph{Exponential tree-distance streaming.} Fix $\rho \in [0, 1]$ and take $R = \RR_{\ge 0}$ (or the evaluated subsemiring $\QQ_{\ge 0}[\rho, 1 - \rho^2] \subseteq \RR_{\ge 0}$), $M = \RR^d$, $\ell(e) = r(e) = \rho$, $\delta(\emptyset) = 1$, and $\delta(u) = 1 - \rho^2 \in \RR_{\ge 0}$ for $\lvert u \rvert \ge 1$. Then $K(x, y) = \rho^{d_T(x, y)}$ for all $x, y \in V(T)$, reproducing causal streaming~\cite[Section~5]{Yang2026Bridge}. At $\rho = 0$ (with $0^0 := 1$), $K(x, y) = \mathbf{1}_{x = y}$, returning exact-label match sums.
+\item \emph{Tropical streaming and Maslov bound.} Take $R = (\RR \cup \{-\infty\}, \max, +, -\infty, 0)$, $M = R$, $\ell(e) = r(e) = -\lambda$ ($\lambda > 0$), and $\delta(u) = 0$. Then $K(x, y) = -\lambda\, d_T(x, y)$ and $\mathrm{acc}_{D_i} = y_i^{\mathrm{trop}} := \max_{j < i}(v_j - \lambda\, d_T(a_i, a_j))$ for real payloads $v_j$ (with $y_0^{\mathrm{trop}} = -\infty$). Setting $z_j := v_j - \lambda\, d_T(a_i, a_j)$ and applying part~\textup{(i)} with $\rho_\beta := e^{-\beta \lambda}$ and exponentiated payloads $v_j^{(\beta)} := e^{\beta v_j}$ gives $y_i^{(\beta)} := \sum_{j < i} e^{\beta z_j}$ satisfying
+\begin{equation}\label{eq:maslov-sandwich}
+0 \le \frac{1}{\beta} \log y_i^{(\beta)} - y_i^{\mathrm{trop}} \le \frac{\log i}{\beta} \qquad (i \ge 1,\ \beta > 0),
+\end{equation}
+while $\lim_{\beta \to \infty} \frac{1}{\beta} \log(1 - e^{-2\beta\lambda}) = 0 = \mathbf{1}_R$ for $\lambda > 0$. At $\lambda = 0$, the nonroot increment vanishes (logarithm $-\infty$) while $\delta(\emptyset) = 1$ yields the constant limit kernel $0$.
+\item \emph{Observable-LCA monotonicity criterion.} Take $R = (\RR \cup \{-\infty\}, \max, +, -\infty, 0)$, $\ell(e) = r(e) = 0$, and $\delta(u) = H(u) \in \RR$. Put $H^\uparrow(v) := \max_{u \preceq v} H(u)$. Then $K(x, y) = H^\uparrow(\lca(x, y))$, so for every query set $\mathcal{Q} \subseteq V(T)^2$,
+\begin{equation}\label{eq:obs-lca-iff}
+K(x, y) = H(\lca(x, y))\ \forall (x, y) \in \mathcal{Q}
+\iff
+H(v) = H^\uparrow(v)\ \forall v \in \lca(\mathcal{Q}).
+\end{equation}
+\item \emph{Additive dual-rail ancestor sums.} Take the product semiring $R = \RR_{\ge 0} \times \RR_{\ge 0}$ with componentwise addition and multiplication, unit $(1, 1)$, $M = R$, $\ell(e) = r(e) = (1, 1)$, $\delta(u) = (\theta_u^+, \theta_u^-)$ for $u \in \intr(T)$, and $\delta(u) = (0, 0)$ on leaves. Then $K(x, y) = (M_+(\lca(x, y)),\, M_-(\lca(x, y)))$, recovering $h^{(s)} = M_+ + M_-$, $h^{(p)} = M_+ - M_-$, and $\Delta_2^{\mathrm{EDROH}} = 2\min(M_+, M_-)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(i), let $c := \lcp(x, y)$ so $d_T(x, y) = \lvert x \rvert + \lvert y \rvert - 2c$. The sum in~\eqref{eq:ancestor-kernel} telescopes as
+\[
+\rho^{\lvert x \rvert + \lvert y \rvert} + \sum_{q = 1}^{c} \rho^{\lvert x \rvert + \lvert y \rvert - 2q}(1 - \rho^2) = \rho^{\lvert x \rvert + \lvert y \rvert - 2c} = \rho^{d_T(x, y)},
+\]
+valid for $c = 0$ and, under $0^0 = 1$, for $\rho = 0$ (where the sole surviving term occurs when $\lvert x \rvert = \lvert y \rvert = c$, giving $\mathbf{1}_{x = y}$). For~(ii), the summand $-\lambda(\lvert x \rvert - q) + 0 - \lambda(\lvert y \rvert - q)$ is maximized over $0 \le q \le c$ at $q = c$, yielding $K(x, y) = -\lambda\, d_T(x, y)$. For $i \ge 1$ and $\beta > 0$, writing $M_i := \max_{j < i} z_j$, the elementary inequalities $e^{\beta M_i} \le \sum_{j < i} e^{\beta z_j} \le i e^{\beta M_i}$ yield~\eqref{eq:maslov-sandwich} upon taking logarithms and dividing by $\beta$. For~(iii), $K(x, y) = \max_{u \preceq \lca(x, y)} H(u) = H^\uparrow(\lca(x, y))$, from which~\eqref{eq:obs-lca-iff} is immediate. Part~(iv) is direct substitution into~\eqref{eq:ancestor-kernel}.
+\end{proof}
+
+When $\lca(\mathcal{Q}) = V(T)$ (for instance, when $\mathcal{Q}$ contains all diagonal pairs $(v, v)$), condition~\eqref{eq:obs-lca-iff} is equivalent to $H$ being nondecreasing along every root-to-node path. When $\mathcal{Q}$ contains only distinct-leaf pairs, $\lca(\mathcal{Q})$ contains only branching vertices. For example, setting $H(\emptyset) = 1$ and $H((0)) = H((1)) = 0$ on a cherry tree satisfies~\eqref{eq:obs-lca-iff} on $\mathcal{Q} = \{((0), (1))\}$ while decreasing from root to leaf. On a monomial tree of Release~18~\cite{Yang2026R18}, the support height $H^{(s)}(u) := \sum_{w \preceq u,\, w \in \intr(T)} \lvert \theta_w \rvert$ increases strictly across internal edges and remains constant across leaf edges, so it is nondecreasing everywhere. On the signed height $H^{(p)}$, a negative nonroot weight violates monotonicity (on the three-leaf tree with root weight $1$ and internal child weight $-1$, the heights drop $1 \to 0$ with $H^\uparrow = 1 \neq 0$, and on the four-leaf tree with internal weights $2, -1, 1$, signed heights run $2 \to 1 \to 2$ while support heights run $2 \to 3 \to 4$), whereas a negative root weight alone preserves monotonicity (weights $-5$ at the root and $1$ at a child yield heights $-5 \to -4$).
+
+\subsection{Unconditional uniqueness of floor-preserving scaling}\label{subsec:A2}
+
+Fix $s \ge 1$ and $f > 0$, and write $A := \smon$ and $I := [f, \infty)^s = A \setminus \{0_s\}$. Define $\odot_f : \RR_{\ge 0} \times A \to A$ by
+\begin{equation}\label{eq:odot-f}
+0 \odot_f u := 0_s, \qquad a \odot_f 0_s := 0_s, \qquad a \odot_f \sfK(m) := \sfK(am) \quad \bigl(a > 0,\ m \in \RR_{\ge 0}^s\bigr).
+\end{equation}
+
+\begin{theorem}[Unconditional uniqueness and lifted streaming, A2']\label{thm:A2}
+Fix $s \ge 1$ and $f > 0$.
+\begin{enumerate}
+\item \emph{Uniqueness from two axioms.} Let $\odot : \RR_{>0} \times A \to A$ satisfy the two axioms
+\begin{align*}
+\textup{(D)} \quad & (a + b) \odot u = (a \odot u) \sstar (b \odot u) && (a, b > 0,\ u \in A), \\
+\textup{(U)} \quad & 1 \odot u = u && (u \in A).
+\end{align*}
+Then $a \odot u = a \odot_f u$ for every $a > 0$ and every $u \in A$. Extending the scalar domain to $\RR_{\ge 0}$, axioms \textup{(D)} and \textup{(U)} leave freedom solely in the values $0 \odot u$ for $u \in I$, witnessed by the map $\odot_{\mathrm{alt}}$ agreeing with $\odot_f$ on $\RR_{>0} \times A$ with $0 \odot_{\mathrm{alt}} 0_s := 0_s$ and $0 \odot_{\mathrm{alt}} u := 0_R$ for $u \in I$, which satisfies all five other semimodule axioms. Adjoining
+\[
+\textup{(Z)} \quad 0 \odot u = 0_s \qquad (u \in A)
+\]
+uniquely determines $\odot = \odot_f$ as the sole left $\RR_{\ge 0}$-semimodule structure on $(A, \sstar, 0_s)$, and this action is faithful.
+\item \emph{Lifted exponential streaming.} For every $\lambda \ge 0$ ($\rho = e^{-\lambda} \in (0, 1]$), Theorem~\ref{thm:A1} with $R = \RR_{\ge 0}$ and $M = (A, \sstar, 0_s, \odot_f)$ computes $y_i = \BigStarf{j < i} (\rho^{d_T(a_i, a_j)} \odot_f u_j)$ in $O(D_i + 1)$ operations (including $\lambda = 0$, where $0 \odot_f S_i(x_p) = 0_s$ annihilates nonroot terms and yields $S_i(\emptyset)$). For arbitrary finite nonnegative scalars $a_j \ge 0$ and states $u_j \in A$, writing $Y := \BigStarf{j} (a_j \odot_f u_j)$,
+\begin{equation}\label{eq:support-union}
+\mu(Y) = \sum_j a_j \mu(u_j), \qquad \supp\,\mu(Y) = \bigcup_{j\colon a_j > 0} \supp\,\mu(u_j),
+\end{equation}
+and $Y \in I$ holds if and only if some index $j$ satisfies both $a_j > 0$ and $u_j \in I$.
+\item \emph{Division-free defect law and cancellation amplification.} At $s = 2$, the readouts $\pi_{\mathrm{val}}(u) := \mu_1(u) - \mu_2(u)$ and $\pi_{\mathrm{supp}}(u) := \mu_1(u) + \mu_2(u)$ are $\RR_{\ge 0}$-semimodule homomorphisms satisfying
+\begin{equation}\label{eq:defect-divfree}
+\pi_{\mathrm{supp}}(y) - \bigl\lvert \pi_{\mathrm{val}}(y) \bigr\rvert = 2\,\Delta_f^{(2)}(y) \qquad \bigl(y \in A_f^{(2)}\bigr).
+\end{equation}
+For lifted signed scalar payloads $u_j := \sfK(v_j^+, v_j^-)$ and output $y_i = \BigStarf[2]{j < i} (\rho^{d_T(a_i, a_j)} \odot_f u_j)$, whenever $\pi_{\mathrm{val}}(y_i) \neq 0$,
+\begin{equation}\label{eq:cancelamp-defect}
+\CancelAmp(i) = 1 + \frac{2\,\Delta_f^{(2)}(y_i)}{\lvert \pi_{\mathrm{val}}(y_i) \rvert},
+\end{equation}
+and under the same condition $\pi_{\mathrm{val}}(y_i) \neq 0$ one has $\CancelAmp(i) = 1$ if and only if $\Delta_f^{(2)}(y_i) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), record two properties of $(A, \sstar, 0_s)$ from~\eqref{eq:srail-op}. Property~\textup{(F1)} is additivity $\mu(x \sstar y) = \mu(x) + \mu(y)$. Property~\textup{(F2)} is $x \sstar y = 0_s \iff x = y = 0_s$, which follows because $0_s$ is the identity and $I$ is an ideal. Direct verification shows that $\odot_f$ satisfies all six left $\RR_{\ge 0}$-semimodule axioms and is faithful (if $a \odot_f u = b \odot_f u$ at $u = \sfK(\onev_s)$, then $a = 0$ forces $b = 0$, and $a, b > 0$ forces $a \onev_s = b \onev_s$).
+
+Now let $\odot : \RR_{>0} \times A \to A$ satisfy~\textup{(D)} and~\textup{(U)}. Induction on $k \ge 1$ using~\textup{(D)} gives $(ka) \odot u = (a \odot u)^{\star k}$, and~\textup{(U)} gives $u = ((1/n) \odot u)^{\star n}$ for every integer $n \ge 1$.
+\begin{itemize}
+\item If $u = 0_s$, applying~\textup{(F2)} repeatedly gives $(1/n) \odot 0_s = 0_s$, hence $q \odot 0_s = 0_s$ for every $q \in \QQ_{>0}$. For any real $a > 0$, choose $q' \in \QQ_{>0}$ with $q' > a$. Then $0_s = q' \odot 0_s = (a \odot 0_s) \sstar ((q' - a) \odot 0_s)$, so~\textup{(F2)} forces $a \odot 0_s = 0_s$.
+\item If $u = \sfK(m) \in I$, then $u \neq 0_s$, so~\textup{(F2)} forces $w_n := (1/n) \odot u \in I$. By~\textup{(F1)}, $n \mu(w_n) = m$, so $\mu(w_n) = m/n$. For every $q = k/n \in \QQ_{>0}$, since $I$ is an ideal, $q \odot u = w_n^{\star k} \in I$ with $\mu(q \odot u) = qm$. For any real $a > 0$ and rationals $0 < q < a < q'$, writing $a \odot u = (q \odot u) \sstar ((a - q) \odot u)$ places $a \odot u \in I$ and gives $\mu(a \odot u) = qm + \mu((a - q) \odot u) \ge qm$ coordinatewise (as $\mu$ takes values in $\RR_{\ge 0}^s$). Likewise $q' \odot u = (a \odot u) \sstar ((q' - a) \odot u)$ yields $\mu(a \odot u) \le q'm$ coordinatewise. Letting $q \uparrow a$ and $q' \downarrow a$ forces $\mu(a \odot u) = am$ and $a \odot u \in I$, hence $a \odot u = \sfK(am) = a \odot_f u$.
+\end{itemize}
+Suppose next that $\odot$ extends to $\RR_{\ge 0} \times A$ preserving~\textup{(D)} and~\textup{(U)}. By~\textup{(D)}, $0 \odot u = (0 \odot u) \sstar (0 \odot u)$ is idempotent in $A$. The sole idempotents of $A$ are $0_s$ and $0_R$ (since $\sfK(m) \sstar \sfK(m) = \sfK(2m) = \sfK(m)$ forces $m = 0$). At $u = 0_s$, $0_s = 1 \odot 0_s = (0 \odot 0_s) \sstar 0_s = 0 \odot 0_s$. At $u \in I$, $0 \odot u \in \{0_s, 0_R\}$, and axiom~\textup{(Z)} uniquely selects $0 \odot u = 0_s$. Conversely, for $\odot_{\mathrm{alt}}$, the remaining five axioms hold by case inspection: $1 \odot_{\mathrm{alt}} u = u$, $a \odot_{\mathrm{alt}} 0_s = 0_s$, $(0 + b) \odot_{\mathrm{alt}} \sfK(m) = 0_R \sstar (b \odot_{\mathrm{alt}} \sfK(m))$ because $0_R$ is the identity of $I$, $0 \odot_{\mathrm{alt}} (u \sstar v)$ equals $0_s$ when $u = v = 0_s$ and $0_R = 0_R \sstar 0_s = 0_R \sstar 0_R$ otherwise, and $(ab) \odot_{\mathrm{alt}} u = 0_R = a \odot_{\mathrm{alt}} (b \odot_{\mathrm{alt}} u)$ whenever $u \in I$ and $ab = 0$.
+
+For~(ii), Corollary~\ref{cor:A1-spec}(i) with $M = A$ proves the streaming recurrence. For each term $a_j \odot_f u_j$, equation~\eqref{eq:odot-f} gives $\mu(a_j \odot_f u_j) = a_j \mu(u_j)$, and $a_j \odot_f u_j \in I$ holds if and only if $a_j > 0$ and $u_j \in I$. Induction with~\textup{(F1)} and~\textup{(F2)} yields~\eqref{eq:support-union} and the admission criterion, since every $a_j \mu_r(u_j) \ge 0$.
+
+For~(iii), additivity and positive homogeneity of $\mu$ make $\pi_{\mathrm{val}}$ and $\pi_{\mathrm{supp}}$ semimodule homomorphisms. For any $y \in A_f^{(2)}$ with $(m_1, m_2) = \mu(y) \in \RR_{\ge 0}^2$, the identity ${(m_1 + m_2)} - \lvert m_1 - m_2 \rvert = 2 \min(m_1, m_2) = 2\Delta_f^{(2)}(y)$ gives~\eqref{eq:defect-divfree}. Setting $u_j = \sfK(v_j^+, v_j^-)$ gives $\pi_{\mathrm{val}}(y_i) = \sum_{j < i} \rho^{d_T(a_i, a_j)} v_j$ and $\pi_{\mathrm{supp}}(y_i) = \sum_{j < i} \rho^{d_T(a_i, a_j)} \lvert v_j \rvert$ by~(ii). Dividing~\eqref{eq:defect-divfree} by $\lvert \pi_{\mathrm{val}}(y_i) \rvert > 0$ produces~\eqref{eq:cancelamp-defect} and the equivalence.
+\end{proof}
+
+Table~\ref{tab:defect-boundaries} summarizes~\eqref{eq:defect-divfree} and~\eqref{eq:cancelamp-defect} on the degenerate states of $A_f^{(2)}$, distinguishing the unresolved state $0_s$, the admitted neutral state $0_R$, and balanced conflict $\sfK(t, t)$ with $t > 0$. By Theorem~\ref{thm:A2}(ii), neither $0_R$ nor a spurious conflict arises unless an admitted state enters with strictly positive weight.
+
+\begin{table}[ht]
+\centering
+\caption{Readouts of $A_f^{(2)}$ in the division-free defect identity~\eqref{eq:defect-divfree} ($t > 0$, $m_1, m_2 \ge 0$, with $m_1 \neq m_2$ in the final column of the last row).}
+\label{tab:defect-boundaries}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+State $y \in A_f^{(2)}$ & $\mu(y)$ & $\pi_{\mathrm{val}}(y)$ & $\pi_{\mathrm{supp}}(y)$ & $2\Delta_f^{(2)}(y)$ & $\CancelAmp$ \\
+\midrule
+$0_s$ (\texttt{UNK}) & $(0, 0)$ & $0$ & $0$ & $0$ & undefined ($\pi_{\mathrm{val}} = 0$) \\
+$0_R = \sfK(0, 0)$ & $(0, 0)$ & $0$ & $0$ & $0$ & undefined ($\pi_{\mathrm{val}} = 0$) \\
+$\sfK(t, 0)$ & $(t, 0)$ & $t$ & $t$ & $0$ & $1$ \\
+$\sfK(t, t)$ & $(t, t)$ & $0$ & $2t$ & $2t$ & undefined ($\pi_{\mathrm{val}} = 0$) \\
+$\sfK(m_1, m_2)$ & $(m_1, m_2)$ & $m_1 - m_2$ & $m_1 + m_2$ & $2\min(m_1, m_2)$ & $1 + 2\Delta_f^{(2)} / \lvert \pi_{\mathrm{val}} \rvert$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Semiring obstructions and the Horner subtree-exclusion lift}\label{subsec:A3}
+
+\begin{theorem}[Semiring actions, factorization bound, and Horner lift, A3]\label{thm:A3}
+Fix $s \ge 1$ and $f > 0$.
+\begin{enumerate}
+\item \emph{Failure of coordinatewise scaling.} For every $0 < a < 1$, coordinatewise scaling gives $a \cdot 0_R = af \onev_s \notin \smon$. For every real $a > 0$ with $a \neq 1$, choosing $t \ge \max(f, f/a)$ and $u = v = t \onev_s$ keeps $u, v, au, av \in \smon$ while
+\begin{equation}\label{eq:raw-scale-fail}
+a(u \sstar v) - (au) \sstar (av) = (1 - a) f \onev_s \neq 0.
+\end{equation}
+\item \emph{Semiring actions and faithfulness.} Let $S$ be a unital semiring with additive-unit ideal $V(S) := \{a \in S : \exists b \in S,\ a + b = 0_S\}$. Under any unital map $\odot : S \times \smon \to \smon$ obeying~\textup{(D)}, \textup{(U)}, and~\textup{(Z)}, every $a \in V(S)$ satisfies $a \odot u = 0_s$ for all $u \in \smon$. Consequently, any faithful action forces $V(S) = \{0_S\}$ ($S$ is zerosumfree), and no ring admits a unital action on $\smon$. Some non-zerosumfree semirings admit non-faithful actions, exemplified by $S = \RR_{\ge 0} \times \ZZ$ acting via $(x, n) \odot u := x \odot_f u$ despite $(0, 1) + (0, -1) = (0, 0)$. Moreover, a commutative unital semiring $S$ admits a left $S$-semimodule action on $\smon$ if and only if there exists a unital semiring homomorphism $\chi : S \to \RR_{\ge 0}$.
+\item \emph{Universal inequality for nonnegative ancestor-factored kernels.} For every rooted tree $T$ and every choice of nonnegative weights $\ell, r : E(T) \to \RR_{\ge 0}$ and $\delta : V(T) \to \RR_{\ge 0}$, the kernel~\eqref{eq:ancestor-kernel} obeys
+\begin{equation}\label{eq:universal-a1-ineq}
+K(x, x)\, K(y, y) \ge K(x, y)\, K(y, x) \qquad \bigl(x, y \in V(T)\bigr).
+\end{equation}
+If $\lvert V(T) \rvert \ge 2$ and $\rho \in \RR$, then $\rho^{d_T(x, y)}$ admits a nonnegative factorization of the form~\eqref{eq:ancestor-kernel} if and only if $0 \le \rho \le 1$.
+\item \emph{Horner subtree-exclusion lift for all $\rho > 0$.} Let $\rho > 0$ be arbitrary, and let $(a_i, u_i)_{i = 0}^{n - 1}$ be a stream in $V(T) \times \smon$. Maintain the node accumulators
+\[
+\mathrm{self}_i(u) := \BigStarf{\substack{j < i \\ a_j = u}} u_j,
+\qquad
+S_i(u) := \BigStarf{\substack{j < i \\ u \preceq a_j}} \bigl(\rho^{\lvert a_j \rvert - \lvert u \rvert} \odot_f u_j\bigr),
+\]
+together with the set $\ch_i(u)$ of active children of $u$ visited before step~$i$. For $a_i$ with ancestor chain $x_0 = \emptyset \prec \dots \prec x_{D_i} = a_i$, set
+\begin{equation}\label{eq:horner-excl}
+E_q := \mathrm{self}_i(x_q) \sstar \BigStarf{\substack{c \in \ch_i(x_q) \\ c \neq x_{q + 1}}} \bigl(\rho \odot_f S_i(c)\bigr) \quad (0 \le q < D_i),
+\quad
+E_{D_i} := S_i(a_i),
+\end{equation}
+and iterate $\mathrm{acc}_0 := E_0$, $\mathrm{acc}_q := (\rho \odot_f \mathrm{acc}_{q - 1}) \sstar E_q$ for $1 \le q \le D_i$. Then
+\begin{equation}\label{eq:horner-out}
+\mathrm{acc}_{D_i} = \BigStarf{j < i} \bigl(\rho^{d_T(a_i, a_j)} \odot_f u_j\bigr)
+\end{equation}
+using only the positive scalars $1$ and $\rho$, without subtraction or division, in $O(D_i + 1 + \sum_{q = 0}^{D_i - 1} \lvert \ch_i(x_q) \rvert)$ monoid operations (or $O((D_i + 1) \log \Delta_{\max})$ operations via balanced child-aggregation trees when each vertex has at most $\Delta_{\max} \ge 2$ active children).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $0 < a < 1$ implies $0 < af < f$, so $a \cdot 0_R \notin \smon$. For $a > 0$, $a \neq 1$, and $t \ge \max(f, f/a)$, we have $t \ge f$ and $at \ge f$, so $a(u \sstar v) = a(2t - f)\onev_s$ while $(au) \sstar (av) = (2at - f)\onev_s$, giving~\eqref{eq:raw-scale-fail}.
+
+For~(ii), if $a + b = 0_S$ in $S$, then for any $u \in \smon$, $(a \odot u) \sstar (b \odot u) = (a + b) \odot u = 0_S \odot u = 0_s$, so property~\textup{(F2)} gives $a \odot u = 0_s$. Under a faithful action, $a \odot u = 0_S \odot u$ for all $u$ forces $a = 0_S$, so $V(S) = \{0_S\}$. In any ring, $1_S + (-1_S) = 0_S$ gives $1_S \in V(S)$, forcing $0_R = 1_S \odot 0_R = 0_s$, a contradiction (which holds equally for the zero ring where $1_S = 0_S$). On $S = \RR_{\ge 0} \times \ZZ$, the first projection $\mathrm{pr}_1 : S \to \RR_{\ge 0}$ is a unital semiring homomorphism, so $(x, n) \odot u := x \odot_f u$ is a valid left $S$-semimodule action sending both $(0, 1)$ and $(0, -1)$ to the zero endomorphism.
+
+For the commutative characterization, if $\chi : S \to \RR_{\ge 0}$ is a unital semiring homomorphism, setting $a \odot u := \chi(a) \odot_f u$ defines a left $S$-semimodule action by pullback along $\chi$. Conversely, suppose $S$ is commutative and acts on $\smon$ as a left $S$-semimodule. For each $a \in S$, define $T_a : \RR_{\ge 0}^s \to \RR_{\ge 0}^s$ by $T_a(m) := \mu(a \odot \sfK(m))$. Additivity of $\mu$ and left-distributivity give $T_a(m_1 + m_2) = T_a(m_1) + T_a(m_2)$, which forces $\QQ_{\ge 0}$-linearity, coordinatewise monotonicity, and (by rational squeezing) $\RR_{\ge 0}$-linearity. Thus $T_a$ is represented by a unique entrywise nonnegative $s \times s$ matrix. We have $T_{0_S} = 0$, $T_{1_S} = I_s$, and $T_{a + b} = T_a + T_b$. For multiplication, if $b \odot \sfK(m) = 0_s$, then $T_b(m) = 0$ and $T_{ab}(m) = \mu(a \odot 0_s) = 0 = T_a(T_b(m))$. If $b \odot \sfK(m) \in I$, then $b \odot \sfK(m) = \sfK(T_b(m))$ and $T_{ab}(m) = \mu(a \odot \sfK(T_b(m))) = T_a(T_b(m))$. Hence $\mathcal{T} := \{T_a : a \in S\}$ is a commuting family of nonnegative matrices closed under addition and multiplication. Let $\mathfrak{C}$ be the collection of all nonzero closed convex cones $C \subseteq \RR_{\ge 0}^s$ satisfying $T(C) \subseteq C$ for every $T \in \mathcal{T}$. Then $\RR_{\ge 0}^s \in \mathfrak{C}$. Choose $C \in \mathfrak{C}$ whose real linear span $\Span_{\RR}(C)$ has minimum dimension, and put $\Delta := \{v \in \RR_{\ge 0}^s : \sum_{r=1}^s v_r = 1\}$. Fix any $T \in \mathcal{T}$. Either $T$ vanishes at some nonzero $v \in C$, giving $Tv = 0 \cdot v$, or $T(x) \in C \setminus \{0\}$ for all $x \in C \cap \Delta$, in which case $x \mapsto T(x) / \lVert T(x) \rVert_1$ is a continuous self-map of the nonempty compact convex set $C \cap \Delta$ and has a fixed point $v \in C \cap \Delta$ by Brouwer's fixed-point theorem, giving $Tv = \lambda_T v$ with $\lambda_T = \lVert Tv \rVert_1 \ge 0$. In either case, $C_T := \{x \in C : Tx = \lambda_T x\}$ belongs to $\mathfrak{C}$ (since every $U \in \mathcal{T}$ commutes with $T$). If $C_T \subsetneq C$, then $\Span_{\RR}(C) \not\subseteq \ker(T - \lambda_T I_s)$, so $\Span_{\RR}(C_T) \subseteq \Span_{\RR}(C) \cap \ker(T - \lambda_T I_s)$ has strictly smaller dimension, contradicting the choice of $C$. Hence $C_T = C$. Fixing one vector $v_0 \in C \cap \Delta$, each $a \in S$ satisfies $T_a v_0 = \chi(a) v_0$ for a unique $\chi(a) \in \RR_{\ge 0}$. Because $v_0 \neq 0$ and $a \mapsto T_a$ is a unital semiring homomorphism, $\chi : S \to \RR_{\ge 0}$ is a unital semiring homomorphism.
+
+For~(iii), let $w := \lca(x, y)$ and $\Sigma_w := \sum_{u \preceq w} L(w, u)\, \delta(u)\, R(w, u) \ge 0$. Since every $u \preceq w$ obeys $L(x, u) = L(x, w) L(w, u)$ and $R(y, u) = R(y, w) R(w, u)$, we obtain
+\[
+K(x, y) = L(x, w) R(y, w) \Sigma_w,
+\qquad
+K(y, x) = L(y, w) R(x, w) \Sigma_w.
+\]
+Retaining only the terms $u \preceq w$ in $K(x, x)$ and $K(y, y)$ gives $K(x, x) \ge L(x, w) R(x, w) \Sigma_w$ and $K(y, y) \ge L(y, w) R(y, w) \Sigma_w$ by nonnegativity. Multiplying these two inequalities yields~\eqref{eq:universal-a1-ineq}. If $K(x, y) = \rho^{d_T(x, y)}$ on $T$ with $\lvert V(T) \rvert \ge 2$, choose an adjacent pair $(x, y)$ ($d_T(x, y) = 1$). Then $\rho = K(x, y) \ge 0$ and~\eqref{eq:universal-a1-ineq} gives $1 \ge \rho^2$, so $\rho \in [0, 1]$. The converse is Corollary~\ref{cor:A1-spec}(i).
+
+For~(iv), induction on $q$ using left-distributivity and scalar associativity in $(\smon, \sstar, 0_s, \odot_f)$ yields
+\[
+\mathrm{acc}_{D_i} = \BigStarfLim{q = 0}{D_i} \bigl(\rho^{D_i - q} \odot_f E_q\bigr).
+\]
+Partition $\{j : 0 \le j < i\}$ by $q = \lcp(a_i, a_j) \in \{0, \dots, D_i\}$. Indices with $q = D_i$ satisfy $a_i \preceq a_j$ and enter $E_{D_i} = S_i(a_i)$ with weight $\rho^{\lvert a_j \rvert - D_i}$. Indices with $q < D_i$ and $a_j = x_q$ enter $\mathrm{self}_i(x_q)$ with weight $1 = \rho^{\lvert a_j \rvert - q}$. Indices with $q < D_i$ and $a_j \neq x_q$ descend from a unique active child $c \in \ch_i(x_q) \setminus \{x_{q + 1}\}$ of depth $q + 1$, entering $\rho \odot_f S_i(c)$ with weight $\rho \cdot \rho^{\lvert a_j \rvert - (q + 1)} = \rho^{\lvert a_j \rvert - q}$. Multiplying by $\rho^{D_i - q}$ yields exact weight $\rho^{D_i + \lvert a_j \rvert - 2q} = \rho^{d_T(a_i, a_j)}$ for every $j < i$, and commutativity and associativity of $\sstar$ give~\eqref{eq:horner-out}. Scanning $\ch_i(x_q)$ for $0 \le q < D_i$ plus updating $\mathrm{self}$, $S$, and $\ch$ along the $D_i + 1$ ancestors costs $O(\sum_{q < D_i} \lvert \ch_i(x_q) \rvert + D_i + 1)$ operations. Maintaining a balanced binary tree of $\sstar$-merges over $\ch_i(x_q)$ answers each single-child exclusion query and each single-child update in $O(\log \Delta_{\max})$ monoid operations without subtraction.
+\end{proof}
+
+By Theorem~\ref{thm:A3}(ii), even a zerosumfree semiring such as the Boolean semiring $\BB$ (where $1 + 1 = 1$) or the tropical semiring admits no unital action on $\smon$, because $\chi(1) = 1$ contradicts $\chi(1 + 1) = \chi(1) + \chi(1) = 2$ in $\RR_{\ge 0}$.
+
+To classify actions of arbitrary (possibly noncommutative) unital semirings on $A := \smon$, define for each $M \in M_s(\RR_{\ge 0})$ its active column set $C(M) := \{j \in [s] : M e_j \neq 0\}$ and, for any $T \subseteq [s]$, its support preimage $M^{-1}_{\mathrm{supp}}(T) := \{j \in [s] : \exists\, i \in T,\ M_{ij} > 0\}$. Write $\EndS_s$ for the set of triples $(M, \varepsilon, T) \in M_s(\RR_{\ge 0}) \times \{0, 1\} \times 2^{[s]}$ satisfying $C(M) \subseteq T$ and $\varepsilon = 1 \implies T = [s]$. Equip $\EndS_s$ with the binary operations
+\begin{equation}\label{eq:ends-ops}
+\begin{aligned}
+(M, \varepsilon, T) + (N, \eta, U) &:= (M + N,\, \varepsilon \vee \eta,\, T \cup U), \\
+(M, \varepsilon, T)(N, \eta, U) &:= \bigl(MN,\, \varepsilon \eta,\, (\varepsilon U) \cup N^{-1}_{\mathrm{supp}}(T)\bigr),
+\end{aligned}
+\end{equation}
+where $\varepsilon \vee \eta := \max(\varepsilon, \eta)$, $\varepsilon U := U$ if $\varepsilon = 1$, and $\varepsilon U := \emptyset$ if $\varepsilon = 0$, together with zero $(0, 0, \emptyset)$ and identity $(I_s, 1, [s])$. Associate to each triple $(M, \varepsilon, T) \in \EndS_s$ the map $F_{M, \varepsilon, T} : A \to A$ defined by $F_{M, \varepsilon, T}(0_s) := 0_s$ and
+\begin{equation}\label{eq:ends-map}
+F_{M, \varepsilon, T}\bigl(\sfK(x)\bigr) :=
+\begin{cases}
+\sfK(Mx) & \text{if } \varepsilon = 1 \text{ or } \supp(x) \cap T \neq \emptyset, \\
+0_s & \text{otherwise}
+\end{cases}
+\qquad \bigl(x \in \RR_{\ge 0}^s\bigr).
+\end{equation}
+Write $\Hom_1(S, \EndS_s)$ for the set of unital semiring homomorphisms $S \to \EndS_s$ (preserving $0$, $1$, addition, and multiplication) and $\Emb_1(S, \EndS_s)$ for the injective ones.
+
+\begin{theorem}[Endomorphism semiring and noncommutative action classification, A3+]\label{thm:A3plus}
+Fix $s \ge 1$ and $f > 0$, and put $A := \smon$.
+\begin{enumerate}
+\item \emph{Endomorphism semiring and fiber counts.} The assignment $(M, \varepsilon, T) \mapsto F_{M, \varepsilon, T}$ is a unital semiring isomorphism $\EndS_s \xrightarrow{\;\sim\;} \End(A)$ onto the endomorphism semiring of the commutative monoid $(A, \sstar, 0_s)$ under pointwise $\sstar$ and composition. For every $M \in M_s(\RR_{\ge 0})$, the fiber of $\EndS_s$ lying over $M$ has exact cardinality $1 + 2^{s - \lvert C(M) \rvert}$.
+\item \emph{Action criterion and equivalence classification.} An arbitrary unital semiring $S$ admits a left $S$-semimodule action on $A$ if and only if $\Hom_1(S, \EndS_s) \neq \emptyset$, and a given action is faithful if and only if its corresponding homomorphism lies in $\Emb_1(S, \EndS_s)$. The monoid automorphism group $\Aut(A)$ consists of all triples $(P_\sigma D, 1, [s])$ with $D = \diag(d_1, \dots, d_s)$ ($d_1, \dots, d_s \in \RR_{>0}$) and permutation matrix $P_\sigma$ ($\sigma \in S_s$), so $\Aut(A) \cong (\RR_{>0})^s \rtimes S_s$. Up to $S$-semimodule isomorphism, all actions (respectively, faithful actions) of $S$ on $A$ are classified by the orbit sets
+\begin{equation}\label{eq:a3plus-orbits}
+\Hom_1(S, \EndS_s) / \bigl((\RR_{>0})^s \rtimes S_s\bigr)
+\quad \text{and} \quad
+\Emb_1(S, \EndS_s) / \bigl((\RR_{>0})^s \rtimes S_s\bigr),
+\end{equation}
+where $(P_\sigma D, 1, [s])$ acts by conjugation $(M, \varepsilon, T) \mapsto (P_\sigma D M D^{-1} P_\sigma^{-1},\, \varepsilon,\, \sigma(T))$.
+\item \emph{Full matrix obstructions.} For every $n \ge 2$ and every $s \ge 1$, the matrix semiring $M_n(\RR_{\ge 0})$ admits no left semimodule action on $A$. Moreover, the product semiring $\BB \times M_2(\RR_{\ge 0})$ admits no left semimodule action on $A$ for any $s \ge 1$, showing that admitting a nonnegative matrix representation and a unital homomorphism to $\BB$ separately is insufficient.
+\item \emph{Strict dimension hierarchy.} For each integer $n \ge 2$, the subset $S_n := \{\lambda I_n : \lambda \ge 0\} \cup M_n(\RR_{>0})$ is a noncommutative unital subsemiring of $M_n(\RR_{\ge 0})$ admitting no unital semiring homomorphism to $\RR_{\ge 0}$, and for every $s \ge 1$,
+\begin{equation}\label{eq:a3plus-hierarchy}
+S_n \text{ admits a left semimodule action on } \smon \iff n \mid s.
+\end{equation}
+Whenever $n \mid s$, every action of $S_n$ on $\smon$ is faithful and all actions of $S_n$ on $\smon$ are equivalent, represented by $0 \mapsto (0, 0, \emptyset)$ and $X \mapsto (I_{s/n} \otimes X,\, 1,\, [s])$ for $X \in S_n \setminus \{0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $(M, \varepsilon, T) \in \EndS_s$ and put $q(x) := 1$ if $\varepsilon = 1$ or $\supp(x) \cap T \neq \emptyset$, and $q(x) := 0$ otherwise. For $x, y \in \RR_{\ge 0}^s$, $\supp(x + y) = \supp(x) \cup \supp(y)$ implies $q(x + y) = q(x) \vee q(y)$. Whenever $q(y) = 0$, we have $\supp(y) \cap T = \emptyset$ and hence $My = 0$ because $C(M) \subseteq T$. Checking the four cases for $(q(x), q(y)) \in \{0, 1\}^2$ confirms $F_{M, \varepsilon, T}(\sfK(x) \sstar \sfK(y)) = F_{M, \varepsilon, T}(\sfK(x)) \sstar F_{M, \varepsilon, T}(\sfK(y))$, and $F_{M, \varepsilon, T}(0_s) = 0_s$, so $F_{M, \varepsilon, T} \in \End(A)$.
+
+Conversely, let $F \in \End(A)$. As in the proof of Theorem~\ref{thm:A3}(ii), $x \mapsto \mu(F(\sfK(x)))$ is additive on $\RR_{\ge 0}^s$, hence $\QQ_{\ge 0}$-linear, coordinatewise monotone, and $\RR_{\ge 0}$-linear by rational squeezing, defining a unique matrix $M \in M_s(\RR_{\ge 0})$ with $M e_j = \mu(F(\sfK(e_j)))$. Set $q(x) := 1$ if $F(\sfK(x)) \in I$ and $q(x) := 0$ if $F(\sfK(x)) = 0_s$. By property~\textup{(F2)}, $q(x + y) = q(x) \vee q(y)$, so $q$ is coordinatewise nondecreasing. Since $F(0_R)$ is idempotent, $F(0_R) \in \{0_s, 0_R\}$. Set $\varepsilon := q(0) \in \{0, 1\}$ and $T := \{j \in [s] : q(e_j) = 1\}$. If $\varepsilon = 1$, monotonicity gives $q(x) = 1$ for all $x \in \RR_{\ge 0}^s$ and $T = [s]$. If $\varepsilon = 0$, then for every $j \in [s]$ and real $t > 0$, choosing integers $n_1, n_2 \ge 1$ with $1/n_1 \le t \le n_2$ gives $q(e_j) = q(e_j / n_1) \le q(t e_j) \le q(n_2 e_j) = q(e_j)$ (since $q(kx) = q(x)$ for every integer $k \ge 1$), whence $q(x) = \bigvee_{j \in \supp(x)} q(e_j)$ equals $1$ if and only if $\supp(x) \cap T \neq \emptyset$. For any $j \in C(M)$, $\mu(F(\sfK(e_j))) = M e_j \neq 0$ forces $F(\sfK(e_j)) \in I$ and thus $j \in T$. Therefore $(M, \varepsilon, T) \in \EndS_s$ and $F = F_{M, \varepsilon, T}$. Because $M$, $\varepsilon$, and $T$ are uniquely recovered from $F(0_R)$ and $F(\sfK(e_j))$ ($j \in [s]$), the correspondence is a bijection.
+
+For the operations~\eqref{eq:ends-ops}, take $a = (M, \varepsilon, T)$ and $b = (N, \eta, U)$ in $\EndS_s$. Evaluating $F_a \sstar F_b$ on $0_R$ and $\sfK(e_j)$ yields $(M + N, \varepsilon \vee \eta, T \cup U)$. Evaluating $F_a \circ F_b$ on $0_R$ gives an admitted state if and only if $\varepsilon = \eta = 1$, with mass matrix $MN$. On $\sfK(e_j)$, $F_a(F_b(\sfK(e_j))) \in I$ holds if and only if $j \in U$ and either $\varepsilon = 1$ or $\supp(N e_j) \cap T \neq \emptyset$ (meaning $j \in N^{-1}_{\mathrm{supp}}(T)$). Because $N^{-1}_{\mathrm{supp}}(T) \subseteq C(N) \subseteq U$, this admission set equals $U$ when $\varepsilon = 1$ and $N^{-1}_{\mathrm{supp}}(T)$ when $\varepsilon = 0$, matching $(\varepsilon U) \cup N^{-1}_{\mathrm{supp}}(T)$ in both cases. Zero and identity maps correspond to $(0, 0, \emptyset)$ and $(I_s, 1, [s])$. Since $\End(A)$ is a unital semiring, transport of structure makes $\EndS_s \xrightarrow{\;\sim\;} \End(A)$ a unital semiring isomorphism. Over a fixed $M \in M_s(\RR_{\ge 0})$, taking $\varepsilon = 1$ forces $T = [s]$ ($1$ triple), while taking $\varepsilon = 0$ permits any $T$ with $C(M) \subseteq T \subseteq [s]$ ($2^{s - \lvert C(M) \rvert}$ triples), yielding $1 + 2^{s - \lvert C(M) \rvert}$ in total.
+
+For~(ii), left $S$-semimodule structures on $A$ correspond bijectively to unital semiring homomorphisms $S \to \End(A) \cong \EndS_s$, with faithfulness equal to injectivity. A triple $(M, \varepsilon, T)$ is invertible in $\EndS_s$ with inverse $(N, \eta, U)$ if and only if $MN = NM = I_s$ and $\varepsilon = \eta = 1$ (forcing $T = U = [s]$). For each $j \in [s]$, writing $e_j = N(M e_j) = \sum_{i = 1}^s M_{ij} N e_i$ with nonnegative terms shows that every $i$ with $M_{ij} > 0$ has $N e_i$ supported in $\{j\}$. Invertibility of $N$ allows at most one such index $i$ per column, so each column of $M$ has a single positive entry and invertibility forces $M = P_\sigma D$ with positive diagonal $D = \diag(d_1, \dots, d_s)$ and $\sigma \in S_s$ (writing $(P_\sigma)_{ij} = \delta_{i, \sigma(j)}$). Conversely every $(P_\sigma D, 1, [s])$ is invertible, giving $\Aut(A) \cong (\RR_{>0})^s \rtimes S_s$. Applying~\eqref{eq:ends-ops} gives $(D^{-1} P_\sigma^{-1})^{-1}_{\mathrm{supp}}(T) = \sigma(T)$, so conjugation by $(P_\sigma D, 1, [s])$ sends $(M, \varepsilon, T)$ to $(P_\sigma D M D^{-1} P_\sigma^{-1}, \varepsilon, \sigma(T))$. Two actions $\Phi_1, \Phi_2 : S \to \EndS_s$ are $S$-semimodule isomorphic if and only if $\Phi_2(x) = \varphi \Phi_1(x) \varphi^{-1}$ for some $\varphi \in \Aut(A)$, proving~\eqref{eq:a3plus-orbits}.
+
+For~(iii), the projection $(M, \varepsilon, T) \mapsto \varepsilon$ is a unital semiring homomorphism $\EndS_s \to \BB$. If $M_n(\RR_{\ge 0})$ ($n \ge 2$) admits an action, the induced Boolean homomorphism $\varepsilon$ satisfies $\bigvee_{i = 1}^n \varepsilon(E_{ii}) = \varepsilon(I_n) = 1$, so $\varepsilon(E_{ii}) = 1$ for some $i$. For any $j \neq i$, commutativity of $\BB$ gives $\varepsilon(E_{jj}) = \varepsilon(E_{ji} E_{ij}) = \varepsilon(E_{ij} E_{ji}) = \varepsilon(E_{ii}) = 1$, contradicting $\varepsilon(E_{ii})\varepsilon(E_{jj}) = \varepsilon(E_{ii} E_{jj}) = \varepsilon(0) = 0$. Now suppose $\Phi : \BB \times M_2(\RR_{\ge 0}) \to \EndS_s$ is a unital homomorphism, writing $\Phi(x) = (M_x, \varepsilon_x, T_x)$, and set $a := (1, 0)$ and $b := (0, I_2)$. Additive idempotence $a + a = a$ gives $M_a + M_a = M_a$ in $M_s(\RR_{\ge 0})$, forcing $M_a = 0$, and $a + b = (1, I_2)$ gives $M_b = I_s$, forcing $C(M_b) = [s]$ and $T_b = [s]$. Applying the same matrix-unit identity to $(0, E_{ij})$ forces $\varepsilon_{(0, E_{11})} = \varepsilon_{(0, E_{22})} = 0$, hence $\varepsilon_b = 0$ and $\varepsilon_a = 1$ (so $T_a = [s]$). Then~\eqref{eq:ends-ops} yields $\Phi(a)\Phi(b) = (0, 1, [s])(I_s, 0, [s]) = (0, 0, [s]) \neq (0, 0, \emptyset) = \Phi(0)$, contradicting $ab = 0$.
+
+For~(iv), direct closure checks show that $S_n$ is a noncommutative unital subsemiring of $M_n(\RR_{\ge 0})$ in which the product of any two nonzero elements is nonzero. Suppose $\Phi : S_n \to \EndS_s$ is a unital homomorphism with $\Phi(X) = (M_X, \varepsilon_X, T_X)$. Every $Y \in M_n(\RR)$ equals $A - B$ for two matrices $A, B \in M_n(\RR_{>0}) \subset S_n$ (take $A = Y + c J_n$ and $B = c J_n$ with $c > \max_{i, j} \lvert Y_{ij} \rvert$, where $J_n$ is the all-ones matrix). By cancellation in $M_s(\RR)$, the map $\widetilde{M}(A - B) := M_A - M_B$ is a well-defined unital ring homomorphism $M_n(\RR) \to M_s(\RR)$ extending $X \mapsto M_X$. (For $s = 1$ this rules out any unital homomorphism $S_n \to \RR_{\ge 0}$, since $M_n(\RR)$ is simple of dimension $n^2 > 1$.) By rational squeezing on $\lambda \mapsto M_{\lambda I_n}$, we have $\widetilde{M}(\lambda I_n) = \lambda I_s$ for all $\lambda \in \RR$, so $\widetilde{M}$ is $\RR$-linear. Put $P_{ij} := \widetilde{M}(E_{ij})$. For every $t > 0$, $J_n + t E_{ij} \in M_n(\RR_{>0})$ gives $M_{J_n} + t P_{ij} \in M_s(\RR_{\ge 0})$. Dividing by $t$ and letting $t \to \infty$ forces $P_{ij} \in M_s(\RR_{\ge 0})$. The matrices $P_{11}, \dots, P_{nn}$ are entrywise nonnegative idempotents summing to $I_s$. All their off-diagonal entries therefore vanish, their diagonal entries lie in $\{0, 1\}$, and their support sets $I_i := \{u \in [s] : (P_{ii})_{uu} = 1\}$ partition $[s]$. For each $i \in [n]$, the identities $P_{i1} P_{1i} = P_{ii}$ and $P_{1i} P_{i1} = P_{11}$ show that $P_{i1}$ restricts to an invertible nonnegative map $\RR^{I_1} \to \RR^{I_i}$ with nonnegative inverse $P_{1i}|_{\RR^{I_i}}$. Hence all $I_i$ share one cardinality $d := \lvert I_1 \rvert \ge 1$, giving $s = nd$ and $n \mid s$. By the monomial-matrix characterization in~(ii), writing $I_1 = \{u_{1, 1}, \dots, u_{1, d}\}$, each $P_{i1}$ satisfies $P_{i1} e_{u_{1, r}} = \alpha_{i, r} e_{u_{i, r}}$ with $\alpha_{i, r} > 0$, $\alpha_{1, r} = 1$, and $I_i = \{u_{i, 1}, \dots, u_{i, d}\}$. Setting $w_{r, i} := \alpha_{i, r} e_{u_{i, r}}$ gives $P_{ij} w_{r, j} = P_{i1} P_{1j} P_{j1} e_{u_{1, r}} = w_{r, i}$ and $P_{ij} w_{r, k} = 0$ for $k \neq j$. Thus conjugating by a positive monomial matrix carries every $M_X$ ($X \in S_n$) to the $d$-fold block-diagonal matrix $I_d \otimes X$. For the admission parameters, $\Phi(0) = (0, 0, \emptyset)$. For $\lambda > 0$, $\varepsilon_{\lambda I_n} \varepsilon_{\lambda^{-1} I_n} = \varepsilon_{I_n} = 1$ forces $\varepsilon_{\lambda I_n} = 1$. For any $A \in M_n(\RR_{>0})$, picking $\lambda := \frac{1}{2} \min_i A_{ii} > 0$ puts $A - \lambda I_n \in M_n(\RR_{>0})$, so $\varepsilon_A = \varepsilon_{\lambda I_n} \vee \varepsilon_{A - \lambda I_n} = 1$ and $T_A = [s]$. Conversely, when $s = nd$ ($d \ge 1$), sending $0 \mapsto (0, 0, \emptyset)$ and $X \mapsto (I_d \otimes X, 1, [s])$ for $X \in S_n \setminus \{0\}$ preserves $0$, $1$, and~\eqref{eq:ends-ops} (because $S_n$ has no zero divisors and is zerosumfree), and is injective since $d \ge 1$.
+\end{proof}
+
+For $S_2$ and $S_3$, Theorem~\ref{thm:A3plus}(iv) separates adjacent dimensions, as $S_2$ acts faithfully on $A_f^{(2)}$ without acting on $A_f^{(3)}$, while $S_3$ acts faithfully on $A_f^{(3)}$ without acting on $A_f^{(2)}$.
+
+\subsection{Incomparability of monomial and tail-dominated trees}\label{subsec:A4}
+
+\begin{proposition}[Tree-class incomparability, A4]\label{prop:A4}
+Viewed on underlying rooted tree shapes, the unordered fan-in-at-least-two monomial trees (\textup{\texttt{GTree}}) of~\cite{Yang2026R18} and the ordered tree classes $\TD_L \subseteq \classG_L \subseteq \classN_L$ of~\cite{Yang2026CBS4} are incomparable by inclusion at every depth $L \ge 2$. Specifically:
+\begin{enumerate}
+\item At $L = 2$, the tree $T_{4, 2}$ whose root has four children, each with two leaves, belongs to \textup{\texttt{GTree}} and (under unit internal weights) satisfies weak three-point ultrametricity on all $\binom{8}{3} = 56$ leaf triples ($24$ strict triples with sorted heights $(1, 1, 2)$ and $32$ equilateral triples $(1, 1, 1)$). Yet $\sigma_1(T_{4, 2}) = 4$ and $\sigma_2(T_{4, 2}) = 8 < 10 = \Phid{1}(4)$, so $T_{4, 2} \notin \classN_2$ under every sibling ordering. Attaching a full binary tree $B_{L - 2}$ of height $L - 2$ to each leaf of $T_{4, 2}$ yields a valid \textup{\texttt{GTree}} $T_{4, 2}^{(L)} \notin \classN_L$ for every $L \ge 3$.
+\item For every $L \ge 2$, the unary chain $P_L$ with $L$ internal nodes at depths $0, \dots, L - 1$ above one leaf $x_0$ belongs to $\TD_L \subseteq \classG_L \subseteq \classN_L$ and fails the fan-in-at-least-two requirement. At $L = 3$, the distinct nonzero internal weight triples $(1, 2, 1)$ and $(2, 1, 1)$ both evaluate via~\eqref{eq:tree-eval} to $4 x_0$ on $x_0 \in \{0, 1\}$.
+\item For every $L \ge 2$, the full balanced binary tree $B_L$ satisfies $B_L \in \classG_L \setminus \TD_L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $T_{4, 2}$ has $8$ leaves, so $\binom{8}{3} = 56$ triples. Choosing two leaves from one of the four root children and one from the remaining six gives $4 \cdot \binom{2}{2} \cdot 6 = 24$ triples with sorted LCA heights $(1, 1, 2)$, and choosing one leaf from each of three distinct root children gives $\binom{4}{3} \cdot 2^3 = 32$ triples with sorted heights $(1, 1, 1)$. For $T_{4, 2}^{(L)}$ ($L \ge 2$, setting $T_{4, 2}^{(2)} := T_{4, 2}$), every internal node has fan-in $2$ or $4$, while the four root children $T_1, T_2, T_3, T_4$ satisfy $\sigma_1(T_1) = 2 < 4 = \sum_{i' = 1}^{4} \sigma_0(T_{i'})$, violating the $\classN_L$ inequality at $(i, j) = (1, 1)$ under every sibling permutation.
+
+For~(ii), $P_L$ has $R = 1$ at every internal level, so the sibling condition in $\TD_L$ is vacuous and $P_L \in \TD_L$ by induction on $L$. Every internal node $v$ has $S_v = \{0\}$, so~\eqref{eq:tree-eval} evaluates to $(\sum_v \theta_v) x_0$, giving $4 x_0$ for both $(1, 2, 1)$ and $(2, 1, 1)$ at $L = 3$.
+
+For~(iii) ($L \ge 2$, with $B_0$ a single leaf), $B_L = \mathrm{node}(B_{L - 1}, B_{L - 1})$ lies in $\classG_L$ by induction on $L$ because $\trunc_{L - 1}(B_L) = B_{L - 1} \preceq_{L - 1} B_{L - 1}$ and $\trunc_{L - 1}(\mathrm{node}(B_{L - 1})) = \mathrm{node}(B_{L - 2}) \preceq_{L - 1} B_{L - 1}$, while $B_L \notin \TD_L$ because $T_2 = B_{L - 1}$ has two root children whereas $\tail(T_1) = \mathrm{node}(B_{L - 2})$ has one (reproducing~\cite[Theorems~5.2 and~5.5]{Yang2026CBS4} for $L \ge 3$).
+\end{proof}

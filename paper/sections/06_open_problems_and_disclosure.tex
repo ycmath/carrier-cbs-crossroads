@@ -1,0 +1,23 @@
+\FloatBarrier
+\section{Open Problems and Disclosure}\label{sec:open-problems}
+
+Every new statement in Table~\ref{tab:main-results} is proved in Sections~\ref{sec:crossroad-a}--\ref{sec:crossroad-c} and checked in Appendix~\ref{app:artifacts}. Theorems~\ref{thm:A3plus} and~\ref{thm:C4plus} settle the action and variable-width questions from Theorems~\ref{thm:A3} and~\ref{thm:C4}, leaving four open problems.
+
+\begin{openproblem}[Machine-checked Lean~4 formalization]\label{op:lean4}
+Formalize the new statements of Table~\ref{tab:main-results} in Lean~4 under Wall~2, keeping pure CBS targets (Theorems~\ref{thm:C4}--\ref{thm:C4plus}, $\Phid{D - 1} \dashv L_D$, $P_D \dashv J_D$) in pure CBS modules and cross-domain statements (Theorems~\ref{thm:A1}--\ref{thm:A3plus}, \ref{thm:B1}, \ref{thm:B2}, \ref{thm:C1}, \ref{thm:C2}, Propositions~\ref{prop:A4}, \ref{prop:W4A}, \ref{prop:C3}) in a separate bridge layer. An inductive type for $\smon$ separating $0_s$ from admitted vectors avoids floor-subtraction rewriting in Theorems~\ref{thm:A2} and~\ref{thm:A3plus}.
+\end{openproblem}
+
+\begin{openproblem}[Extending the crossroad survey to Releases~22--25]\label{op:releases-22-25}
+Determine whether genuine algebraic bridges or additional scoped separations arise between the CBS series and Dual-Rail Carrier Releases~22~\cite{Yang2026R22}, 23~\cite{Yang2026R23}, 24~\cite{Yang2026R24} (beyond the cyclic-guard comparison in Section~\ref{subsec:C1}), and the companion Release~25 slot extending odd-carrier cover-ratio certificates.
+\end{openproblem}
+
+\begin{openproblem}[Unrestricted raw-leaf guard complexity gap]\label{op:unrestricted-guards}
+Theorem~\ref{thm:C1}(iv) fixes the minimum named-predicate count~\eqref{eq:pmin-guard} in the six-gate basis of~\cite{Yang2026R19}, while Release~24~\cite[Proposition~3.3]{Yang2026R24} achieves $\Theta(n + b^2)$ raw variable leaves in $\CloneTerm(n)$. Determine the exact minimum raw variable-leaf count for every proper gap $g = (B, \pi)$ beyond $O(n + b^2)$ as a function of $\lvert B \rvert$ and $\lvert C_1 \rvert, \dots, \lvert C_b \rvert$, in particular when $\lvert B \rvert \ge 2$ or some $\lvert C_\ell \rvert \ge 3$.
+\end{openproblem}
+
+\begin{openproblem}[Kernel recognition and dynamic-tree streaming lower bounds]\label{op:dynamic-streaming}
+Theorem~\ref{thm:A1} evaluates ancestor-factored kernels~\eqref{eq:ancestor-kernel} in $O(D_i + 1)$ operations per step without preprocessing, and Theorem~\ref{thm:A3}(iii) gives a necessary diagonal bound for nonnegative weights. Characterize A1-factorizable kernels (including asymmetric and singular cases) on rooted trees, and prove matching online lower bounds in dynamic-tree and restricted-preprocessing models.
+\end{openproblem}
+
+\subsection*{Tool-use and review disclosure}
+The author used large language models for proof exploration, adversarial review rounds, computation scripting, and manuscript editing. The statements in Table~\ref{tab:main-results} are proved in this paper and checked on finite cases by standalone programs recorded in Appendix~\ref{app:artifacts}, with zero new Lean~4 formalization and without independent human mathematical refereeing. The author takes full responsibility for all claims in this paper.

@@ -1,0 +1,266 @@
+{
+  "version": "v2",
+  "crossroad_A": {
+    "A1_1_exact_fraction_including_root_and_rho0": "PASS (rho in {0, 1/3, 3/5, 1}, root D_i=0 included)",
+    "A1_2_maslov_analytic_bound": {
+      "errors": {
+        "10": 0.005126,
+        "40": 0.0,
+        "90": 0.0
+      },
+      "analytic_bound_checks": 39,
+      "bound_formula": "0 <= (1/beta)*log(y_i^(beta)) - y_i^trop <= (log i)/beta"
+    },
+    "A1_3_observable_lca_criterion": {
+      "witTree3_signed_obstruction": [
+        1,
+        0
+      ],
+      "negative_root_monotone_ok": true,
+      "leaf_only_domain_qualification_verified": true
+    },
+    "A1_4_product_semiring_R_ge0_sq": "PASS (all 6 leaf pairs of witTree4 exact)",
+    "A2_prime_unconditional_and_streaming": {
+      "semimodule_axiom_checks_s1_to_4": 1024,
+      "alt_zero_independence_checks": 1024,
+      "cancel_amp_nonzero_rows": {
+        "2/5": 11,
+        "1": 9
+      },
+      "lambda0_balanced_conflict_K33_verified": true
+    },
+    "A3_repaired_and_horner_lift": {
+      "raw_scaling_all_a_witnesses": 4,
+      "non_faithful_R_ge0_x_Z_checks": 180,
+      "universal_A1_inequality_checks": 49,
+      "horner_subtree_exclusion": {
+        "2": "PASS (14/14 exact Fraction rows)",
+        "3/2": "PASS (14/14 exact Fraction rows)",
+        "1": "PASS (14/14 exact Fraction rows)",
+        "2/5": "PASS (14/14 exact Fraction rows)"
+      }
+    },
+    "A4_tree_separation_repaired": {
+      "T42_weak_ultrametric_strict_vs_equilateral": [
+        24,
+        32
+      ],
+      "T42_depth3_ext_outside_N3": true,
+      "P3_3node_weights_equal_4x0": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "P3_in_TD3_G3_N3": true,
+      "B3_B4_in_G_minus_TD": true
+    }
+  },
+  "crossroad_B": {
+    "B0_galois_and_unitriangular": {
+      "Phi_L_adjunction_checks": 11163,
+      "P_J_adjunction_checks": 2867,
+      "P_D_1Lipschitz_monotone_checks": 300,
+      "RM_D_U_adjunction_q3_verified": true,
+      "ext_g_lower_unitriangular_matrix_checks": 12,
+      "ext_g_mod2_orders_gt2": {
+        "D=3,g=1": 8,
+        "D=4,g=1": 8,
+        "D=5,g=1": 8
+      },
+      "RM_dim_boundary_exceptions_verified": true
+    },
+    "B1_scoped_pillars": {
+      "P3_1_to_10": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "P3_nonuniform_fibers_B3_3": {
+        "2": [
+          5
+        ],
+        "3": [
+          6,
+          7
+        ],
+        "4": [
+          8,
+          9,
+          10
+        ]
+      },
+      "r16_singular_GG_fiber_sizes": {
+        "0": 6,
+        "1": 2
+      },
+      "six_holes_D3": [
+        2,
+        5,
+        8,
+        12,
+        23,
+        33
+      ],
+      "interval_induction_m8_to_30_verified": true,
+      "F3_dips": {
+        "8_vs_9": [
+          15,
+          14
+        ],
+        "18_vs_19": [
+          36,
+          34
+        ]
+      },
+      "D8_D9_D10_counts": {
+        "D8": [
+          46,
+          46,
+          52
+        ],
+        "D9": [
+          56,
+          55,
+          61
+        ],
+        "D10": [
+          71,
+          70,
+          77
+        ]
+      }
+    }
+  },
+  "crossroad_C": {
+    "C1_graded_and_compressed_guards": {
+      "compressed_guard_n4_k1_to_3_evals": 199808,
+      "orbit_counts_n4": {
+        "k=1": 32,
+        "k=2": 62,
+        "k=3": 66
+      },
+      "max_signature_gates_saved_n4": 1,
+      "graded_partition_polynomials": {
+        "n=3,k=1": {
+          "Z_at_1_eq_fiber": 1215,
+          "deg_eq_max_slots": 6,
+          "z0": 1,
+          "z1": 18
+        },
+        "n=3,k=2": {
+          "Z_at_1_eq_fiber": 103275,
+          "deg_eq_max_slots": 9,
+          "z0": 1,
+          "z1": 30
+        },
+        "n=4,k=1": {
+          "Z_at_1_eq_fiber": 214587904185,
+          "deg_eq_max_slots": 22,
+          "z0": 1,
+          "z1": 64
+        },
+        "n=4,k=2": {
+          "Z_at_1_eq_fiber": 1808800020906942844390869140625,
+          "deg_eq_max_slots": 49,
+          "z0": 1,
+          "z1": 184
+        }
+      },
+      "EKR_n5_s2_k2_blocks_vs_slots": [
+        4,
+        12
+      ]
+    },
+    "Wall4A_coprimality_upgrade": {
+      "gcd_Mprime_nA_eq_1_pairs": 35,
+      "composite_base_b4_is_9_verified": true
+    },
+    "C2_repaired_and_sharpened": {
+      "unnormalized_pow_p_invariance_verified": true,
+      "p2_quadratic_polarization_and_rank1_lift_verified": true,
+      "explicit_r_eq_q_realizations": {
+        "q=1,p=3": {
+          "mode": "exhaustive",
+          "connecting_pair_checks_m1_to_3": 243,
+          "comm_rank": 2,
+          "rk_p_rho_G": 1
+        },
+        "q=1,p=5": {
+          "mode": "exhaustive",
+          "connecting_pair_checks_m1_to_3": 1875,
+          "comm_rank": 2,
+          "rk_p_rho_G": 1
+        },
+        "q=1,p=7": {
+          "mode": "exhaustive",
+          "connecting_pair_checks_m1_to_3": 7203,
+          "comm_rank": 2,
+          "rk_p_rho_G": 1
+        },
+        "q=2,p=3": {
+          "mode": "exhaustive",
+          "connecting_pair_checks_m1_to_3": 19683,
+          "comm_rank": 4,
+          "rk_p_rho_G": 2
+        },
+        "q=2,p=5": {
+          "mode": "structured_sample(11_elems)",
+          "connecting_pair_checks_m1_to_3": 363,
+          "comm_rank": 4,
+          "rk_p_rho_G": 2
+        },
+        "q=2,p=7": {
+          "mode": "structured_sample(13_elems)",
+          "connecting_pair_checks_m1_to_3": 507,
+          "comm_rank": 4,
+          "rk_p_rho_G": 2
+        },
+        "q=3,p=3": {
+          "mode": "structured_sample(11_elems)",
+          "connecting_pair_checks_m1_to_3": 363,
+          "comm_rank": 6,
+          "rk_p_rho_G": 3
+        },
+        "q=3,p=5": {
+          "mode": "structured_sample(13_elems)",
+          "connecting_pair_checks_m1_to_3": 507,
+          "comm_rank": 6,
+          "rk_p_rho_G": 3
+        },
+        "q=3,p=7": {
+          "mode": "structured_sample(15_elems)",
+          "connecting_pair_checks_m1_to_3": 675,
+          "comm_rank": 6,
+          "rk_p_rho_G": 3
+        }
+      }
+    },
+    "C3_universal_completion_and_finite_group_triviality": "PASS",
+    "C4_cbs_d08_homomorphism_and_coboundary": {
+      "variable_width_vectors_tested": 406,
+      "homomorphic_count": 151,
+      "non_homomorphic_count": 255,
+      "exact_integer_coboundary_checks_by_p": {
+        "p=2": 84,
+        "p=3": 819,
+        "p=5": 16275,
+        "p=7": 120099
+      },
+      "total_coboundary_checks": 137277
+    }
+  }
+}

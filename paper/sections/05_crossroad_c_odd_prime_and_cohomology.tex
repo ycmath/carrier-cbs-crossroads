@@ -1,0 +1,355 @@
+\FloatBarrier
+\section{Crossroad C. Covering Polynomials, Odd-Prime Cohomology, and Carry Coboundaries}\label{sec:crossroad-c}
+
+\subsection{Graded covering-graph polynomial and compressed guards}\label{subsec:C1}
+
+Fix $k \ge 1$ and $n \ge 3$ on the odd flat carrier $M_k$. Using~\eqref{eq:rkm-akm}, define the graded block weight polynomial $W_{k, m}(z)$ for $1 \le m \le n - 1$ and the graded covering-graph partition polynomial $\mathcal{Z}_{k, n}(z)$ by
+\begin{equation}\label{eq:graded-Z}
+W_{k, m}(z) := \prod_{b = 1}^{\min(k, m)} (1 + 2bz)^{S(m, b)\, 2^{m - b}} - 1,
+\quad
+\mathcal{Z}_{k, n}(z) := \sum_{\substack{I \subseteq \Pstar(n) \\ I \text{ indep.}}} \prod_{B \in I} W_{k, n - \lvert B \rvert}(z).
+\end{equation}
+In~\eqref{eq:graded-Z}, the sum runs over independent sets of $\Cover_n$, with the empty independent set contributing $1$. Recall the gates $\nu$, $\beta$, $\bar\beta$, $D_S$, $D_C$, and $D_X$ from~\eqref{eq:r19-beta}. On $R = A \cup \{e\}$ and $\bot$, every gate sends all-$\bot$ inputs to $\bot$, and on $a, a' \in A$ one checks directly from the definitions in Section~\ref{subsec:domain-one} that $\nu(a) = \top$, $\nu(e) = e$, $\beta(e, a) = \top$, $\beta(a, a') = \bot$, $\beta(a, e) = \beta(e, e) = e$, $\bar\beta(a, a') = \top$, $\bar\beta(e, a) = \bot$, and $\bar\beta(a, e) = \bar\beta(e, e) = e$, while each detector $D_\tau(u, v)$ ($\tau \in \{S, C, X\}$) equals $\top$ when $(u, v) \in A^2$ matches type $\tau$, $\bot$ when $(u, v) \in A^2$ matches a different type, and $e$ at $(e, e)$, with $D_S(e, a) = D_S(a, e) = D_C(e, a) = D_C(a, e) = \bot$ and $D_X(e, a) = D_X(a, e) = \top$~\cite[Section~5]{Yang2026R19}.
+
+\begin{theorem}[Graded partition polynomial, slot capacities, and compressed guards, C1]\label{thm:C1}
+Fix $k \ge 1$ and $n \ge 3$.
+\begin{enumerate}
+\item \emph{Multi-slot separation~\cite[Theorem~5.2]{Yang2026R19}.} Let $\mathfrak{G} = \{g_1, \dots, g_r\}$ ($r \ge 2$) be a family of pairwise distinct proper gaps $g_i = (B_i, \pi_i)$ on $M_k^n$ ($B_i \in \Pstar(n)$). There exist $\bot$-preserving ($T_0$-safe) clone terms $t_1, \dots, t_r \in \CloneTerm(n)$ satisfying $t_i(g_i) = \top$, $t_i(g_j) = \bot$ ($j \neq i$), $t_i(\bot^n) = \bot$, and $t_i(x) = \bot$ for all $x \in (R \setminus \{e\})^n$ if and only if the set of distinct $e$-blocks $I := \{B_1, \dots, B_r\}$ is independent in $\Cover_n$ ($B_i \cup B_j \neq [n]$ for all $i \neq j$).
+\item \emph{Graded partition polynomial and exact slot capacities.} For any fixed admissible even-base routing profile on $A^n$, the coefficient $[z^r]\mathcal{Z}_{k, n}(z)$ counts admissible restriction profiles with exactly $r$ active proper gap orbits, $[z^0]\mathcal{Z}_{k, n}(z) = 1$ counts the all-inactive profile, and $\mathcal{Z}_{k, n}(1) = Z_{\Cover_n}(w_{k, n}) = \fib_n(k)$. At fixed $e$-block size $\lvert B \rvert = n - s > n/2$ ($1 \le s < n/2$), the maximum number of distinct $e$-blocks in an independent set is $\binom{n - 1}{s - 1}$, while the maximum number of simultaneously addressable individual gap orbits at level $s$ is $r_k(s)\binom{n - 1}{s - 1}$ (for example, $4$ blocks and $12$ gap orbits at $n = 5$, $s = 2$, $k = 2$). Across all levels, the exact global maximum number of simultaneously active gap orbits is
+\begin{equation}\label{eq:deg-Z}
+\deg \mathcal{Z}_{k, n}(z) =
+\begin{cases}
+\displaystyle \sum_{s = (n + 1)/2}^{n - 1} \binom{n}{s}\, r_k(s) & \text{if } n \text{ is odd}, \\[12pt]
+\displaystyle \frac{1}{2}\binom{n}{n/2}\, r_k(n/2) + \sum_{s = n/2 + 1}^{n - 1} \binom{n}{s}\, r_k(s) & \text{if } n \text{ is even}.
+\end{cases}
+\end{equation}
+\item \emph{Three-way diffuse decomposition.} For $n \ge 4$, fix an index $j_0 \in [n]$ and assign to each intersecting family $\mathcal{F} \subseteq \{X \subseteq [n] : 2 \le \lvert X \rvert \le n - 2\}$ its anchor set $J(\mathcal{F}) := \bigcap_{X \in \mathcal{F}} X$ (with $J(\emptyset) := [n]$). Partitioning into $j_0 \in J(\mathcal{F})$, $j_0 \notin J(\mathcal{F}) \neq \emptyset$, and $J(\mathcal{F}) = \emptyset$ yields
+\begin{equation}\label{eq:diffuse-3way}
+d_{\mathrm{inact}}(n, k) = d_{\mathrm{act}}(n, k) + \bigl(d_{\mathrm{star}}(n, k) - d_{\mathrm{act}}(n, k)\bigr) + d_{\mathrm{nonstar}}(n, k),
+\end{equation}
+where $d_{\mathrm{nonstar}}(n, k) \ge \binom{n}{3}(A(k, 2) - 1)^3 > 0$, with equality at $n = 4$ (giving $4{,}913 = 729 + 2{,}136 + 2{,}048$ at $k = 1$ and $704{,}969 = 91{,}125 + 273{,}108 + 340{,}736$ at $k = 2$).
+\item \emph{Exact minimum named-predicate guards.} Let $g = (B, \pi)$ be a proper gap with $h := \lvert B \rvert \ge 1$ and complement $C := [n] \setminus B$ ($m := \lvert C \rvert = n - h \ge 1$) partitioned into $b$ occupied atom-pair classes $C_1, \dots, C_b$ ($1 \le b \le \min(k, m)$) with chosen representatives $r_\ell \in C_\ell$ and spanning trees $T_\ell$ on $C_\ell$. Define $\gamma_g^{\mathrm{opt}} \in \CloneTerm(n)$ by omitting the representative cycle when $b = 1$,
+\begin{equation}\label{eq:comp-guard-b1}
+\gamma_g^{\mathrm{opt}}(x) := \Bigl(\bigwedge_{i \in B} \beta(x_i, x_{r_1})\Bigr) \wedge \Bigl(\bigwedge_{(u, v) \in T_1} D_{\pi(u, v)}(x_u, x_v)\Bigr) \qquad (b = 1),
+\end{equation}
+and including a directed $b$-cycle on representatives when $b \ge 2$,
+\begin{equation}\label{eq:comp-guard}
+\begin{aligned}
+\gamma_g^{\mathrm{opt}}(x) &:= \Bigl(\bigwedge_{\ell = 1}^{b} \bar\beta\bigl(x_{r_\ell}, x_{r_{(\ell \bmod b) + 1}}\bigr)\Bigr) \wedge \Bigl(\bigwedge_{i \in B} \beta(x_i, x_{r_1})\Bigr) \\
+&\quad \wedge \Bigl(\bigwedge_{\ell = 1}^{b} \bigwedge_{(u, v) \in T_\ell} D_{\pi(u, v)}(x_u, x_v)\Bigr) \wedge \Bigl(\bigwedge_{1 \le \ell < \ell' \le b} D_X(x_{r_\ell}, x_{r_{\ell'}})\Bigr),
+\end{aligned}
+\end{equation}
+with an empty conjunction omitted. Then $\gamma_g^{\mathrm{opt}}$ agrees everywhere on $R^n \cup \{\bot^n\}$ with the full guard of~\cite[eq.~(5.5)]{Yang2026R19}, evaluating to $\top$ on $g$, to $e$ on every $x' \in R^n$ with $B \cup B(x') = [n]$ (including $e^n$), and to $\bot$ on every $x' \in g' \neq g$ with $B \cup B(x') \neq [n]$, on $A^n$, and on $\bot^n$. Over all lattice circuits (built from $\{\wedge, \vee, P\}$, allowing fan-out sharing) whose inputs are applications of the six named predicates $\{\nu, \beta, \bar\beta, D_S, D_C, D_X\}$ evaluated directly on input coordinates $x_1, \dots, x_n$, the minimum number of distinct predicate applications computing this guard on $R^n \cup \{\bot^n\}$ is
+\begin{equation}\label{eq:pmin-guard}
+P_{\min} =
+\begin{cases}
+n - 1 & \text{if } b = 1, \\
+n + \binom{b}{2} & \text{if } b \ge 2,
+\end{cases}
+\end{equation}
+attained by $\gamma_g^{\mathrm{opt}}$ using $P_{\min} - 1$ binary meets $\wedge$ and $m - b + \binom{b}{2}$ pairwise signature detectors from $\{D_S, D_C, D_X\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is~\cite[Theorem~5.2]{Yang2026R19} (noting that every constant-free term satisfies $t(e^n) = e$, so the $\{\top, \bot\}$ output domain excludes $e^n$, and that $B_i = B_j$ gives $B_i \cup B_j = B_i \neq [n]$ because $g_i$ is proper).
+
+For~(ii), on a proper block $B$ of complement size $m = n - \lvert B \rvert$, each of the $S(m, b) 2^{m - b}$ gap orbits occupying $b$ atom pairs can be routed either to $e$ (inactive, weight $1$) or to any of the $2b$ atoms in those $b$ pairs (active, weight $2bz$). Multiplying over all orbits on $B$ and removing the all-inactive assignment produces $W_{k, m}(z)$ with $W_{k, m}(1) = A(k, m) - 1 = w_{k, n}(B)$. By Release~20's canonical covering-set bijection for the restriction set $O_{k, n}$~\cite[Definition~2.1, Theorems~4.7 and~5.2]{Yang2026R20}, summing over independent sets $I$ of $\Cover_n$ makes $[z^r]\mathcal{Z}_{k, n}(z)$ count admissible restriction profiles with $r$ active orbits, with $\mathcal{Z}_{k, n}(1) = Z_{\Cover_n}(w_{k, n}) = \fib_n(k)$ and $[z^0]\mathcal{Z}_{k, n}(z) = 1$.
+
+Passing to complements $X = [n] \setminus B$ identifies independent sets $I \subseteq \Pstar(n)$ with intersecting families $\mathcal{F} \subseteq \Pstar(n)$. For fixed $1 \le s < n/2$, the Erd\H{o}s--Ko--Rado theorem~\cite{ErdosKoRado1961} (used in the diffuse analysis of~\cite[Section~2]{Yang2026R21}) gives $\lvert \mathcal{F} \cap \binom{[n]}{s} \rvert \le \binom{n - 1}{s - 1}$, with equality on a star. Since each block $B$ with $\lvert B \rvert = n - s$ hosts $r_k(s)$ orbits, the maximum orbit count at level $s$ is $r_k(s)\binom{n - 1}{s - 1}$. At $(n, s, k) = (5, 2, 2)$, $\binom{4}{1} = 4$ and $r_2(2) = S(2, 1) \cdot 2 + S(2, 2) \cdot 1 = 3$, giving $12$ orbits. For~\eqref{eq:deg-Z}, each $W_{k, m}(z)$ has positive leading coefficient and degree $\sum_{b = 1}^{\min(k, m)} S(m, b) 2^{m - b} = r_k(m)$, which is strictly increasing in $m$ since $S(m + 1, b) \ge S(m, b)$ and $2^{m + 1 - b} > 2^{m - b}$ imply $r_k(m + 1) \ge 2 r_k(m) > r_k(m)$. Thus $\deg \mathcal{Z}_{k, n}(z) = \max_{\mathcal{F}} \sum_{X \in \mathcal{F}} r_k(\lvert X \rvert)$. An intersecting family selects at most one member from each complementary pair $\{X, [n] \setminus X\}$ in $\Pstar(n)$. Choosing the larger member whenever $\lvert X \rvert \neq n/2$ and one member from each of the $\frac{1}{2}\binom{n}{n/2}$ middle-layer pairs when $2 \mid n$ gives the upper bound~\eqref{eq:deg-Z}. Taking all subsets $X \in \Pstar(n)$ of size strictly greater than $n/2$ together with (for even $n$) all $(n/2)$-subsets containing $1$ forms an intersecting family attaining~\eqref{eq:deg-Z}.
+
+For~(iii), the three conditions $j_0 \in J(\mathcal{F})$, $j_0 \notin J(\mathcal{F}) \neq \emptyset$, and $J(\mathcal{F}) = \emptyset$ partition all diffuse intersecting families $\mathcal{F}$ (with $\mathcal{F} = \emptyset$ counted in $d_{\mathrm{act}}(n, k)$ since $J(\emptyset) = [n]$). The weighted sum over $j_0 \in J(\mathcal{F})$ is $d_{\mathrm{act}}(n, k)$, and over $J(\mathcal{F}) \neq \emptyset$ is $d_{\mathrm{star}}(n, k)$, yielding~\eqref{eq:diffuse-3way}. Every $3$-element subset $U \subseteq [n]$ supports the anchorless triangle $\binom{U}{2}$ of weight $(A(k, 2) - 1)^3$, giving $d_{\mathrm{nonstar}}(n, k) \ge \binom{n}{3}(A(k, 2) - 1)^3$. At $n = 4$, the diffuse range consists solely of $2$-sets, so the four triangles are the only anchorless intersecting families. With $a_2 = A(k, 2)$, we get $d_{\mathrm{inact}}(4, k) = (2a_2 - 1)^3$, $d_{\mathrm{act}}(4, k) = a_2^3$, and $d_{\mathrm{nonstar}}(4, k) = 4(a_2 - 1)^3$. Substituting $a_2 = 9$ ($k = 1$) gives $4{,}913 = 729 + 2{,}136 + 2{,}048$, and substituting $a_2 = 45$ ($k = 2$) gives $704{,}969 = 91{,}125 + 273{,}108 + 340{,}736$.
+
+For~(iv), first verify correctness of $\gamma_g^{\mathrm{opt}}$ on $x \in R^n \cup \{\bot^n\}$. Since $h = \lvert B \rvert \ge 1$, the conjunct $\bigwedge_{i \in B} \beta(x_i, x_{r_1})$ is nonempty and gives $\beta(\bot, \bot) = \bot$, so $\gamma_g^{\mathrm{opt}}(\bot^n) = \bot$. If $x \in g$, then $x_j \in A$ for all $j \in C$, $x_i = e$ for all $i \in B$, and every $\beta$, $\bar\beta$, and $D_\tau$ conjunct evaluates to $\top$. Now take $x' \in R^n$ outside $g$ and write $B' := B(x')$.
+\begin{itemize}
+\item If $B \cup B' = [n]$, then $C \subseteq B'$, so $x'_j = e$ for every $j \in C$. Every $\beta(x'_i, e)$, $\bar\beta(e, e)$, and $D_\tau(e, e)$ equals $e$, giving $\gamma_g^{\mathrm{opt}}(x') = e$.
+\item If $B \cup B' \neq [n]$ and $C \cap B' \neq \emptyset$, then $C$ meets both $B'$ and $[n] \setminus B'$, so $m \ge 2$. If some class $C_\ell$ meets both $B'$ and $[n] \setminus B'$, the spanning tree $T_\ell$ contains an edge $(u, v)$ with one endpoint equal to $e$ and the other in $A$, giving $D_{\pi(u, v)}(x'_u, x'_v) = \bot$. Otherwise every class $C_\ell$ is wholly contained in $B'$ or wholly disjoint from $B'$, which forces $b \ge 2$. Walking around the directed cycle $r_1 \to r_2 \to \dots \to r_b \to r_1$ hits an index $\ell$ with $x'_{r_\ell} = e$ and $x'_{r_{(\ell \bmod b) + 1}} \in A$, giving $\bar\beta(e, A) = \bot$.
+\item If $C \cap B' = \emptyset$ and $B' \subsetneq B$ (including $B' = \emptyset$, so $x' \in A^n$), pick $i_0 \in B \setminus B'$. Then $x'_{i_0} \in A$ and $x'_{r_1} \in A$, giving $\beta(x'_{i_0}, x'_{r_1}) = \bot$.
+\item If $B' = B$ and $x' \notin g$, then $x'_j \in A$ for all $j \in C$ with signature $\pi' \neq \pi$. Either some spanning-tree edge $(u, v) \in T_\ell$ fails $\pi(u, v)$, giving $D_{\pi(u, v)}(x'_u, x'_v) = \bot$, or all internal $S/C$ relations hold within every $C_\ell$ and two distinct classes $C_\ell, C_{\ell'}$ map into the same atom pair (requiring $b \ge 2$), giving $D_X(x'_{r_\ell}, x'_{r_{\ell'}}) = \bot$.
+\end{itemize}
+Counting distinct predicate applications gives $h + (m - 1) = n - 1$ for $b = 1$ and $b + h + (m - b) + \binom{b}{2} = n + \binom{b}{2}$ for $b \ge 2$, matching~\eqref{eq:pmin-guard}.
+
+For the matching lower bound, let $\mathcal{C}$ be any $\{\wedge, \vee, P\}$-circuit whose input gates are distinct applications of $\{\nu, \beta, \bar\beta, D_S, D_C, D_X\}$ to coordinates of $x$, computing the exact guard on $R^n$. On $R^n$, every named predicate takes values in the three-element chain $C_3 := \{\bot < e < \top\}$, on which $P$ acts as the identity. Fix $x^* \in g$, so $\mathcal{C}(x^*) = \top$. By induction on circuit structure (selecting one $\top$-valued child at each $\vee$-gate, both children at each $\wedge$-gate, and the unique child at each $P$-gate, and taking the union of the resulting sets of input gates), we obtain a subset $U$ of distinct predicate applications appearing in $\mathcal{C}$ such that $Q(x^*) = \top$ for every $Q \in U$ and $\bigwedge_{Q \in U} Q(x) \le \mathcal{C}(x)$ in $C_3$ for every $x \in R^n$. Whenever $\mathcal{C}(x') = \bot$, at least one $Q \in U$ therefore satisfies $Q(x') = \bot$.
+
+Partition the relevant members of $U$ into four pairwise disjoint sets: $U_B$ containing all $Q \in U$ with at least one argument in $B$, $U_{S/C}$ containing all applications of $D_S$ or $D_C$ with both arguments in $C$, $U_X$ containing all applications of $D_X$ with both arguments in $C$, and $U_{\bar\beta}$ containing all applications of $\bar\beta$ with both arguments in $C$. Every predicate evaluated solely on $e$ returns $e \neq \top$, so each $Q \in U_B$ reads exactly one index $i \in B$ and one index in $C$, and must be $\beta(x_i, x_j)$ or $D_X$ on $\{x_i, x_j\}$ (since $\beta(a, e) = \bar\beta(a, e) = e$ and $\bar\beta(e, a) = D_S(e, a) = D_C(e, a) = \bot$). For each $i \in B$, replacing $x^*_i = e$ by $x^*_{r_1} \in A$ changes $B$ to $B \setminus \{i\}$ and requires output $\bot$, while leaving all gates outside $U_B$ equal to $\top$. Hence every $i \in B$ appears in at least one element of $U_B$, giving $\lvert U_B \rvert \ge h$. Next, for each $\ell \in [b]$, any $Q \in U_{S/C}$ has both endpoints inside one class $C_\ell$. If the edges of $U_{S/C}$ inside $C_\ell$ failed to connect $C_\ell$, applying $P$ to a nonempty proper connected component would preserve every gate in $U$ at $\top$ while leaving $g$. Thus $\lvert U_{S/C} \rvert \ge \sum_{\ell = 1}^{b} (\lvert C_\ell \rvert - 1) = m - b$. Next, for any distinct $\ell, \ell' \in [b]$, mapping the atom pair of $C_{\ell'}$ onto that of $C_\ell$ while preserving internal $S/C$ signs reduces the number of occupied pairs to $b - 1$ and requires output $\bot$. Every gate in $U$ outside $U_X$ linking $C_\ell$ to $C_{\ell'}$ remains $\top$, giving $\lvert U_X \rvert \ge \binom{b}{2}$. Finally, when $b \ge 2$, for any nonempty proper subset $J \subsetneq [b]$, replace $x^*_j$ by $e$ for every $j \in \bigcup_{\ell \in J} C_\ell$. The new tuple $x'$ has $B(x') \supsetneq B$ and $B \cup B(x') \neq [n]$, requiring $\mathcal{C}(x') = \bot$. Every gate in $U_B$, $U_{S/C}$, $U_X$, and $\{\nu(x_j) : j \in C\} \cap U$ takes values in $\{e, \top\}$ on $x'$ (since $\beta(e, \cdot)$, $D_X(e, \cdot)$, and $\nu$ map $R$ into $\{e, \top\}$, and each $Q \in U_{S/C}$ stays homogeneous within a single class $C_\ell$), and no $\beta(x_u, x_v)$ with $u, v \in C$ lies in $U$ (as $\beta(A, A) = \bot$). Only an element $\bar\beta(x_u, x_v) \in U_{\bar\beta}$ with $u \in \bigcup_{\ell \in J} C_\ell$ and $v \in \bigcup_{\ell' \notin J} C_{\ell'}$ returns $\bot$. Taking $J = \{\ell\}$ for each $\ell \in [b]$ shows that every class has at least one outgoing $\bar\beta$-arc in $U_{\bar\beta}$ (in fact, the induced directed graph on $[b]$ is strongly connected), giving $\lvert U_{\bar\beta} \rvert \ge b$. Summing the four disjoint lower bounds yields $\lvert U \rvert \ge P_{\min}$.
+\end{proof}
+
+Table~\ref{tab:graded-Z} records the exact degree and coefficients $[z^0], [z^1]$, and $\mathcal{Z}_{k, n}(1) = \fib_n(k)$ for $n \in \{3, 4\}$ and $k \in \{1, 2\}$. In~\eqref{eq:diffuse-3way} at $n = 4$, the minimal anchorless triple of blocks $B_1 = \{3, 4\}$, $B_2 = \{2, 4\}$, $B_3 = \{1, 4\}$ (with complements $\{1, 2\}, \{1, 3\}, \{2, 3\}$) is separated by $t_1 = \beta(x_3, x_1) \wedge \beta(x_3, x_2)$ and its cyclic partners $t_2 = \beta(x_2, x_1) \wedge \beta(x_2, x_3)$ and $t_3 = \beta(x_1, x_2) \wedge \beta(x_1, x_3)$. For the guard complexity of Theorem~\ref{thm:C1}(iv), Release~24~\cite[Proposition~3.3]{Yang2026R24} independently builds a cyclic-mask guard optimizing raw variable leaves to $O(n + b^2)$ with a matching $\Omega(n + b^2)$ lower bound. Equations~\eqref{eq:comp-guard-b1}--\eqref{eq:comp-guard} work directly inside Release~19's primitive-gate basis $\{\nu, \beta, \bar\beta, D_S, D_C, D_X\}$, replacing the $\binom{m}{2}$ signature tests of~\cite[eq.~(5.5)]{Yang2026R19} by $m - b + \binom{b}{2}$. They also sharpen the earlier $m$-coordinate directed-cycle form $\gamma_g^{\mathrm{comp}}$ (using $n + m - b + \binom{b}{2}$ named predicate applications and recorded alongside $\gamma_g^{\mathrm{opt}}$ in Appendix~\ref{app:artifacts}) by removing $m$ applications when $b = 1$ and $m - b$ applications when $b \ge 2$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact invariants of the graded partition polynomial $\mathcal{Z}_{k, n}(z)$ for $n \in \{3, 4\}$ and $k \in \{1, 2\}$.}
+\label{tab:graded-Z}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$(n, k)$ & $[z^0]\mathcal{Z}_{k, n}$ & $[z^1]\mathcal{Z}_{k, n}$ & $\deg \mathcal{Z}_{k, n}$ & $\mathcal{Z}_{k, n}(1) = \fib_n(k)$ \\
+\midrule
+$(3, 1)$ & $1$ & $18$ & $6$ & $1{,}215$ \\
+$(3, 2)$ & $1$ & $30$ & $9$ & $103{,}275$ \\
+$(4, 1)$ & $1$ & $64$ & $22$ & $214{,}587{,}904{,}185$ \\
+$(4, 2)$ & $1$ & $184$ & $49$ & $1{,}808{,}800{,}020{,}906{,}942{,}844{,}390{,}869{,}140{,}625$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Wall 4A. Exact coprimality}\label{subsec:W4A}
+
+\begin{proposition}[Exact coprimality, Wall~4A]\label{prop:W4A}
+For every $n \ge 3$ and $k \ge 1$, with $e_{(k)} = A(k, n - 1)$ and $M'(n, k) = (e_{(k)} + 2n) / \gcd(e_{(k)}, n)$,
+\begin{equation}\label{eq:wall4a}
+\gcd\bigl(M'(n, k),\, n\, A(k, n - 1)\bigr) = 1.
+\end{equation}
+In particular, every prime divisor $p$ of $M'(n, k)$ satisfies $p > 2\min(k, n - 1) + 1$.
+\end{proposition}
+
+\begin{proof}
+Put $e := e_{(k)}$ and $g := \gcd(e, n)$, so $M'(n, k) = e/g + 2(n/g)$. Because every base $2b + 1$ in~\eqref{eq:rkm-akm} is odd, $e$ and $g$ are odd, so $M'(n, k)$ is odd ($2 \nmid M'(n, k)$). If an odd prime $p$ divides $n$ and fails to divide $e$, then $p \nmid g$, so $p \mid (n/g)$ and $p \nmid (e/g)$, yielding $p \nmid M'(n, k)$. If an odd prime $p$ divides $e$, then $p \mid (2b + 1)$ for some $1 \le b \le \min(k, n - 1)$, so $p \le 2b + 1 \le 2\min(k, n - 1) + 1$. Put $b_p := (p - 1)/2$. Then $1 \le b_p \le \min(k, n - 1)$ and $2b_p + 1 = p$, so $v_p(e) \ge S(n - 1, b_p)\, 2^{n - 1 - b_p} \ge 2^{n - 1 - b_p}$. If $p \nmid n$, then $v_p(e) \ge 1 > 0 = v_p(n)$. If $p \mid n$, write $v := v_p(n) \ge 1$. Then $n \ge p = 2b_p + 1$ gives $n - 1 - b_p \ge (n - 1)/2$, while $n \ge p^v \ge 3^v \ge 2v + 1$ gives $(n - 1)/2 \ge v$, hence $v_p(e) \ge 2^v > v = v_p(n) = v_p(g)$. In both cases $p \mid (e/g)$ while $p \nmid 2(n/g)$, so $p \nmid M'(n, k)$. This establishes~\eqref{eq:wall4a}. Since every odd prime $p \le 2\min(k, n - 1) + 1$ divides $A(k, n - 1)$ via $b_p = (p - 1)/2$, every prime $p \mid M'(n, k)$ obeys $p > 2\min(k, n - 1) + 1$.
+\end{proof}
+
+Proposition~\ref{prop:W4A} is a unified coprimality consequence of Release~21 version~1.0.1~\cite[Theorem~4.2]{Yang2026R21} (which proves the strict valuation inequality $v_p(e_{(k)}) > v_p(n)$ for every odd prime $p \mid \gcd(e_{(k)}, n)$, reproduced above for self-containment), combining those prime exclusions with the parity check $2 \nmid M'(n, k)$ and the elementary case $p \mid n$, $p \nmid e_{(k)}$ to sharpen~\cite[Theorem~1.3]{Yang2026R21}. It separates the odd prime $p$ of Release~19 (characteristic of $\FF_p$ and exponent of $p_+^{1 + 2q}$) from both the composite odd bases $2b + 1$ appearing in~\eqref{eq:rkm-akm} (for instance, $b = 4$ gives base $2 \cdot 4 + 1 = 9$ with exponent $S(4, 4) 2^0 = 1$ in $A(4, 4)$) and the Proth-prime shift families~\cite{Proth1878,Yang2026R21} (which additionally impose $2k + 1 < p$ and multiplicative-order conditions in $\FF_p^\times$).
+
+\subsection{Wall 4B. Cohomological splitting, exact auxiliary rank, and completion}\label{subsec:C2-C3}
+
+For a prime $p$ and an elementary abelian group $G = C_p^N$ ($N \ge 1$), define on $2$-cocycles $c \in Z^2(G; \FF_p)$ (with trivial $G$-action on $\FF_p$, including $j = 0$ so the power map is invariant on unnormalized coboundaries, cf.~\cite{Brown1982})
+\begin{equation}\label{eq:comm-pow}
+\comm(c)(g, h) := c(g, h) - c(h, g) \bmod p,
+\quad
+\powp(c)(g) := \sum_{j = 0}^{p - 1} c(jg, g) \bmod p.
+\end{equation}
+For $m \ge 1$ and $r \ge 0$, write $U_{m, r} := \ZZ/p^{m + 1}\ZZ \oplus \FF_p^r$ and $K := p^m \ZZ/p^{m + 1}\ZZ \oplus 0 \cong \FF_p$. When $G$ acts on $U_{m, r}$ fixing $K$ pointwise, let $\delta : H^1(G; U_{m, r}/K) \to H^2(G; \FF_p)$ be the connecting homomorphism of $0 \to K \to U_{m, r} \to U_{m, r}/K \to 0$. For an alternating bilinear form $\omega \in \Lambda^2 G^*$, write $R_\omega := \rad(\omega) = \{v \in G : \omega(v, w) = 0\ \forall w \in G\}$.
+
+\begin{theorem}[Splitting, exact auxiliary rank, and action-rank rigidity, C2+]\label{thm:C2}
+Let $p$ be a prime, $N \ge 1$, and $G = C_p^N$. In parts~\textup{(i)}--\textup{(iii)}, assume $p \ge 3$ is an odd prime. Part~\textup{(iv)} treats $p = 2$.
+\begin{enumerate}
+\item \emph{Canonical complementary direct sum.} For odd $p$, the maps~\eqref{eq:comm-pow} descend to an $\FF_p$-linear isomorphism $(\comm, \powp) : H^2(G; \FF_p) \xrightarrow{\;\sim\;} \Lambda^2 G^* \oplus G^*$ of dimension $N(N + 1)/2$ (equal to $q(2q + 1)$ when $N = 2q$), yielding the canonical complementary direct sum
+\begin{equation}\label{eq:h2-split}
+H^2(C_p^N; \FF_p) = \ker(\comm) \oplus \ker(\powp),
+\end{equation}
+with $\ker(\comm) \cap \ker(\powp) = \{0\}$. Here $\ker(\comm) = \im(\beta_p)$ is the image of the Bockstein homomorphism of $0 \to \FF_p \to \ZZ/p^2\ZZ \to \FF_p \to 0$, whose nonzero classes correspond to abelian extensions of exponent $p^2$, while every class $[c] \in \ker(\powp)$ admits the alternating representative $\frac{1}{2}\comm(c)$ and yields an extension of exponent $p$. When $N = 2q$ ($q \ge 1$), $\im(\beta_p) \cap \langle [c_{p, q}] \rangle = \{0\}$ for~\eqref{eq:cpq-def}.
+\item \emph{Universal isotropy bound and factored rank lemma.} For odd $p$, every short exact sequence $0 \to \FF_p \xrightarrow{\iota} E \to Q \to 0$ of $G$-modules with action $\rho : G \to \Aut(E)$ trivial on $\iota(\FF_p)$, and every connecting class $\delta\xi$ ($\xi \in Z^1(G; Q)$), $\ker \rho$ is totally isotropic for $\omega := \comm(\delta\xi)$. Writing $2t := \rk(\omega)$, one has $\dim_{\FF_p} \ker \rho \le N - t$ and $\rkp\,\rho(G) \ge t$. In particular, when $N = 2q$ and $[\delta\xi] = \pm [c_{p, q}]$ (so $t = q$),
+\begin{equation}\label{eq:isotropy-bound}
+\rkp\,\rho(G) \ge q.
+\end{equation}
+Moreover, if $\rho(g) - 1 = \iota \circ \alpha_g \circ \pi$ for an additive map $\pi : E \to W$ into an $r$-dimensional $\FF_p$-vector space $W$ with $\pi \circ \iota = 0$ and maps $\alpha_g \in W^*$, then $\rk(\comm(\delta\xi)) \le 2r$.
+\item \emph{Exact minimum auxiliary rank and action-rank rigidity on $U_{m, r}$.} Let $p \ge 3$ be odd, $m \ge 1$, and $[c] \in H^2(G; \FF_p)$ be an arbitrary class with $\omega := \comm(c)$, $\ell := \powp(c)$, $2t := \rk(\omega)$, and $R_\omega := \rad(\omega)$. The minimum integer $r \ge 0$ for which $[c] \in \im(\delta)$ holds under some $G$-module action $\rho$ on $U_{m, r}$ fixing $K$ pointwise is
+\begin{equation}\label{eq:umr-bound}
+\begin{aligned}
+r_* := r_{\min}^{(m)}(\omega, \ell) &=
+\begin{cases}
+\frac{1}{2}\rk(\omega|_{\ker \ell}) & \text{if } m = 1, \\
+\frac{1}{2}\rk(\omega) & \text{if } m \ge 2,
+\end{cases} \\
+&= t - \mathbf{1}_{\{m = 1,\ \ell \neq 0,\ \ell|_{R_\omega} = 0\}}.
+\end{aligned}
+\end{equation}
+The minimum action rank $\rkp\,\rho(G)$ over all realizations of $[c]$ equals $t$, and both minima $r = r_*$ and $\rkp\,\rho(G) = t$ are attained simultaneously. At the minimum auxiliary rank $r = r_*$, the exact set of attainable action ranks $\rkp\,\rho(G)$ is
+\begin{equation}\label{eq:c2-rigidity}
+\bigl\{t,\, t + 1,\, \dots,\, \min(N, r_* + 1)\bigr\},
+\end{equation}
+equal to $\{t\}$ when $r_* = t - 1$ and to $\{t, t + 1\}$ when $r_* = t$ (since $2t \le N$ and $N \ge 1$ imply $t + 1 \le N$). In particular, when $[c] \in \ker(\powp)$, one has $r_{\min}^{(m)}(\omega, 0) = \frac{1}{2}\rk(\omega)$, and for $N = 2q$ the rank-two module ($r = 1$) of~\cite[Theorem~3.1]{Yang2026R19} realizes $[c_{p, q}]$ if and only if $q = 1$. At $N = 2q$ and $r = q$, the action and lift
+\begin{equation}\label{eq:rq-lift}
+\rho(a, b)(u, v) := \bigl(u + p^m \langle b, v \rangle \bmod p^{m + 1},\ v\bigr),
+\qquad
+d(a, b) := (0, a)
+\end{equation}
+for $(a, b) \in \FF_p^q \times \FF_p^q$ and $(u, v) \in U_{m, q}$ realize $c_{p, q}$ pointwise for every $p \ge 3$, $q \ge 1$, and $m \ge 1$, with $\rkp\,\rho(G) = q$.
+\item \emph{Quadratic polarization at $p = 2$.} At $p = 2$ (for any $N \ge 1$ and $G = C_2^N$), the invariant $Q_c(g) := \powtwo(c)(g) = c(0, g) + c(g, g) \bmod 2$ is a quadratic form satisfying
+\begin{equation}\label{eq:p2-polar}
+Q_c(g + h) = Q_c(g) + Q_c(h) + \comm(c)(g, h) \bmod 2.
+\end{equation}
+On $C_2^2$, the dihedral cocycle $c_2((x_1, y_1), (x_2, y_2)) = y_1 x_2 \bmod 2$ has $Q_{c_2}(x, y) = xy$ and admits the rank-one signed lift on $\ZZ/2^{m + 1}\ZZ$ given by $\rho(x, y)(u) := (-1)^{x + y} u$ and $d_m(x, y) := 2^{m - 1} x \bmod 2^{m + 1}$ for every $m \ge 1$~\cite{Yang2026R10,Yang2026R15}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $\delta f(g, h) = f(g) + f(h) - f(g + h)$ be an arbitrary (possibly unnormalized) coboundary on $G = C_p^N$. Commutativity of $G$ gives $\comm(\delta f) = 0$, and including $j = 0$ telescopes $\powp(\delta f)(g) = f(0) - f(pg) + p f(g) = 0$ in $\FF_p$. Form the central extension $E_c = \FF_p \times_c G$ with product $(z_1, g)(z_2, h) := (z_1 + z_2 + c(g, h), g + h)$ and identity $(-c(0, 0), 0)$, identifying $\FF_p$ with the central subgroup $\iota(z) = (z - c(0, 0), 0)$. For $\tilde{g} := (-c(0, 0), g)$, the cocycle relation at $(0, 0, g)$ gives $c(0, 0) = c(0, g)$, so induction yields $\tilde{g}^p = (-p c(0, 0) + \sum_{j = 1}^{p - 1} c(jg, g), 0) = \iota(\powp(c)(g))$, while $[\tilde{g}, \tilde{h}] = \iota(\comm(c)(g, h))$. Centrality of commutators makes $\comm(c) \in \Lambda^2 G^*$, and the identity $(xy)^p = x^p y^p [y, x]^{\binom{p}{2}}$ with $p \mid \binom{p}{2}$ (for odd $p$) makes $\powp(c) \in G^*$. If $\comm(c) = 0$ and $\powp(c) = 0$, then $E_c$ is abelian of exponent dividing $p$, hence an $\FF_p$-vector space, so $0 \to \FF_p \to E_c \to G \to 0$ splits linearly and $[c] = 0$. For surjectivity, given $(\omega, \ell) \in \Lambda^2 G^* \oplus G^*$, the bilinear form $\frac{1}{2}\omega$ is a $2$-cocycle with $\comm(\frac{1}{2}\omega) = \omega$ and $\powp(\frac{1}{2}\omega) = 0$, while the pullback $\ell^*\kappa_p$ of the symmetric base-$p$ carry cocycle $\kappa_p$ satisfies $\comm(\ell^*\kappa_p) = 0$ and $\powp(\ell^*\kappa_p) = \ell$ (since $\sum_{j = 0}^{p - 1} \lfloor ((jx \bmod p) + x)/p \rfloor = x$ for $0 \le x \le p - 1$). Thus $(\comm, \powp)$ is an isomorphism of dimension $\binom{N}{2} + N = N(N + 1)/2$, $\ker(\comm) = \im(\beta_p)$, and~\eqref{eq:h2-split} follows. The exponent descriptions follow from $\tilde{g}^p = \iota(\powp(c)(g))$, and for $N = 2q$ and~\eqref{eq:cpq-def} one computes $\powp(c_{p, q})(a, b) = \binom{p}{2}\langle b, a \rangle_p = 0$ while $\comm(c_{p, q})((a_1, b_1), (a_2, b_2)) = \langle b_1, a_2 \rangle_p - \langle b_2, a_1 \rangle_p =: \Omega_p$ is nondegenerate of rank $2q$.
+
+For~(ii), recall the standard linear-algebra bound: if $W_0$ is a totally isotropic subspace for an alternating form $\eta$ on a finite-dimensional space $V$, writing $\eta$ in a basis extending $W_0$ gives a block matrix $\begin{psmallmatrix} 0 & X \\ -X^T & Y \end{psmallmatrix}$ with $c_0 := \codim_V(W_0)$ columns in $\begin{psmallmatrix} X \\ Y \end{psmallmatrix}$, so $\rk(\eta) \le 2 c_0$. Choose a set-theoretic lift $\tilde\xi : G \to E$ of $\xi \in Z^1(G; Q)$, so $\iota(c(g, h)) = \tilde\xi(g) + \rho(g)\tilde\xi(h) - \tilde\xi(g + h)$. Subtracting the swapped equation yields
+\[
+\iota\bigl(\comm(c)(g, h)\bigr) = (\rho(g) - 1)\tilde\xi(h) - (\rho(h) - 1)\tilde\xi(g).
+\]
+Hence $\omega = \comm(c)$ vanishes on $\ker \rho \times \ker \rho$, giving $2t = \rk(\omega) \le 2\,\codim_G(\ker \rho) = 2\,\rkp\,\rho(G)$ and thus $\rkp\,\rho(G) \ge t$ (specializing to~\eqref{eq:isotropy-bound} when $N = 2q$ and $t = q$). Under the factorization $\rho(g) - 1 = \iota \circ \alpha_g \circ \pi$ with $\pi \circ \iota = 0$, the map $\psi(g) := \pi(\tilde\xi(g))$ satisfies $\psi(g + h) - \psi(g) - \psi(h) = \pi((\rho(g) - 1)\tilde\xi(h) - \iota(c(g, h))) = 0$, so $\psi : G \to W$ is $\FF_p$-linear. Its kernel $\ker \psi$ has codimension at most $r$ and satisfies $\omega(g, h) = \alpha_g(\psi(h)) - \alpha_h(\psi(g)) = 0$ on $\ker \psi \times \ker \psi$, giving $\rk(\omega) \le 2r$.
+
+For~(iii), suppose first that a $G$-module action $\rho$ on $U_{m, r}$ fixing $K$ pointwise realizes $[c]$ with lift $d : G \to U_{m, r}$ satisfying $d(g) + \rho(g) d(h) - d(g + h) = (p^m c(g, h), 0)$. Every additive homomorphism $\pi : U_{m, r} \to \ZZ/p^{m + 1}\ZZ$ has the form $(z, v) \mapsto \alpha z + p^m \lambda(v)$ with $\alpha \in \ZZ/p^{m + 1}\ZZ$ and $\lambda \in (\FF_p^r)^*$, since $p \cdot \FF_p^r = 0$. It is surjective if and only if $\alpha \in (\ZZ/p^{m + 1}\ZZ)^\times$. Dividing by $\alpha$ leaves a unique normalized representative $\pi_\lambda(z, v) := z + p^m \lambda(v)$, so the set $\mathcal{M}_{\mathrm{surj}}$ of $(\ZZ/p^{m + 1}\ZZ)^\times$-orbits of surjections has cardinality $p^r$ (including $r = 0$, where $\mathcal{M}_{\mathrm{surj}} = \{[\pi_0]\}$). Every $\rho(g)$ is $\ZZ/p^{m + 1}\ZZ$-linear, so $G$ acts on $\mathcal{M}_{\mathrm{surj}}$ on the right by $[\pi] \cdot g := [\pi \circ \rho(g)]$. The stabilizer $H := \Stab_G([\pi_0])$ satisfies $[G : H] \le p^r$ and hence $\codim_G(H) \le r$. For each $g \in H$, we have $\pi_0 \circ \rho(g) = \alpha_g \pi_0$ with $\alpha_g \in (\ZZ/p^{m + 1}\ZZ)^\times$, $\alpha_g \equiv 1 \pmod p$ (since $\rho(g)$ fixes $K$), and $\alpha_g^p \equiv 1 \pmod{p^{m + 1}}$. Because $p$ is odd, writing $\alpha_g = 1 + s_0 p^k$ ($k \ge 1$, $p \nmid s_0$) gives $\alpha_g^p \equiv 1 + s_0 p^{k + 1} \pmod{p^{k + 2}}$, forcing $\alpha_g = 1 + p^m a_g \bmod p^{m + 1}$ for a unique $a_g \in \FF_p$. Since $2m \ge m + 1$ and $p \mid \binom{p}{2}$, $\sum_{j = 0}^{p - 1} \alpha_g^{p - 1 - j} \equiv \sum_{j = 0}^{p - 1} (1 + (p - 1 - j) p^m a_g) \equiv p \pmod{p^{m + 1}}$.
+
+Write $z_g := \pi_0(d(g)) \in \ZZ/p^{m + 1}\ZZ$. For $g \in H$, applying $\pi_0$ to the connecting equation at $(g, jg)$, multiplying by $\alpha_g^{p - 1 - j}$, and summing over $j = 0, \dots, p - 1$ telescopes the $z_{jg}$ terms to $(\alpha_g^p - 1) z_0 \equiv 0 \pmod{p^{m + 1}}$. Since $\alpha_g p^m \equiv p^m \pmod{p^{m + 1}}$ and $c(g, jg) \equiv c(jg, g) \pmod p$ (as $\omega(g, jg) = j\,\omega(g, g) = 0$), we obtain
+\[
+p\, z_g \equiv \Bigl(\sum_{j = 0}^{p - 1} \alpha_g^{p - 1 - j}\Bigr) z_g \equiv p^m \ell(g) \pmod{p^{m + 1}},
+\]
+and dividing by $p$ yields $z_g \equiv p^{m - 1} \ell(g) \pmod{p^m}$. Subtracting the swapped connecting equations and applying $\pi_0$ gives, for all $g, h \in H$,
+\[
+p^m \omega(g, h) \equiv (\alpha_g - 1) z_h - (\alpha_h - 1) z_g \equiv p^m a_g z_h - p^m a_h z_g \pmod{p^{m + 1}}.
+\]
+If $m \ge 2$, then $p \mid z_g$ and $p \mid z_h$, so $\omega|_H = 0$ and the isotropy bound of~(ii) yields $t = \frac{1}{2}\rk(\omega) \le \codim_G(H) \le r$. If $m = 1$, then $z_g \equiv \ell(g) \pmod p$ on $H$, giving $\omega(g, h) = a_g \ell(h) - a_h \ell(g)$ on $H$. In particular, $H \cap \ker \ell$ is totally isotropic for $\omega|_{\ker \ell}$, so
+\[
+\frac{1}{2}\rk(\omega|_{\ker \ell}) \le \codim_{\ker \ell}(H \cap \ker \ell) \le \codim_G(H) \le r.
+\]
+To evaluate $\rk(\omega|_{\ker \ell})$, if $\ell = 0$ then $\ker \ell = G$ and the rank is $2t$. If $\ell|_{R_\omega} \neq 0$, pick $v_0 \in R_\omega$ with $\ell(v_0) = 1$, so $G = \FF_p v_0 \oplus \ker \ell$ and $\rk(\omega|_{\ker \ell}) = \rk(\omega) = 2t$. If $\ell \neq 0$ and $\ell|_{R_\omega} = 0$, then $t \ge 1$ and $\ell$ descends to a nonzero functional $\bar\ell$ on the $2t$-dimensional symplectic space $G / R_\omega$. By nondegeneracy of the induced form $\bar\omega$, $\ker \bar\ell = (\FF_p \bar x)^\perp$ for a nonzero $\bar x \in G / R_\omega$, and $\bar\omega(\bar x, \bar x) = 0$ gives $\rad(\bar\omega|_{\ker \bar\ell}) = \FF_p \bar x$, so $\rk(\omega|_{\ker \ell}) = (2t - 1) - 1 = 2t - 2$. Thus $r_* := t - \mathbf{1}_{\{m = 1,\, \ell \neq 0,\, \ell|_{R_\omega} = 0\}}$ satisfies $r_* \le \codim_G(H) \le r$ in every case.
+
+For attainment of $r_*$ and of~\eqref{eq:c2-rigidity}, put $(\alpha \wedge \beta)(g, h) := \alpha(g)\beta(h) - \alpha(h)\beta(g)$. Choose linearly independent functionals $\alpha_1, \beta_1, \dots, \alpha_t, \beta_t \in R_\omega^\perp \subseteq G^*$ with $\omega = \sum_{j = 1}^{t} \alpha_j \wedge \beta_j$ (empty if $t = 0$). In the saving case ($m = 1$, $\ell \neq 0$, $\ell|_{R_\omega} = 0$, so $t \ge 1$), choose $x_1 \in G$ with $\omega(x_1, \cdot) = \ell$ and $y_1 \in G$ with $\ell(y_1) = 1$, and split off the symplectic plane $\Span_{\FF_p}\{x_1, y_1\}$ so that $\beta_1 = \ell$. Set $\alpha := \alpha_1$ and $(A_j, B_j) := (\alpha_{j + 1}, \beta_{j + 1})$ ($1 \le j \le t - 1$) in the saving case, and set $(A_j, B_j) := (\alpha_j, \beta_j)$ ($1 \le j \le t$) with an arbitrary parameter $\alpha \in G^*$ in the remaining cases (where $r_* = t$). Writing $\tilde{w} \in \{0, \dots, p - 1\}$ for the standard lift of $w \in \FF_p$, define on $U_{m, r_*}$
+\begin{equation}\label{eq:c2plus-lift}
+\begin{aligned}
+\rho_\alpha(g)(z, v) &:= \Bigl(z + p^m\Bigl(\widetilde{\alpha(g)}\, z + \sum_{j = 1}^{r_*} \widetilde{A_j(g)}\, \widetilde{v_j}\Bigr) \bmod p^{m + 1},\; v\Bigr), \\
+d(g) &:= \bigl(p^{m - 1}\widetilde{\ell(g)},\; (B_j(g))_{j = 1}^{r_*}\bigr).
+\end{aligned}
+\end{equation}
+Because $p^m \cdot p \equiv 0 \pmod{p^{m + 1}}$ and $p^{2m} \equiv 0 \pmod{p^{m + 1}}$, $\rho_\alpha$ is a well-defined $G$-action fixing $K$ pointwise, with $\ker \rho_\alpha = \ker \alpha \cap \bigcap_{j = 1}^{r_*} \ker A_j$, so $\rkp\,\rho_\alpha(G)$ equals the $\FF_p$-dimension of $\Span_{\FF_p}\{\alpha, A_1, \dots, A_{r_*}\}$. Direct substitution using $\widetilde{\ell(g)} + \widetilde{\ell(h)} - \widetilde{\ell(g + h)} = p\,\kappa_p(\widetilde{\ell(g)}, \widetilde{\ell(h)})$ and $p^{2m - 1} \equiv \mathbf{1}_{m = 1}\, p^m \pmod{p^{m + 1}}$ yields $d(g) + \rho_\alpha(g) d(h) - d(g + h) = (p^m c_*(g, h), 0)$ with
+\[
+c_*(g, h) = \kappa_p\bigl(\widetilde{\ell(g)}, \widetilde{\ell(h)}\bigr) + \mathbf{1}_{m = 1}\, \alpha(g)\ell(h) + \sum_{j = 1}^{r_*} A_j(g) B_j(h) \in \FF_p.
+\]
+Here $\powp(c_*) = \ell$ (since odd $p$ annihilates $\powp$ on every bilinear term) and $\comm(c_*) = \mathbf{1}_{m = 1}\, \alpha \wedge \ell + \sum_{j = 1}^{r_*} A_j \wedge B_j$. Taking $\alpha = \alpha_1$ in the saving case and $\alpha = 0$ in all remaining cases gives $\comm(c_*) = \omega$, hence $[c_*] = [c]$, with $r = r_*$ and $\rkp\,\rho_\alpha(G) = t$. Since~(ii) forces $\rkp\,\rho(G) \ge t$ for every realization, both minima are attained simultaneously, proving~\eqref{eq:umr-bound}. At $N = 2q$ and $c = c_{p, q}$ ($\ell = 0$, $t = q$, $\alpha = 0$, $A_j(a, b) = b_j$, $B_j(a, b) = a_j$),~\eqref{eq:c2plus-lift} reduces directly to~\eqref{eq:rq-lift}.
+
+Finally, establish~\eqref{eq:c2-rigidity} for any realization $\rho$ of $[c]$ on $U_{m, r_*}$. If $r_* = 0$, then $U_{m, 0} = \ZZ/p^{m + 1}\ZZ$ and $H = G$, so $\rho(G)$ consists solely of multiplications by $1 + p^m a_g$ ($a_g \in \FF_p$) and has $p$-rank at most $1 = r_* + 1$. If $r_* \ge 1$, the bound $r_* \le \codim_G(H) \le r_*$ forces $\codim_G(H) = r_*$ and $[G : H] = p^{r_*} = \lvert \mathcal{M}_{\mathrm{surj}} \rvert$, so $G$ acts transitively on $\mathcal{M}_{\mathrm{surj}}$. Write each $\rho(g)$ in block form as $\rho(g)(z, v) = (u_g z + p^m \lambda_g(v),\, \bar{z}\, c_g + D_g v)$, where $u_g \in (\ZZ/p^{m + 1}\ZZ)^\times$ obeys $u_g \equiv 1 \pmod p$, $\lambda_g \in (\FF_p^{r_*})^*$, $c_g \in \FF_p^{r_*}$, $D_g \in \GL_{r_*}(\FF_p)$, and $\bar{z} := z \bmod p \in \FF_p$. Computing $\pi_\lambda(\rho(g)(z, v)) = (u_g + p^m \lambda(c_g)) z + p^m (\lambda_g + \lambda \circ D_g)(v)$ and normalizing by $(u_g + p^m \lambda(c_g))^{-1} \equiv 1 \pmod p$ yields $[\pi_\lambda] \cdot g = [\pi_{\lambda_g + \lambda \circ D_g}]$. Setting $\lambda = 0$ and using transitivity shows $\{\lambda_g : g \in G\} = (\FF_p^{r_*})^*$. Because $G$ is abelian, every $h \in H = \Stab_G([\pi_0])$ fixes every $[\pi_\lambda] \in \mathcal{M}_{\mathrm{surj}}$, so $\lambda_h + \lambda \circ D_h = \lambda$ for all $\lambda \in (\FF_p^{r_*})^*$. Evaluating at $\lambda = 0$ yields $\lambda_h = 0$, and then $D_h = I_{r_*}$, while $u_h = 1 + p^m a_h$ with $a_h \in \FF_p$. Comparing the first coordinates of $\rho(g)(\rho(h)(1, 0))$ and $\rho(h)(\rho(g)(1, 0))$ gives $p^m \lambda_g(c_h) \equiv 0 \pmod{p^{m + 1}}$ for every $g \in G$ (since $u_h \equiv 1 \pmod p$). Surjectivity of $g \mapsto \lambda_g$ forces $c_h = 0$. Hence $\rho(h)(z, v) = ((1 + p^m a_h) z, v)$ for all $h \in H$, so $\lvert \rho(H) \rvert \le p$ and $\lvert \rho(G) \rvert \le [G : H] \lvert \rho(H) \rvert \le p^{r_* + 1}$. Together with~(ii) and $\rkp\,\rho(G) \le N$, this gives $t \le \rkp\,\rho(G) \le \min(N, r_* + 1)$ for all $r_* \ge 0$ (including $t = 0$). When $r_* = t - 1$, this interval is $\{t\}$, already attained. When $r_* = t$, we have $N \ge t + 1$ (since $N \ge 1$ when $t = 0$, and $N \ge 2t \ge t + 1$ when $t \ge 1$), and rank $t + 1$ is attained by~\eqref{eq:c2plus-lift} as follows: when $m \ge 2$ or when $(m = 1, \ell = 0)$, pick any $\alpha \in G^* \setminus \Span_{\FF_p}\{A_1, \dots, A_t\}$ (so $\mathbf{1}_{m = 1}\,\alpha \wedge \ell = 0$). When $m = 1$ and $\ell|_{R_\omega} \neq 0$, pick $\alpha := \ell$ (which lies outside $R_\omega^\perp \supseteq \Span_{\FF_p}\{A_1, \dots, A_t\}$ and satisfies $\ell \wedge \ell = 0$). In every case $[c_*] = [c]$ and $\rkp\,\rho_\alpha(G) = t + 1$.
+
+For~(iv), in $E_c$ we have $(\tilde{g}\tilde{h})^2 = \tilde{g}^2 \tilde{h}^2 [\tilde{h}, \tilde{g}]$. Since $\comm(c)$ is alternating and hence symmetric modulo~$2$, this yields~\eqref{eq:p2-polar}. Direct evaluation on $(x_1, y_1), (x_2, y_2) \in \{0, 1\}^2$ confirms
+\[
+d_m(g) + (-1)^{x_1 + y_1} d_m(h) - d_m(g \oplus h) \equiv 2^m y_1 x_2 \pmod{2^{m + 1}},
+\]
+together with $(-1)^{x + y} 2^m \equiv 2^m \pmod{2^{m + 1}}$.
+\end{proof}
+
+Table~\ref{tab:c2-regimes} lists the four $(\omega, \ell)$ regimes of Theorem~\ref{thm:C2}(iii). For $C_3^2$, the $27$ cohomology classes split into $9$ classes with $\omega = 0$, $2$ alternating classes with $\omega \neq 0, \ell = 0$, and $16$ nondegenerate mixed classes with $\omega \neq 0, \ell \neq 0$ (all satisfying $\ell|_{R_\omega} = 0$), yielding $25$ classes realizable at $r = 0$ for $m = 1$ and $9$ for $m \ge 2$ (similarly $121$ of $125$ at $m = 1$ and $25$ of $125$ at $m \ge 2$ for $C_5^2$).
+
+\begin{table}[ht]
+\centering
+\caption{Minimum auxiliary rank $r_{\min}^{(m)}(\omega, \ell)$ and attainable action ranks at $r = r_*$ across all $(\omega, \ell) \in \Lambda^2 G^* \oplus G^*$ for $G = C_p^N$ ($p \ge 3$ odd, $N \ge 1$, $2t = \rk(\omega)$, $R_\omega = \rad(\omega)$).}
+\label{tab:c2-regimes}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class regime & $r_{\min}^{(1)}$ & $r_{\min}^{(m)}$ ($m \ge 2$) & $\min \rkp\,\rho(G)$ & Action ranks at $r_*$ \\
+\midrule
+$\omega = 0$, any $\ell$ & $0$ & $0$ & $0$ & $\{0, 1\}$ \\
+$\ell = 0$, $t \ge 1$ & $t$ & $t$ & $t$ & $\{t, t + 1\}$ \\
+$\ell \neq 0$, $\ell|_{R_\omega} = 0$ ($t \ge 1$) & $t - 1$ & $t$ & $t$ & $\{t\}$ ($m = 1$), $\{t, t + 1\}$ ($m \ge 2$) \\
+$\ell|_{R_\omega} \neq 0$, $t \ge 1$ & $t$ & $t$ & $t$ & $\{t, t + 1\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\begin{proposition}[Universal group completion and bounded-exponent triviality, C3]\label{prop:C3}
+Fix $s \ge 1$ and $f > 0$.
+\begin{enumerate}
+\item The decoded mass map $\mu : (\smon, \sstar, 0_s) \to (\RR^s, +, 0)$ is the universal Grothendieck group completion $\Gr(\smon) \cong (\RR^s, +)$. Specifically, every monoid homomorphism $\psi : (\smon, \sstar, 0_s) \to (H, \cdot, 1_H)$ into any group $H$ satisfies $\psi(0_R) = 1_H = \psi(0_s)$ and factors uniquely through $\mu$ as $\psi = \tilde\psi \circ \mu$ via $\tilde\psi(v) := \psi(\sfK(v^+))\, \psi(\sfK(v^-))^{-1}$, where $v^\pm$ are the coordinatewise positive and negative parts of $v \in \RR^s$.
+\item Every monoid homomorphism $\psi : (\smon, \sstar, 0_s) \to H$ into a finite group, or more generally into any group $H$ of finite exponent $N \ge 1$ (including $C_p$, $C_p^{2q}$, and $p_+^{1 + 2q}$), is identically trivial ($\psi(u) = 1_H$ for all $u \in \smon$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $\psi(0_R)^2 = \psi(0_R \sstar 0_R) = \psi(0_R)$ forces $\psi(0_R) = 1_H$ by cancellation in $H$. Because $\smon$ is commutative, $\psi(\smon)$ is a commutative submonoid of $H$, so the subgroup it generates is abelian. The composite $\psi \circ \sfK : \RR_{\ge 0}^s \to H$ is a monoid homomorphism since $\psi(\sfK(0)) = \psi(0_R) = 1_H$ and $\sfK(m_1) \sstar \sfK(m_2) = \sfK(m_1 + m_2)$. For $v, w \in \RR^s$, the identity $(v + w)^+ + v^- + w^- = (v + w)^- + v^+ + w^+$ in $\RR_{\ge 0}^s$ gives $\tilde\psi(v + w) = \tilde\psi(v)\tilde\psi(w)$. Also $\tilde\psi(\mu(0_s)) = 1_H = \psi(0_s)$ and $\tilde\psi(\mu(\sfK(m))) = \psi(\sfK(m))$. Uniqueness holds because any homomorphism $\phi : \RR^s \to H$ with $\phi \circ \mu = \psi$ obeys $\phi(m) = \psi(\sfK(m))$ on $\RR_{\ge 0}^s$ and hence $\phi(v) = \phi(v^+)\phi(v^-)^{-1} = \tilde\psi(v)$.
+
+For~(ii), if $x^N = 1_H$ for all $x \in H$ ($N \ge 1$), then $\psi(0_s) = 1_H$ and every $u = \sfK(m) \in I$ satisfies $u = \sfK(m/N)^{\star N}$, giving $\psi(u) = \psi(\sfK(m/N))^N = 1_H$.
+\end{proof}
+
+The bounded-exponent hypothesis in Proposition~\ref{prop:C3}(ii) is essential, because $(\RR, +)$ splits over $\QQ$ as $\QQ \oplus V$ and therefore admits nontrivial homomorphisms onto the unbounded torsion group $\QQ/\ZZ$.
+
+\subsection{Variable-width homomorphism criterion and carry cohomology}\label{subsec:C4}
+
+Stated strictly in the vocabulary of Domain~II (Section~\ref{subsec:domain-two}), Theorems~\ref{thm:C4} and~\ref{thm:C4plus} characterize additivity of the variable-width residue map $\Psi_K$, derive exact integral coboundary and mixed Bockstein identities on $G_K := \prod_{i = 1}^{H} \ZZ/k_i\ZZ$ (with trivial coefficient action), and compute the additive defect recurrence, the unique maximal additive subgroup, and the exact additive-pair probability for every positive width vector. (Within this subsection, $e(b)$ denotes the terminal remainder of $b$ in $\{0, \dots, p - 1\}$, and $D_i(x, y)$ denotes the coordinate additive defect.) Write $(x \oplus_K y)_i := (x_i + y_i) \bmod k_i$ on standard digit representatives $x, y \in \prod_{i = 1}^{H} \{0, \dots, k_i - 1\}$, write $\delta f(x, y) := f(x) + f(y) - f(x \oplus_K y)$ for the group $2$-coboundary of a map $f : G_K \to \ZZ$, and set $\kappa_1(0, 0) := 0$.
+
+\begin{theorem}[Variable-width criterion and integer coboundary, C4]\label{thm:C4}
+Let $K = (k_1, \dots, k_H)$ be a positive integer width vector ($H \ge 1$) with cumulative carry sequence $A_i(b)$ and residue map $\Psi_K(b) = (A_i(b) \bmod k_i)_{i = 1}^{H}$ on $G_K = \prod_{i = 1}^{H} \ZZ/k_i\ZZ$.
+\begin{enumerate}
+\item \emph{Homomorphism criterion.} The map $\Psi_K$ is a group homomorphism if and only if
+\begin{equation}\label{eq:vw-hom-iff}
+k_{i - 1} \mid k_i \quad \text{or} \quad k_i = 1 \qquad \text{for every } i \in \{2, \dots, H\}.
+\end{equation}
+\item \emph{Exact integer coboundary at constant width.} Let $K = (p)^H$ with $p \ge 2$, $c(b) := \lceil (\sum_{i = 1}^{H} b_i)/p \rceil$, and $e(b) := (-\sum_{i = 1}^{H} b_i) \bmod p = \Phi_K(b)_H \in \{0, \dots, p - 1\}$ for $b \in \{0, \dots, p - 1\}^H$. Writing $(b \oplus_p b')_i := (b_i + b'_i) \bmod p$, the group coboundary of $c$ satisfies the exact identity in $\ZZ$
+\begin{equation}\label{eq:int-coboundary}
+\delta c(b, b') := c(b) + c(b') - c(b \oplus_p b') = \sum_{i = 1}^{H} \kappa_p(b_i, b'_i) + \kappa_p\bigl(e(b), e(b')\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), suppose first that~\eqref{eq:vw-hom-iff} holds. We show by induction on $i \in \{1, \dots, H\}$ that the $i$-th coordinate $\Psi_i(b) := A_i(b) \bmod k_i$ is a group homomorphism. At $i = 1$, $\Psi_1(b) = b_1 \bmod k_1$ is the coordinate projection. For $i \ge 2$, if $k_i = 1$ then $\Psi_i \equiv 0$. If $k_{i - 1} \mid k_i$, write $t_i := k_i / k_{i - 1} \in \ZZ_{\ge 1}$. Then $\lceil k_i A_{i - 1}(b) / k_{i - 1} \rceil = t_i A_{i - 1}(b)$, so $\Psi_i(b) \equiv b_i + t_i A_{i - 1}(b) \pmod{k_i}$. Since $t_i k_{i - 1} = k_i$, multiplication by $t_i$ is a well-defined homomorphism $\ZZ/k_{i - 1}\ZZ \to \ZZ/k_i\ZZ$ (including the case $k_{i - 1} = 1$, where $t_i = k_i$ annihilates $A_{i - 1}(b)$ modulo $k_i$, as in $K = (3, 1, 2)$). By the induction hypothesis, $\Psi_i$ is a homomorphism.
+
+Conversely, suppose $k_i > 1$ and $k_{i - 1} \nmid k_i$ for some $i \in \{2, \dots, H\}$ (so $k_{i - 1} \ge 2$). Set $b := e_{i - 1}$ and $b' := (k_{i - 1} - 1) e_{i - 1}$ in $G_K$, so $b \oplus_K b' = 0$. Since $u := k_i / k_{i - 1} \notin \ZZ$, we have $\lceil u \rceil + \lceil k_i - u \rceil = k_i + 1$, giving $\Psi_i(b) + \Psi_i(b') \equiv k_i + 1 \equiv 1 \not\equiv 0 = \Psi_i(0) \pmod{k_i}$, so $\Psi_K$ fails to be a homomorphism.
+
+For~(ii), write $S := \sum_{i = 1}^{H} b_i = p q_1 - r_1$ with $q_1 \in \ZZ$ and $r_1 \in \{0, \dots, p - 1\}$. Then $c(b) = q_1$ and $e(b) = r_1$, so $p\, c(b) = \sum_{i = 1}^{H} b_i + e(b)$. Using $(b \oplus_p b')_i = b_i + b'_i - p \kappa_p(b_i, b'_i)$ and $e(b \oplus_p b') = (e(b) + e(b')) \bmod p = e(b) + e(b') - p \kappa_p(e(b), e(b'))$, subtracting the identity for $b \oplus_p b'$ from the sum of those for $b$ and $b'$ gives
+\[
+p\bigl(c(b) + c(b') - c(b \oplus_p b')\bigr) = \sum_{i = 1}^{H} p \kappa_p(b_i, b'_i) + p \kappa_p\bigl(e(b), e(b')\bigr).
+\]
+Dividing by $p$ in $\ZZ$ establishes~\eqref{eq:int-coboundary}.
+\end{proof}
+
+For integers $k \ge 1$ and $d \ge 2$, let $\beta_{k, d} : H^1(G_K; \ZZ/k\ZZ) \to H^2(G_K; \ZZ/d\ZZ)$ denote the connecting homomorphism of $0 \to \ZZ/d\ZZ \xrightarrow{\times k} \ZZ/(kd)\ZZ \to \ZZ/k\ZZ \to 0$ with trivial $G_K$-action, and write $\pi_i : G_K \to \ZZ/k_i\ZZ$ for the $i$-th coordinate projection.
+
+\begin{theorem}[Variable-width carry cohomology and defects, C4+]\label{thm:C4plus}
+Let $K = (k_1, \dots, k_H)$ be a positive integer width vector ($H \ge 1$) on $G_K = \prod_{i = 1}^{H} \ZZ/k_i\ZZ$.
+\begin{enumerate}
+\item \emph{Block-divisible integer coboundary.} Suppose $K$ satisfies~\eqref{eq:vw-hom-iff}. Partition $\{i \in [H] : k_i > 1\}$ into maximal consecutive integer blocks $B = [a, b] \cap \ZZ$ separated by unit widths $k_i = 1$. For each block $B = [a, b]$, set $L_B := k_b$, $S_B(x) := \sum_{i = a}^{b} (L_B / k_i) x_i$, and $E_B(x) := (-S_B(x)) \bmod L_B \in \{0, \dots, L_B - 1\}$. Then $E_B : G_K \to \ZZ/L_B\ZZ$ is a group homomorphism, $c_K(x) = \sum_B \lceil S_B(x) / L_B \rceil$, and for every $x, y \in G_K$,
+\begin{equation}\label{eq:c4plus-block}
+\delta c_K(x, y) = \sum_{i = 1}^{H} \kappa_{k_i}(x_i, y_i) + \sum_B \kappa_{L_B}\bigl(E_B(x), E_B(y)\bigr)
+\end{equation}
+holds in $\ZZ$ (with empty sums over $B$ equal to $0$ when all $k_i = 1$).
+\item \emph{Per-block mixed Bockstein relations.} Under~\eqref{eq:vw-hom-iff}, for every integer $d \ge 2$ and every block $B$,
+\begin{equation}\label{eq:c4plus-bockstein}
+\beta_{L_B, d}(E_B) = -\sum_{i \in B} \beta_{k_i, d}(\pi_i) \qquad \text{in } H^2(G_K; \ZZ/d\ZZ),
+\end{equation}
+so $\sum_{i = 1}^{H} \beta_{k_i, d}(\pi_i) + \sum_B \beta_{L_B, d}(E_B) = 0$. Moreover, for any positive width vector $K$, each class $\beta_{k_i, d}(\pi_i)$ has exact additive order $\gcd(k_i, d)$ in $H^2(G_K; \ZZ/d\ZZ)$, and the classes $\{\beta_{k_i, d}(\pi_i)\}_{i = 1}^{H}$ generate their internal direct sum $\bigoplus_{i = 1}^{H} \ZZ/\gcd(k_i, d)\ZZ$.
+\item \emph{Arbitrary-width defect recurrence.} Let $K$ be arbitrary, append $k_{H + 1} := 1$ and $x_{H + 1} := 0$ (so $A_{H + 1}(x) = c_K(x)$), and define the rounding residues $s_i(x) := (-k_{i + 1} A_i(x)) \bmod k_i \in \{0, \dots, k_i - 1\}$ for $1 \le i \le H$. Set $D_1(x, y) := 0$ and recursively define, for $1 \le i \le H$,
+\begin{equation}\label{eq:c4plus-defect-rec}
+D_{i + 1}(x, y) := \left\lfloor \frac{k_{i + 1} D_i(x, y) + s_i(x) + s_i(y)}{k_i} \right\rfloor \in \ZZ_{\ge 0}.
+\end{equation}
+Then for all $x, y \in G_K$,
+\begin{equation}\label{eq:c4plus-defect-cob}
+\delta c_K(x, y) = \sum_{i = 1}^{H} \kappa_{k_i}(x_i, y_i) + D_{H + 1}(x, y),
+\end{equation}
+and for every $i \in \{1, \dots, H\}$, the coordinate additivity defect obeys
+\begin{equation}\label{eq:c4plus-res-defect}
+\Psi_i(x) + \Psi_i(y) - \Psi_i(x \oplus_K y) \equiv D_i(x, y) \pmod{k_i}.
+\end{equation}
+\item \emph{Maximal additive subgroup and additive-pair probability.} For an arbitrary $K$, set $I_{>1} := \{i \in \{1, \dots, H - 1\} : k_{i + 1} > 1\}$ and $q_i := k_i / \gcd(k_i, k_{i + 1})$ for $i \in I_{>1}$. The subset
+\begin{equation}\label{eq:c4plus-LK}
+L_K := \bigl\{x \in G_K : k_i \mid k_{i + 1} A_i(x) \text{ for all } i \in I_{>1}\bigr\}
+\end{equation}
+equals $\{x \in G_K : \Psi_K(x \oplus_K y) = \Psi_K(x) \oplus_K \Psi_K(y)\ \forall y \in G_K\}$ and is the unique largest subgroup of $G_K$ on which $\Psi_K$ restricts to a group homomorphism. Its index and the exact probability that two independent uniform elements $x, y \in G_K$ add compatibly under $\Psi_K$ are
+\begin{equation}\label{eq:c4plus-idx-prob}
+[G_K : L_K] = \prod_{i \in I_{>1}} q_i,
+\qquad
+\Pr_{x, y}\bigl[\Psi_K(x \oplus_K y) = \Psi_K(x) \oplus_K \Psi_K(y)\bigr] = \prod_{i \in I_{>1}} \frac{q_i + 1}{2 q_i},
+\end{equation}
+with empty products equal to $1$.
+\item \emph{Universal Bockstein identity and exact correction maximum.} For an arbitrary $K$, set $L := \lcm(k_1, \dots, k_H)$, $S(x) := \sum_{i = 1}^{H} x_i / k_i$, $E(x) := (-L S(x)) \bmod L \in \{0, \dots, L - 1\}$, and $h_K(x) := c_K(x) - \lceil S(x) \rceil \in \ZZ_{\ge 0}$. Then $E : G_K \to \ZZ/L\ZZ$ is a homomorphism,
+\begin{equation}\label{eq:c4plus-univ}
+\delta c_K(x, y) = \sum_{i = 1}^{H} \kappa_{k_i}(x_i, y_i) + \kappa_L\bigl(E(x), E(y)\bigr) + \delta h_K(x, y),
+\end{equation}
+and $\sum_{i = 1}^{H} \beta_{k_i, d}(\pi_i) + \beta_{L, d}(E) = 0$ in $H^2(G_K; \ZZ/d\ZZ)$ for every $d \ge 2$. Moreover, with $k_{H + 1} := 1$,
+\begin{equation}\label{eq:c4plus-maxh}
+\max_{x \in G_K} h_K(x) = \left\lfloor \sum_{i = 1}^{H} \frac{k_i - \gcd(k_i, k_{i + 1})}{k_i k_{i + 1}} \right\rfloor.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), set $m_0(x) := 0$ and $m_r(x) := \lceil A_r(x) / k_r \rceil$ for $1 \le r \le H$. At any unit-width index $r$ ($k_r = 1$), $x_r = 0$ gives $A_r(x) = m_{r - 1}(x)$ and $m_r(x) = m_{r - 1}(x)$. For any block $B = [a, b]$, either $a = 1$ (so $A_1(x) = x_1 = k_1 m_0(x) + x_1$) or $k_{a - 1} = 1$ (so $A_{a - 1}(x) = m_{a - 1}(x)$ and $A_a(x) = k_a m_{a - 1}(x) + x_a$). Because $k_{i - 1} \mid k_i$ for every $a < i \le b$, induction gives $A_i(x) = k_i m_{a - 1}(x) + \sum_{j = a}^{i} (k_i / k_j) x_j$, so $A_b(x) = L_B m_{a - 1}(x) + S_B(x)$ and $m_b(x) = m_{a - 1}(x) + \lceil S_B(x) / L_B \rceil$. Inducting along $[H]$ yields $c_K(x) = m_H(x) = \sum_B \lceil S_B(x) / L_B \rceil$. Since $k_i \mid L_B$ for all $i \in B$, $S_B$ induces a homomorphism $G_K \to \ZZ/L_B\ZZ$, so $E_B$ is a homomorphism. Setting $c_B(x) := \lceil S_B(x) / L_B \rceil$, we have $L_B c_B(x) = S_B(x) + E_B(x)$. Applying $\delta$ gives $\delta S_B(x, y) = \sum_{i \in B} (L_B / k_i)\, k_i \kappa_{k_i}(x_i, y_i) = L_B \sum_{i \in B} \kappa_{k_i}(x_i, y_i)$ and $\delta E_B(x, y) = L_B \kappa_{L_B}(E_B(x), E_B(y))$. Dividing by $L_B$ yields $\delta c_B(x, y) = \sum_{i \in B} \kappa_{k_i}(x_i, y_i) + \kappa_{L_B}(E_B(x), E_B(y))$, and summing over $B$ (with $\kappa_1(0, 0) = 0$) gives~\eqref{eq:c4plus-block}.
+
+For~(ii), lifting any homomorphism $\phi \in \Hom(G_K, \ZZ/k\ZZ) = H^1(G_K; \ZZ/k\ZZ)$ to its standard representative $\tilde\phi : G_K \to \{0, \dots, k - 1\} \subseteq \ZZ/(kd)\ZZ$ gives $\tilde\phi(x) + \tilde\phi(y) - \tilde\phi(x \oplus_K y) = k\,\kappa_k(\tilde\phi(x), \tilde\phi(y))$, so $\beta_{k, d}(\phi) = [\kappa_k(\tilde\phi(\cdot), \tilde\phi(\cdot)) \bmod d]$ (also valid at $k = 1$, where both vanish). Reducing the single-block identity for $\delta c_B$ modulo $d$ yields~\eqref{eq:c4plus-bockstein}, and summing over $B$ gives the total relation. For any $K$, each $\beta_{k_i, d}(\pi_i)$ is killed by both $d$ and $k_i$ (as $k_i \kappa_{k_i}(x_i, y_i) = (\delta \tilde\pi_i)(x, y)$), hence by $g_i := \gcd(k_i, d)$. If $\sum_{i = 1}^{H} a_i \beta_{k_i, d}(\pi_i) = 0$ in $H^2(G_K; \ZZ/d\ZZ)$ with $a_i \in \ZZ$, then $\sum_{i = 1}^{H} a_i \kappa_{k_i}(x_i, y_i) \equiv (\delta f)(x, y) \pmod d$ for some $f : G_K \to \ZZ$. Fixing $r \in [H]$ with $k_r \ge 2$ (for $k_r = 1$, $g_r = 1$ divides $a_r$ trivially), evaluating at $(x, y) = (j e_r, e_r)$ for the $r$-th generator $e_r \in G_K$, and summing over $j = 0, \dots, k_r - 1$ gives $a_r \cdot 1 \equiv k_r f(e_r) \pmod d$, so $g_r \mid a_r$. Thus each $\beta_{k_i, d}(\pi_i)$ has exact order $g_i$ and the subgroup they generate is their internal direct sum.
+
+For~(iii), by definition of $s_i(x)$ we have the exact rounding recurrence
+\begin{equation}\label{eq:c4plus-round}
+k_i A_{i + 1}(x) = k_i x_{i + 1} + k_{i + 1} A_i(x) + s_i(x) \qquad (1 \le i \le H).
+\end{equation}
+We verify by induction on $i \in \{1, \dots, H + 1\}$ that $\delta A_i(x, y) = k_i \sum_{j = 1}^{i} \kappa_{k_j}(x_j, y_j) + D_i(x, y)$. At $i = 1$, $\delta A_1(x, y) = k_1 \kappa_{k_1}(x_1, y_1)$ and $D_1 = 0$. Applying $\delta$ to~\eqref{eq:c4plus-round} and substituting the induction hypothesis gives
+\[
+k_i \Bigl(\delta A_{i + 1}(x, y) - k_{i + 1} \sum_{j = 1}^{i + 1} \kappa_{k_j}(x_j, y_j)\Bigr) = k_{i + 1} D_i(x, y) + s_i(x) + s_i(y) - s_i(x \oplus_K y).
+\]
+Since the left side is divisible by $k_i$ and $s_i(x \oplus_K y) \in \{0, \dots, k_i - 1\}$, Euclidean division by $k_i$ yields $\delta A_{i + 1} - k_{i + 1} \sum_{j = 1}^{i + 1} \kappa_{k_j} = D_{i + 1}$, completing the induction (and showing $D_i \ge 0$). Setting $i = H + 1$ ($k_{H + 1} = 1$, $\kappa_1 = 0$) gives~\eqref{eq:c4plus-defect-cob}, and reducing modulo $k_i$ for $1 \le i \le H$ gives~\eqref{eq:c4plus-res-defect}.
+
+For~(iv), write $U_K := \{x \in G_K : \Psi_K(x \oplus_K y) = \Psi_K(x) \oplus_K \Psi_K(y)\ \forall y \in G_K\}$. Clearly $0 \in U_K$, and $U_K$ is closed under $\oplus_K$ inside the finite group $G_K$, so $U_K$ is a subgroup on which $\Psi_K$ is a homomorphism. Observe that writing $A_i(z) = \Psi_i(z) + k_i m_i(z)$ yields $\Psi_{i + 1}(z) = (z_{i + 1} + f_{i + 1}(\Psi_i(z))) \bmod k_{i + 1}$, where $f_{i + 1}(r) := \lceil k_{i + 1} r / k_i \rceil$. Take $x \in L_K$ and any $y \in G_K$. Inducting on $i \in [H]$, $\Psi_1(x \oplus_K y) = \Psi_1(x) \oplus_{k_1} \Psi_1(y)$. For $i \to i + 1$, if $k_{i + 1} = 1$ then $\Psi_{i + 1} \equiv 0$. If $i \in I_{>1}$, the induction hypothesis gives $\Psi_i(x \oplus_K y) = \Psi_i(x) + \Psi_i(y) - k_i c_0$ ($c_0 \in \{0, 1\}$), and $x \in L_K$ implies $k_i \mid k_{i + 1} \Psi_i(x)$, so $f_{i + 1}(\Psi_i(x \oplus_K y)) = f_{i + 1}(\Psi_i(x)) + f_{i + 1}(\Psi_i(y)) - k_{i + 1} c_0$. Adding $x_{i + 1} + y_{i + 1}$ and reducing modulo $k_{i + 1}$ gives $\Psi_{i + 1}(x \oplus_K y) = \Psi_{i + 1}(x) \oplus_{k_{i + 1}} \Psi_{i + 1}(y)$. Hence $L_K \subseteq U_K$. Conversely, let $M \le G_K$ be any subgroup on which $\Psi_K$ is a homomorphism, and take $x \in M$. Then $-x \in M$, so $\Psi_i(x) + \Psi_i(-x) \equiv 0 \pmod{k_i}$ for every $i \in [H]$. Fix $i \in I_{>1}$. If $\Psi_i(x) = 0$, then $k_i \mid k_{i + 1} A_i(x)$. If $0 < \Psi_i(x) < k_i$, then $\Psi_i(-x) = k_i - \Psi_i(x)$. Setting $u := k_{i + 1} \Psi_i(x) / k_i$, additivity at $i + 1$ forces $0 \equiv \lceil u \rceil + \lceil k_{i + 1} - u \rceil \pmod{k_{i + 1}}$. Since $k_{i + 1} > 1$ and $\lceil u \rceil + \lceil k_{i + 1} - u \rceil$ equals $k_{i + 1} + 1$ whenever $u \notin \ZZ$, we must have $u \in \ZZ$, so $k_i \mid k_{i + 1} A_i(x)$. Thus $M \subseteq L_K$, giving $L_K = U_K$ and maximality.
+
+Because $\Psi_1(x) = x_1$ and $\Psi_{i + 1}(x) = (x_{i + 1} + f_{i + 1}(\Psi_i(x))) \bmod k_{i + 1}$, the map $\Psi_K : G_K \to G_K$ is a triangular bijection (recovering $x_1 = r_1$ and $x_{i + 1} = (r_{i + 1} - f_{i + 1}(r_i)) \bmod k_{i + 1}$). Thus for uniform $x \in G_K$, the coordinates $r_i := \Psi_i(x)$ are independent and uniform on $\{0, \dots, k_i - 1\}$. Membership $x \in L_K$ reads $q_i \mid r_i$ for every $i \in I_{>1}$, holding with probability $1/q_i$ per coordinate, which proves $[G_K : L_K] = \prod_{i \in I_{>1}} q_i$. Now let $x, y \in G_K$ be independent and uniform, with $r_i := \Psi_i(x)$ and $r'_i := \Psi_i(y)$, and let $\mathcal{A}_i$ be the event that $\Psi_j(x \oplus_K y) = r_j \oplus_{k_j} r'_j$ for all $1 \le j \le i$. Here $\Pr[\mathcal{A}_1] = 1$, and because $x_j$ and $y_j$ cancel from $\Psi_j(x \oplus_K y) - r_j - r'_j \pmod{k_j}$, the event $\mathcal{A}_i$ depends solely on $(r_1, \dots, r_{i - 1}, r'_1, \dots, r'_{i - 1})$, so $(r_i, r'_i)$ is independent of $\mathcal{A}_i$. On $\mathcal{A}_i$, write $r''_i := (r_i + r'_i) \bmod k_i$ and $\sigma_i(r) := (-k_{i + 1} r) \bmod k_i = k_i f_{i + 1}(r) - k_{i + 1} r$. If $k_{i + 1} = 1$, then $\Pr[\mathcal{A}_{i + 1} \mid \mathcal{A}_i] = 1$. If $i \in I_{>1}$, then $k_i(f_{i + 1}(r_i) + f_{i + 1}(r'_i) - f_{i + 1}(r''_i)) = k_i k_{i + 1} \kappa_{k_i}(r_i, r'_i) + k_i \mathbf{1}_{\sigma_i(r_i) + \sigma_i(r'_i) \ge k_i}$, so dividing by $k_i$ shows $\mathcal{A}_{i + 1}$ holds (given $\mathcal{A}_i$) if and only if $\sigma_i(r_i) + \sigma_i(r'_i) < k_i$. Writing $g_i := \gcd(k_i, k_{i + 1})$, $k_i = g_i q_i$, and $k_{i + 1} = g_i w_i$ ($\gcd(w_i, q_i) = 1$), we have $\sigma_i(r) = g_i ((-w_i r) \bmod q_i)$, so $\sigma_i(r_i)/g_i$ and $\sigma_i(r'_i)/g_i$ are independent and uniform on $\{0, \dots, q_i - 1\}$. Exactly $q_i(q_i + 1)/2$ of the $q_i^2$ ordered pairs have sum strictly below $q_i$, giving $\Pr[\mathcal{A}_{i + 1} \mid \mathcal{A}_i] = (q_i + 1)/(2 q_i)$. Multiplying over $i = 1, \dots, H - 1$ proves~\eqref{eq:c4plus-idx-prob}.
+
+For~(v), since $k_i \mid L$ for all $i$, $L S(x) = \sum_{i = 1}^{H} (L / k_i) x_i$ reduces to a homomorphism $G_K \to \ZZ/L\ZZ$, making $E$ a homomorphism. Applying $\delta$ to $L \lceil S(x) \rceil = L S(x) + E(x)$ and dividing by $L$ gives $\delta(\lceil S \rceil)(x, y) = \sum_{i = 1}^{H} \kappa_{k_i}(x_i, y_i) + \kappa_L(E(x), E(y))$, which yields~\eqref{eq:c4plus-univ} upon adding $\delta h_K$ and gives $\sum_{i = 1}^{H} \beta_{k_i, d}(\pi_i) + \beta_{L, d}(E) = 0$ modulo $d$ for every $d \ge 2$. Dividing~\eqref{eq:c4plus-round} by $k_i k_{i + 1}$ and summing over $i = 1, \dots, H$ telescopes to $c_K(x) - S(x) = \sum_{i = 1}^{H} s_i(x) / (k_i k_{i + 1})$. Taking floors gives $h_K(x) = \lfloor c_K(x) - S(x) \rfloor = \lfloor \sum_{i = 1}^{H} s_i(x) / (k_i k_{i + 1}) \rfloor \ge 0$. Because $s_i(x) = (-k_{i + 1} \Psi_i(x)) \bmod k_i$ attains maximum $k_i - \gcd(k_i, k_{i + 1})$ (including $k_H - 1$ at $i = H$) and $\Psi_K$ is a bijection, all $H$ rounding residues attain their maxima simultaneously, proving~\eqref{eq:c4plus-maxh}.
+\end{proof}
+
+\begin{remark}[Coboundary status outside the block-divisible regime]\label{rem:c4plus-coboundary}
+Because $c_K : G_K \to \ZZ$ is a $1$-cochain for every width vector $K$, its coboundary $\delta c_K$ always remains an exact integer $2$-coboundary, even when $\Psi_K$ fails to be a homomorphism. Failure of~\eqref{eq:vw-hom-iff} affects solely the decomposition of $\delta c_K$ into character-pulled carry cocycles without a correction cochain, as quantified by the defects $D_i(x, y)$ and $\delta h_K(x, y)$. For instance, at $K = (2, 3)$ the naive terminal residue $f(x) := (-A_2(x)) \bmod 3$ is non-homomorphic, and $\omega_0(u, v) := \kappa_3(f(u), f(v))$ violates the $2$-cocycle identity on $(x, y, z) = ((0, 1), (1, 0), (1, 0))$, where $\omega_0(y, z) + \omega_0(x, y \oplus_K z) = 0$ differs from $\omega_0(x \oplus_K y, z) + \omega_0(x, y) = 1$. At $K = (2, 3, 2)$ and $x = y = (1, 0, 1)$,~\eqref{eq:c4plus-univ} yields $\delta c_K = 4$, coordinate-carry sum $2$, canonical terminal carry $\kappa_6(E(x), E(y)) = 0$, and correction $\delta h_K = 2$ (with $\max h_K = 1$). By contrast, the block-divisible vector $K = (2, 6, 12, 1, 3, 9)$ splits at the unit width into $E_1(x) = -(6 x_1 + 2 x_2 + x_3) \bmod 12$ and $E_2(x) = -(3 x_5 + x_6) \bmod 9$, illustrating an actual quotient reset across $k_4 = 1$.
+\end{remark}
+
+To connect Theorems~\ref{thm:C4} and~\ref{thm:C4plus} with Wall~4B, reducing~\eqref{eq:int-coboundary} at constant prime width $K = (p)^H$ ($p \ge 3$ odd) modulo $p$ expresses the symmetric coboundary $\delta(c \bmod p)$ (representing the zero class in $H^2(C_p^H; \FF_p)$) as the sum of symmetric carry $2$-cocycles $\sum_{i = 1}^{H} \kappa_{p, i} + (-\Sigma)^*\kappa_p$, where $\kappa_{p, i} := \pi_i^*\kappa_p$ and $\Sigma(b) := \sum_{i = 1}^{H} b_i \bmod p$. Under Theorem~\ref{thm:C2}(i) at $N = H$, the individual carry summands have cohomology classes $[\kappa_{p, i}] = \beta_{p, p}(\pi_i)$ and $(-\Sigma)^*[\kappa_p]$ in the symmetric sector $\ker(\comm) = \im(\beta_p)$, whose nonzero classes lie outside the alternating Heisenberg--Weyl sector $\ker(\powp)$ of Release~19 (since $\ker(\comm) \cap \ker(\powp) = \{0\}$), and~\eqref{eq:int-coboundary} yields the exact Bockstein relation $\sum_{i = 1}^{H} [\kappa_{p, i}] + (-\Sigma)^*[\kappa_p] = 0$ in $H^2(C_p^H; \FF_p)$, generalized to arbitrary composite and block-divisible widths by~\eqref{eq:c4plus-bockstein} and~\eqref{eq:c4plus-univ}.

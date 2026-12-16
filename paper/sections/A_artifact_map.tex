@@ -1,0 +1,152 @@
+\section{Artifact Map and Verification Summary}\label{app:artifacts}
+
+Companion Release~26 (\texttt{ycmath/\allowbreak carrier-cbs-\allowbreak crossroads}, version~1.0.0) provides two pure-standard-library Python verification suites together with deterministic output records and an independent release gate.
+\begin{itemize}
+\item The baseline suite \texttt{src/\allowbreak verify\_l5\_crossroads\_v2.py} replays against the unchanged $6{,}504$-byte record \texttt{data/\allowbreak l5\_crossroads\_v2\_\allowbreak verification.json}.
+\item The companion suite \texttt{src/\allowbreak verify\_l5\_extensions.py} replays against the frozen $6{,}411$-byte extension record \texttt{data/\allowbreak l5\_extensions\_\allowbreak verification.json}.
+\item The checksum manifest \texttt{data/\allowbreak data\_manifest\_sha256.json} pins all four files, alongside the gate in \texttt{verification/} and the build scripts in \texttt{paper/}.
+\end{itemize}
+All algebraic and combinatorial checks in the baseline suite and every companion-suite check run in exact \texttt{int} and \texttt{fractions.Fraction} arithmetic. The single floating-point routine is the numerical Maslov and tropical comparison (\texttt{A1\_2}), which uses IEEE~754 double-precision \texttt{float} (\texttt{math.exp} and \texttt{math.log}) and rounds each reported maximum error to $6$ decimal places. Consistent with Wall~2, Section~1 of both verification scripts defines pure CBS operators with zero carrier vocabulary. By default, either script writes its replay file to the system temporary directory (\texttt{<TEMP>/l5\_crossroads\_v2\_replay.json} or \texttt{l5\_extensions\_replay.json}) so frozen \texttt{data/} files remain untouched. Optional wall-clock timing may be written separately via \texttt{-{}-timing-out}. Both output flags reject equal destinations and locked-artifact paths, including via \texttt{os.path.samefile} checks on existing targets. Both shipped JSON records contain deterministic payload fields only, with zero timestamps and zero host paths.
+
+\subsection{Theorem-to-verification mapping and check counts}\label{app:check-map}
+
+Tables~\ref{tab:theorem-checks} and~\ref{tab:c2-checks} map baseline statements and connecting-cocycle pairs to \texttt{data/\allowbreak l5\_crossroads\_v2\_\allowbreak verification.json}, and Tables~\ref{tab:ext-checks} and~\ref{tab:c4-spotlight} map Theorems~\ref{thm:A3plus}, \ref{thm:B1}(i), \ref{thm:B2}, \ref{thm:C1}(iv), \ref{thm:C2}, and~\ref{thm:C4plus} to \texttt{data/\allowbreak l5\_extensions\_\allowbreak verification.json}, recording exact check counts.
+
+While keeping the serialized output \texttt{data/\allowbreak l5\_crossroads\_v2\_\allowbreak verification.json} byte-identical ($6{,}504$ bytes), the baseline script \texttt{src/\allowbreak verify\_l5\_crossroads\_v2.py} also executes explicit in-process assertions covering live three-library top-down Reed--Muller shift peeling at $q = 4$, $t = 2$, $m = 3$ on a $4 \times 3$ full-column-rank matrix $B$ (with negative checks removing individual polynomials and using a singular $B$), exhaustive $\mathcal{D} \dashv \mathcal{U}$ adjunction over all $67 \times 67 = 4{,}489$ subspace pairs at $q = 2$ plus sampled non-filtration checks over $40$ non-flag and $5$ flag subspaces ($45 \times 45 = 2{,}025$ pairs) at $q = 3$, exhaustive enumeration of all $2^{10} = 1{,}024$ subsets of $\binom{[5]}{2}$ (confirming $5$ stars of maximum size $4$ and $r_2(2) \cdot 4 = 12$), the $O_{k, n}$ restriction-separating witness $t(x, y) = x \wedge (\nu(y) \vee \beta(y, x))$ for $k \in \{1, 2, 3\}$, and an independent Proposition~\ref{prop:C3} test on a raw-floor map into $(\QQ^2, +)$ together with triviality into the nonabelian targets $S_3$ and $D_4$. Table~\ref{tab:c2-checks} separates the four exhaustive pairs ($p^{2q} \le 81$, totaling $29{,}004$ pair checks) from the five deterministic structured-sample pairs (totaling $2{,}415$ pair checks) in the verification of~\eqref{eq:rq-lift} across $m \in \{1, 2, 3\}$, for a combined total of $31{,}419$ connecting-cocycle checks. In Theorem~\ref{thm:C1}, the baseline total $199{,}808 = 32 \cdot 3^4 + 62 \cdot 5^4 + 66 \cdot 7^4$ covers every pair of a proper gap orbit and an input in $R^4$ at $n = 4$ and $k \in \{1, 2, 3\}$ for the earlier $m$-cycle guard $\gamma_g^{\mathrm{comp}}$, while the companion suite covers $205{,}735$ evaluations across $197$ orbits for the optimal guard $\gamma_g^{\mathrm{opt}}$ (Table~\ref{tab:ext-checks}).
+
+\begin{table}[ht]
+\centering
+\caption{Verification mapping and exact check counts from \texttt{data/l5\_crossroads\_v2\_verification.json}.}
+\label{tab:theorem-checks}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.255\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Statement & Record block & Scope and exact check counts \\
+\midrule
+Theorem~\ref{thm:A1}, Corollary~\ref{cor:A1-spec} & \texttt{A1\_1}--\texttt{A1\_4} & Exact \texttt{Fraction} streaming on $14$ labels (incl.\ root $D_i = 0$) at $\rho \in \{0, 1/3, 3/5, 1\}$; $39$ IEEE~754 floating-point Maslov and tropical checks ($\beta \in \{10, 40, 90\}$, max errors $0.005126, 0.0, 0.0$, rounded to $6$ decimal places); observable-LCA witnesses ($[1, 0]$ on \texttt{witTree3}, negative root, leaf-only); all $6$ leaf pairs of \texttt{witTree4} \\
+Theorem~\ref{thm:A2} & \texttt{A2\_prime\_\allowbreak unconditional\_\allowbreak and\_streaming} & $1{,}024$ semimodule axiom checks and $1{,}024$ $\odot_{\mathrm{alt}}$ independence checks ($s \in \{1, 2, 3, 4\}$); $11$ nonzero \texttt{CancelAmp} rows at $\rho = 2/5$ and $9$ at $\rho = 1$; balanced conflict $\sfK(3, 3)$ verified at $\lambda = 0$ \\
+Theorem~\ref{thm:A3} & \texttt{A3\_repaired\_\allowbreak and\_horner\_lift} & $4$ raw-scaling witnesses; $180$ non-faithful $\RR_{\ge 0} \times \ZZ$ checks; $49$ universal inequality checks; $14/14$ exact \texttt{Fraction} Horner subtree-exclusion rows at each $\rho \in \{2, 3/2, 1, 2/5\}$ \\
+Proposition~\ref{prop:A4} & \texttt{A4\_tree\_\allowbreak separation\_\allowbreak repaired} & $T_{4, 2}$ triple counts $(24, 32)$; $T_{4, 2}^{(3)} \notin \classN_3$; $P_3 \in \TD_3$ weight triples $(1, 2, 1)$ and $(2, 1, 1)$; $B_3, B_4 \in \classG \setminus \TD$ \\
+Remark~\ref{rem:B0} & \texttt{B0\_galois\_\allowbreak and\_unitriangular} & $11{,}163$ checks of $\Phid{D - 1} \dashv L_D$; $2{,}867$ checks of $P_D \dashv J_D$; $300$ monotonicity and $1$-Lipschitz checks; $q = 3$ subspace adjunction $\mathcal{D} \dashv \mathcal{U}$; $12$ lower-unitriangular $\ext_g$ matrix checks (mod-$2$ order $8$ at $g = 1$, $D \in \{3, 4, 5\}$) \\
+Theorem~\ref{thm:B1} & \texttt{B1\_scoped\_\allowbreak pillars} & $P_3(1..10)$ and fibers $\{5\}, \{6, 7\}, \{8, 9, 10\}$; word $GG$ fiber sizes $\{0 : 6, 1 : 2\}$; six holes $\{2, 5, 8, 12, 23, 33\}$; interval induction $m = 8..30$; $\Fnest{3}$ dips $(15, 14)$ and $(36, 34)$; $D \in \{8, 9, 10\}$ band counts \\
+Theorem~\ref{thm:C1} & \texttt{C1\_graded\_and\_\allowbreak compressed\_\allowbreak guards} & $199{,}808$ exhaustive $R^4$ evaluations of the $m$-cycle guard $\gamma_g^{\mathrm{comp}}$ plus $160$ $\bot^4$ checks across $32, 62, 66$ proper gap orbits at $n = 4$, $k = 1, 2, 3$ (max $1$ signature detector saved at $n = 4$); Table~\ref{tab:graded-Z}; EKR $(4, 12)$ at $(5, 2, 2)$ \\
+Proposition~\ref{prop:W4A} & \texttt{Wall4A\_\allowbreak coprimality\_\allowbreak upgrade} & $35$ pairs ($n \in \{3..9\}$, $k \in \{1..5\}$) confirming $\gcd(M'(n, k), n A(k, n - 1)) = 1$; composite base $9$ at $b = 4$ in $A(4, 4)$ \\
+Theorem~\ref{thm:C2} & \texttt{C2\_repaired\_\allowbreak and\_sharpened} & Unnormalized $\powp$ invariance; $p = 2$ polarization and rank-$1$ lift ($m = 1, 2, 3$); $31{,}419$ connecting-cocycle checks for~\eqref{eq:rq-lift} (Table~\ref{tab:c2-checks}) \\
+Proposition~\ref{prop:C3} & \texttt{C3\_universal\_\allowbreak completion\_and\_\allowbreak finite\_group\_\allowbreak triviality} & Exact factorization and $N$-divisibility checks ($N \in \{2, 3, 5, 12\}$) \\
+Theorem~\ref{thm:C4} & \texttt{C4\_cbs\_d08\_\allowbreak homomorphism\_\allowbreak and\_coboundary} & $406$ width vectors of lengths $2, 3, 4$ ($151$ homomorphic, $255$ non-homomorphic); $137{,}277$ exact integer coboundary pairs ($p = 2$: $84$, $p = 3$: $819$, $p = 5$: $16{,}275$, $p = 7$: $120{,}099$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Connecting-cocycle checks for the explicit $r = q$ realization~\eqref{eq:rq-lift} across $m \in \{1, 2, 3\}$.}
+\label{tab:c2-checks}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$(q, p)$ & Mode & Pair checks ($m = 1..3$) & $\rk(\comm)$ & $\rkp\,\rho(G)$ \\
+\midrule
+$(1, 3)$ & exhaustive & $243$ & $2$ & $1$ \\
+$(1, 5)$ & exhaustive & $1{,}875$ & $2$ & $1$ \\
+$(1, 7)$ & exhaustive & $7{,}203$ & $2$ & $1$ \\
+$(2, 3)$ & exhaustive & $19{,}683$ & $4$ & $2$ \\
+$(2, 5)$ & structured sample ($11$ elements) & $363$ & $4$ & $2$ \\
+$(2, 7)$ & structured sample ($13$ elements) & $507$ & $4$ & $2$ \\
+$(3, 3)$ & structured sample ($11$ elements) & $363$ & $6$ & $3$ \\
+$(3, 5)$ & structured sample ($13$ elements) & $507$ & $6$ & $3$ \\
+$(3, 7)$ & structured sample ($15$ elements) & $675$ & $6$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Verification mapping and exact check counts from \texttt{data/l5\_extensions\_verification.json} (exact \texttt{int} and \texttt{Fraction} arithmetic only).}
+\label{tab:ext-checks}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+Statement & Record block & Scope and exact check counts \\
+\midrule
+Theorem~\ref{thm:A3plus} (A3+) & \texttt{A3\_plus\_\allowbreak endomorphism\_\allowbreak semiring} & Binary-matrix triples for $s = 1, 2, 3$ ($5, 41, 1{,}241$); pair checks $25, 1{,}681, 9{,}928$; $3{,}381$ associativity and distributivity triple checks; positive-monomial \texttt{Fraction} conjugation; $16$ Boolean assignments on $2 \times 2$ matrix units ($0$ valid); $3$ $\BB \times M_2(\RR_{\ge 0})$ obstructions ($s = 1..3$); $S_n$ admissible dims in $s = 1..6$ ($n = 2$: $\{2, 4, 6\}$, $n = 3$: $\{3, 6\}$) \\
+Theorem~\ref{thm:B1}(i) & \texttt{B1\_i\_plus\_\allowbreak uniform\_fibers} & Exact fiber identities $P_D^{-1}(1) = \{2, \dots, D + 1\}$ and $P_D^{-1}(2) = \{D + 2\}$ for $D = 3..25$ ($23$ degrees); $81$ endpoint identity checks ($d = 1..9$, $n = 0..8$) \\
+Theorem~\ref{thm:B2} (B2) & \texttt{B2\_maximal\_\allowbreak adjunction\_\allowbreak subsystem} & Exhaustive $\FF_2$-subspace enumerations at $q = 1, 2, 3$: $5$ ($3$ flag, $2$ rejected), $67$ ($4$, $63$), and $417{,}199$ ($5$, $417{,}194$); band-height intertwining over $24{,}307$ chain positions ($D = 2..8$, $q = 1..7$) \\
+Theorem~\ref{thm:C1}(iv) & \texttt{C1\_iv\_plus\_\allowbreak optimal\_guard} & $8$ $(k, n)$ pairs $(1, 2), (2, 2), (1, 3), (2, 3), (3, 3), (1, 4), (2, 4), (3, 4)$; $197$ proper gap orbits; $205{,}735$ exhaustive $R^n$ evaluations plus $197$ $\bot^n$ checks of $\gamma_g^{\mathrm{opt}}$ vs.\ full guard~\cite[eq.~(5.5)]{Yang2026R19}; $61$ exact minimum set-cover lower-bound checks \\
+Theorem~\ref{thm:C2} (C2+) & \texttt{C2\_plus\_mixed\_\allowbreak class\_rank} & $889$ exhaustive classes over $(3, 1), (3, 2), (3, 3), (5, 1), (5, 2)$ ($m = 1..3$; $7{,}017$ exhaustive plus $283{,}002$ structured-sample pair checks); $13$ representative $(3, 4)$ and $(5, 3)$ classes ($12{,}135$ pair checks); $468$ nondegenerate skew forms and $37{,}440$ saving classes at $(3, 4)$; exhaustive $r = 0, N = 2$ realizable counts $25/27, 9/27, 9/27$ ($p = 3$, $m = 1..3$) and $121/125, 25/125$ ($p = 5$, $m = 1, 2$; $1{,}493$ generator-lift pairs); exhaustive general $r = 1, p = 3, N = 2$ combos ($12{,}393$ at $m = 1$, $24{,}057$ at $m = 2$) \\
+Theorem~\ref{thm:C4plus} (C4+) & \texttt{C4\_plus\_\allowbreak variable\_\allowbreak width} & $348$ width vectors ($340$ of length at most $4$ in $\{1..4\}$ plus $8$ mixed extras; $144$ block-divisible, $204$ non-block-divisible); $928{,}139$ ordered pairs ($597{,}152$ additive); $(2, 6, 12, 1, 3, 9)$ on $3{,}888$ elements ($\max h_K = 1$); Table~\ref{tab:c4-spotlight}; negative checks at $(2, 3)$ and $(2, 3, 2)$; $166$ nondivisible and $30$ divisible transition checks \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Representative Theorem~\ref{thm:C4plus} width vectors from \texttt{data/l5\_extensions\_verification.json}.}
+\label{tab:c4-spotlight}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Width vector $K$ & Additive pairs & Total pairs & $\lvert L_K \rvert$ & $\max h_K$ \\
+\midrule
+$(2, 3)$ & $27$ & $36$ & $3$ & $0$ \\
+$(3, 2)$ & $24$ & $36$ & $2$ & $0$ \\
+$(4, 2)$ & $48$ & $64$ & $4$ & $0$ \\
+$(2, 3, 2)$ & $72$ & $144$ & $2$ & $1$ \\
+$(2, 3, 2, 3, 2)$ & $1{,}296$ & $5{,}184$ & $2$ & $1$ \\
+$(2, 6, 12)$ & $20{,}736$ & $20{,}736$ & $144$ & $0$ \\
+$(3, 1, 2, 4, 1, 5)$ & $14{,}400$ & $14{,}400$ & $120$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Checksums, licensing, and reproduction commands}\label{app:checksums}
+
+The code and frozen data under \texttt{src/}, \texttt{data/}, and \texttt{verification/} are released under Apache-2.0 (\texttt{LICENSE}). The manuscript and expository prose under \texttt{paper/} and \texttt{README.md} are released under CC~BY~4.0 (\texttt{LICENSE-text}). Table~\ref{tab:verif-map} pins the exact byte lengths and SHA-256 digests of the locked source and data artifacts and lists the companion gate and build scripts.
+
+\begin{table}[ht]
+\centering
+\caption{Repository artifacts, byte lengths, and locked SHA-256 checksums.}
+\label{tab:verif-map}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.415\textwidth}>{\raggedleft\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+Artifact & Bytes & Role and SHA-256 \\
+\midrule
+\texttt{src/\allowbreak verify\_l5\_crossroads\_v2.py} & $99{,}381$ & Baseline verification suite\newline\texttt{22010d14222ecf9bc92aa3744d4d593a\allowbreak 042f65a1534b89dc1f10e119c8f63a50} \\
+\texttt{data/\allowbreak l5\_crossroads\_v2\_\allowbreak verification.json} & $6{,}504$ & Frozen baseline record (unchanged)\newline\texttt{ae88312467738a9552ac527e029d9091\allowbreak 5658fb9596c587b119829aa99b7b56ec} \\
+\texttt{src/\allowbreak verify\_l5\_extensions.py} & $90{,}140$ & Companion extension suite\newline\texttt{639d880f34113ba1024e166260f50d29\allowbreak 42d88001ed6050e12c70d9dc898d3826} \\
+\texttt{data/\allowbreak l5\_extensions\_\allowbreak verification.json} & $6{,}411$ & Frozen extension record\newline\texttt{6a137325a5df03f95fb8fb855e3d6912\allowbreak c0882e5b93762949d8ac091f14789933} \\
+\texttt{data/\allowbreak data\_manifest\_sha256.json} & $1{,}989$ & Checksum manifest ($4$ files, $202{,}436$~B)\newline\texttt{cf335297af250802e91f2c2ab1248cb1\allowbreak a9b98a6d103b7c1e8d6dff7cf93ccdf0} \\
+\texttt{verification/\allowbreak verify\_release26\_gate.py} & --- & Independent release gate (zero imports from \texttt{src/}) \\
+\texttt{verification/\allowbreak test\_release26\_gate.py} & --- & Cache-free pytest suite with negative checks \\
+\texttt{paper/\allowbreak verify\_paper\_numbers.py} & --- & Positional number gate with in-memory mutation suite \\
+\texttt{paper/\allowbreak number\_manifest.json} & --- & Frozen positional binding specification \\
+\texttt{paper/\allowbreak build\_paper.py} & --- & Temporary-directory double-build and gate script \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All verification, lint, and build checks execute from the repository root without leaving cache directories or auxiliary files.
+\begingroup\small
+\begin{verbatim}
+python -B -X utf8 src/verify_l5_crossroads_v2.py
+python -B -X utf8 src/verify_l5_extensions.py
+ruff check --no-cache .
+python -B -X utf8 verification/verify_release26_gate.py --require-pdf
+python -B -m pytest -p no:cacheprovider -v verification/test_release26_gate.py
+python -B -X utf8 paper/verify_paper_numbers.py --mutation-test
+python -B -X utf8 paper/build_paper.py
+python -B -X utf8 paper/build_paper.py --check-only
+\end{verbatim}
+\endgroup
+Pass \texttt{-{}-lint-script <path>} (or set \texttt{PAPER\_LINT\_SCRIPT}) to invoke the external prose linter during the build, \texttt{-{}-skip-lint} to omit the external prose linter while still running the number gate, \texttt{-{}-no-gates} for a dry-run build leaving \texttt{paper.pdf} unchanged, and \texttt{-{}-log-copy <dir>} pointing strictly outside the repository root (disallowed under \texttt{-{}-check-only}, with \texttt{os.path.samefile} checks preventing collisions with existing repository files) to retain \texttt{paper.log} and \texttt{paper.blg}. Both build and \texttt{-{}-check-only} modes validate that the temporary build base directory lies strictly outside the repository root before creating build directories. In \texttt{-{}-check-only} mode the repository remains strictly read-only and PDF byte parity is verified unconditionally (including with \texttt{-{}-skip-lint}).

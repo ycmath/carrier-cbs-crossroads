@@ -1,0 +1,139 @@
+\FloatBarrier
+\section{Crossroad B. Generic Adjunctions and Scoped Separation}\label{sec:crossroad-b}
+
+\subsection{Galois adjunctions and lower-unitriangular transport}\label{subsec:B0}
+
+Two generic order-theoretic and linear-algebraic structures occur in both Reed--Muller shift peeling~\cite{Yang2026R16} and nested-multichain Macaulay peeling~\cite{Yang2026CBS7,Yang2026CBS8}.
+
+\begin{remark}[Generic adjunctions and invertible register transport, B0]\label{rem:B0}
+The following properties hold across the two domains.
+\begin{enumerate}
+\item \emph{Residuated lowering operators.} For every $D \ge 2$ on the CBS side, $\Phid{D - 1} : \ZZ_{\ge 0} \to \ZZ_{\ge 0}$ is strictly increasing with $\Phid{D - 1}(0) = 0$, so $\Phid{D - 1}(y) \ge y$ for all $y \ge 0$. Hence $\Phid{D - 1}(y) \le x$ holds if and only if $y \le L_D(x)$, making $L_D$ the right adjoint of $\Phid{D - 1}$ ($\Phid{D - 1} \dashv L_D$). Strict monotonicity implies $L_D(x + 1) - L_D(x) \in \{0, 1\}$, because $y := L_D(x + 1) \ge L_D(x) + 2$ would give $\Phid{D - 1}(y) \ge \Phid{D - 1}(y - 1) + 1 \ge x + 2$. Therefore $P_D(x) = x - L_D(x)$ satisfies $P_D(x + 1) - P_D(x) \in \{0, 1\}$, so $P_D$ is monotone nondecreasing and $1$-Lipschitz. Since $\Phid{D - 1}(N_{D - 1}(n + 1)) = N_D(n + 1)$ and $\Phid{D - 1}(N_{D - 1}(n + 1) + 1) = N_D(n + 1) + n + 2 \ge N_D(n + 1) + 2$ for every $n \ge 0$ (verified directly at $D = 2$ and from $N_{D - 2}(n + 2) - 1 = \sum_{j = 1}^{D - 2} \binom{n + j}{j}$ for $D \ge 3$), Pascal's identity gives $P_D(N_D(n + 1)) = N_D(n)$ and $P_D(N_D(n + 1) + 1) = N_D(n) + 1$. Thus $P_D$ is surjective onto $\ZZ_{\ge 0}$ with finite fibers. Setting $J_D(y) := \max\{x \ge 0 : P_D(x) \le y\}$ gives a second Galois connection $P_D \dashv J_D$ ($P_D(x) \le y \iff x \le J_D(y)$) with $P_D \circ J_D = \id$, $P_D(N_D(n + 1)) = N_D(n)$, and $J_D(N_D(n)) = N_D(n + 1)$ for all $n \ge 0$.
+
+On the Reed--Muller side, fix $q \ge 1$ and write $\partial_i := T_{e_i} - I$ for the $i$-th coordinate derivative on $\FF_2^{\FF_2^q}$ ($1 \le i \le q$). On the inclusion lattice of $\FF_2$-linear subspaces, the maps $\mathcal{D}(W) := \sum_{i = 1}^{q} \partial_i(W)$ and $\mathcal{U}(Z) := \bigcap_{i = 1}^{q} \partial_i^{-1}(Z)$ satisfy $\mathcal{D}(W) \subseteq Z \iff W \subseteq \mathcal{U}(Z)$, forming a Galois connection $\mathcal{D} \dashv \mathcal{U}$. Setting $F_0 := \{0\}$ and $F_r := \RM(r - 1, q)$ for $1 \le r \le q + 1$, every $0 \le r \le q$ satisfies $\mathcal{D}(F_{r + 1}) = F_r$ and $\mathcal{U}(F_r) = F_{r + 1}$ (every monomial of degree at most $r - 1$ omits at least one variable $x_i$ when $r \le q$, and any function of degree at least $r + 1$ has a coordinate derivative of degree at least $r$).
+\item \emph{Lower-unitriangular register transport.} On the unsaturated lattice $\ZZ^{D + 2}$ indexed by $0, \dots, D + 1$, fix $g \in \{1, \dots, D\}$ and define the strictly lower-triangular matrix $N_g$ by $(N_g H)_i := \mathbf{1}_{i \ge g} H_{i - 1}$. By~\eqref{eq:ext-word}, $(I - N_g) \ext_g(H) = H$. Because $N_g$ is nilpotent ($N_g^{D + 3 - g} = 0$), $\ext_g = (I - N_g)^{-1} = \sum_{k = 0}^{D + 2 - g} N_g^k$ is an invertible integral lower-unitriangular automorphism with $\det(\ext_g) = 1$ and explicit inverse $H_i = H'_i$ ($0 \le i < g$), $H_i = H'_i - H'_{i - 1}$ ($g \le i \le D + 1$). Information loss in nested-multichain evolution occurs when forgetting the letter $g$, projecting onto $(H_D, H_{D + 1})$, saturating automaton counters, or rejecting a word. Likewise, each shift $T_a$ in~\cite{Yang2026R16} acts lower-unitriangularly with respect to the Reed--Muller degree filtration. (In~\cite[Section~5.1]{Yang2026CBS8}, the same operators are written as ordered products of elementary transvections.)
+\end{enumerate}
+\end{remark}
+
+Remark~\ref{rem:B0} refutes an unrestricted claim (the retired Wall~3) asserting that no order-monotone framework accommodates both peeling operators, and also clarifies that the fixed-letter map $\ext_g$ is invertible on $\ZZ^{D + 2}$. Because residuated maps between posets and lower-unitriangular automorphisms are generic structural properties that transfer neither density laws, nor hole sets, nor query complexity, nor automaton slopes between~\cite{Yang2026R16} and~\cite{Yang2026CBS7,Yang2026CBS8}, Crossroad~B pairs Remark~\ref{rem:B0} with the four-pillar scoped separation of Theorem~\ref{thm:B1} and the exact maximal common subsystem of Theorem~\ref{thm:B2}.
+
+\subsection{The four-pillar scoped separation theorem}\label{subsec:B1}
+
+\begin{theorem}[Four-pillar scoped separation, B1]\label{thm:B1}
+Compare $\mathrm{RM}\text{-}\mathrm{peel}$~\cite{Yang2026R16} (with parameters $q, m \ge 1$ and $t \ge 0$, acting on ordered library tuples in $(\FF_2^q \times \RM(t, q))^m$ under a parity incidence matrix $B \in \FF_2^{k \times m}$) against the Macaulay backward peel $P_D : \ZZ_{\ge 0} \to \ZZ_{\ge 0}$, the upper shadow $U_{D - 1}$, the nested minimum $\Fnest{D} : \ZZ_{\ge 1} \to \ZZ_{\ge 1}$, and the fixed-letter Pascal extensions $\ext_g : \ZZ^{D + 2} \to \ZZ^{D + 2}$~\cite{Yang2026CBS7,Yang2026CBS8} ($D \ge 3$, $1 \le g \le D$). The following four invariant mismatches hold, yielding the stated impossibility corollary for each specified class of structure-preserving maps, strata, or costs.
+\begin{enumerate}
+\item \emph{Pillar~B-1 (additivity and fiber sizes for all $D \ge 3$).} Once shifts are fixed, the observation map of $\mathrm{RM}\text{-}\mathrm{peel}$ is $\FF_2$-linear via $\mathcal{M}_{\mathrm{ANF}}$ on $\RM(t, q)^m$, so every nonempty fiber has the same cardinality. By contrast, for every integer $D \ge 3$, the backward peel $P_D$ on $\ZZ_{\ge 0}$ has exact initial fibers $P_D^{-1}(0) = \{0, 1\}$ and
+\begin{equation}\label{eq:pd-fibers-all}
+P_D^{-1}(1) = \{2, \dots, D + 1\}, \qquad P_D^{-1}(2) = \{D + 2\}.
+\end{equation}
+Since $D \ge 3$ implies $4 \le D + 1$, every $D \ge 3$ obeys $P_D(1) = 0$ and $P_D(2) = P_D(4) = 1$, giving $P_D(1 + 1) = 1 > 0 = 2 P_D(1)$ and $P_D(2 + 2) = 1 < 2 = 2 P_D(2)$. Thus $P_D$ fails additivity, subadditivity, and superadditivity on $(\ZZ_{\ge 0}, +)$, and attains the three distinct fiber cardinalities $2$, $D \ge 3$, and $1$. At $D = 3$,
+\begin{equation}\label{eq:p3-values}
+\bigl(P_3(1), \dots, P_3(10)\bigr) = (0, 1, 1, 1, 2, 3, 3, 4, 4, 4),
+\end{equation}
+and within $\band{3}{3} = \{5, 6, 7, 8, 9, 10\}$ (as on all of $\ZZ_{\ge 0}$),
+\begin{equation}\label{eq:p3-fibers}
+P_3^{-1}(2) = \{5\}, \qquad P_3^{-1}(3) = \{6, 7\}, \qquad P_3^{-1}(4) = \{8, 9, 10\},
+\end{equation}
+while $(U_2(1), \dots, U_2(5)) = (1, 2, 4, 5, 7)$ obeys $U_2(1 + 2) = 4 > 3 = U_2(1) + U_2(2)$. Consequently, for every $D \ge 3$, no fiber-cardinality-preserving bijection identifies $P_D$ (or its restriction to any set containing $\{0, \dots, D + 2\}$) with any linear map over a finite field, and $P_D$ is neither additive, subadditive, nor superadditive on $(\ZZ_{\ge 0}, +)$.
+\item \emph{Pillar~B-2 (exact-locus stratum density and singular fibers).} Take the strata on the Macaulay side to be the bands $\band{D}{n}$ ($n \ge 1$) with distinguished exact subsets $\exactE_D \cap \band{D}{n}$, and take the strata on the Weyl chart to be the finite library spaces $(\FF_2^q \times \RM(t, q))^m$ (for fixed recovered shifts, $\RM(t, q)^m$) with distinguished uniquely identifiable subsets. For every $D \ge 3$, $\lvert \exactE_D \cap \band{D}{n} \rvert = s_D n + b_D$ for $n \ge D$ ($2n - 1$ for all $n \ge 1$ at $D = 3$, and $1, 4, 9$ for $n = 1, 2, 3$ followed by $3n - 2$ for $n \ge 4$ at $D = 4$), while $\lvert \band{D}{n} \rvert = N_{D - 1}(n) = \binom{n + D - 2}{D - 1}$, so
+\begin{equation}\label{eq:ed-density}
+\frac{\lvert \exactE_D \cap \band{D}{n} \rvert}{\lvert \band{D}{n} \rvert} \sim s_D (D - 1)!\, n^{-(D - 2)} \longrightarrow 0 \qquad (n \to \infty),
+\end{equation}
+giving $4/n$ at $D = 3$ and $18/n^2$ at $D = 4$. On the Weyl chart of~\cite{Yang2026R16}, a full-column-rank parity matrix $B$ gives exact identifiability on all of $\RM(t, q)^m$ (density $1$). When $B$ is singular, each observation fiber is a disjoint union of free constant-phase gauge orbits of size $2^{\dim \ker B}$, though distinct fibers can have unequal orbit counts. At $q = t = m = 1$ with probe word $GG$ ($B = (0)$, $\dim \ker B = 1$), the $8$ libraries partition into two observation fibers of sizes $6$ and $2$, both divisible by $2$. Consequently, no stratum-wise bijection pairing $(\band{D}{n}, \exactE_D \cap \band{D}{n})$ with full-rank identifiable library spaces preserves the proportion of exact points as $n \to \infty$.
+\item \emph{Pillar~B-3 (six-hole linear divergence at $D = 3$).} Measure fixed-complement excess along the family $x = N_3(n) - c$ by the cost $\delta_3(N_3(n) - c)$ for fixed $c \ge 0$. Then $\delta_3(N_3(n) - c) = O_c(1)$ as $n \to \infty$ holds if and only if
+\begin{equation}\label{eq:six-holes}
+c \notin \holes_3 := \{2, 5, 8, 12, 23, 33\}.
+\end{equation}
+For every $c \in \holes_3$, the excess obeys $\delta_3(N_3(n) - c) \ge n - c$ for all $n \ge 2c + 1$ and diverges linearly in $n$. Consequently, no asymptotic-order-preserving correspondence maps the fixed-complement excess sequences $\delta_3(N_3(n) - c)$ to an everywhere-bounded (hole-free) family of costs, in contrast to full-rank $\mathrm{RM}\text{-}\mathrm{peel}$, whose exact-recovery residual vanishes identically across all libraries.
+\item \emph{Pillar~B-4 (cost non-monotonicity, boundary drops, and unipotent order).} Separating the monotone map $P_D$ from the nested-minimum cost $\Fnest{D}$, one has $\Fnest{3}(8) = 15 > 14 = \Fnest{3}(9)$ and $\Fnest{3}(18) = 36 > 34 = \Fnest{3}(19)$, the universal boundary drop $\Fnest{D}(N_D(n) - 2) - \Fnest{D}(N_D(n) - 1) \ge n - 2$ for all $D \ge 3$ and $n \ge 3$~\cite{Yang2026Macaulay,Yang2026CBS7}, and a strict drop in $\lvert \exactE_D \cap \band{D}{n} \rvert$ from $n = D - 1$ to $n = D$ for all $D \ge 9$ (Table~\ref{tab:d8-d10}). By contrast, the Reed--Muller query-dimension cost $D_{t, q} = \sum_{\ell = 0}^{t} \binom{q}{\ell}$ is nondecreasing in both arguments, strictly increasing in $q$ for all $t \ge 1$ (constant equal to $1$ at $t = 0$), and strictly increasing in $t$ for $0 \le t < q$ (constant equal to $2^q$ for $t \ge q$). Hence no strictly increasing reindexing carries $\Fnest{D}$ to a monotone cost function or removes the $n = D$ count drop for $D \ge 9$. Finally, every shift $T_a$ on $\FF_2^{\FF_2^q}$ satisfies $(T_a - I)^2 = 0$ and has multiplicative order dividing $2$, whereas every $\ext_g$ ($1 \le g \le D$) has infinite order over $\ZZ$, exact nilpotence index $D + 3 - g$ for $\ext_g - I$, and order $2^{\lceil \log_2(D + 3 - g) \rceil} \ge 4$ modulo $2$. Hence no injective group homomorphism embeds the subgroup generated by $\ext_g$ (over $\ZZ$ or modulo $2$) into the elementary abelian shift group $\{T_a : a \in \FF_2^q\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $D \ge 3$. Directly from~\eqref{eq:comp-phi}, $\Phid{D - 1}(0) = 0$ and $\Phid{D - 1}(1) = N_D(1) - U_{D - 2}(0) = 1$. Since $N_{D - 1}(2) = D$ and $N_D(2) = D + 1$, every $y \in \{2, \dots, D\}$ lies in $\band{D - 1}{2}$. Putting $r := D - y \in \{0, \dots, D - 2\}$, the unique $(D - 2)$-Macaulay expansion of $r$ is $r = \sum_{j = D - 1 - r}^{D - 2} \binom{j}{j}$, giving $U_{D - 2}(r) = \sum_{j = D - 1 - r}^{D - 2} \binom{j + 1}{j + 1} = r$ and hence $\Phid{D - 1}(y) = (D + 1) - r = y + 1$ for all $y \in \{2, \dots, D\}$. At $y = D + 1 = N_{D - 1}(2) + 1$, the endpoint identity in Remark~\ref{rem:B0}(i) (at $n = 1$) gives $\Phid{D - 1}(D + 1) = (D + 1) + 3 = D + 4$. Evaluating $L_D(x) = \max\{y \ge 0 : \Phid{D - 1}(y) \le x\}$ yields $L_D(0) = 0$, $L_D(1) = 1$, $L_D(2) = 1$, $L_D(x) = x - 1$ for $3 \le x \le D + 1$, and $L_D(D + 2) = L_D(D + 3) = D$. Subtracting gives $P_D(0) = P_D(1) = 0$, $P_D(x) = 1$ for $2 \le x \le D + 1$, $P_D(D + 2) = 2$, and $P_D(D + 3) = 3$. Since $P_D$ is nondecreasing (Remark~\ref{rem:B0}(i)), $P_D(x) \ge 3$ for all $x \ge D + 3$, proving $P_D^{-1}(0) = \{0, 1\}$ and~\eqref{eq:pd-fibers-all}. At $D = 3$, evaluating~\eqref{eq:comp-phi} gives $\Phid{2}(0) = 0$, $\Phid{2}(1) = 1$, $\Phid{2}(2) = 3$, $\Phid{2}(3) = 4$, $\Phid{2}(4) = 7$, $\Phid{2}(5) = 9$, $\Phid{2}(6) = 10$, and $\Phid{2}(7) = 14$. Hence $(L_3(1), \dots, L_3(10)) = (1, 1, 2, 3, 3, 3, 4, 4, 5, 6)$ (since $\Phid{2}(4) = 7 \le 8 < 9 = \Phid{2}(5)$ gives $L_3(8) = 4$ and $P_3(8) = 4$), yielding~\eqref{eq:p3-values}. Moreover $P_3(11) = 11 - 6 = 5$, and monotonicity of $P_3$ forces~\eqref{eq:p3-fibers} on all of $\ZZ_{\ge 0}$. The greedy $2$-Macaulay expansions $1 = \binom{2}{2}$, $2 = \binom{2}{2} + \binom{1}{1}$, $3 = \binom{3}{2}$, $4 = \binom{3}{2} + \binom{1}{1}$, and $5 = \binom{3}{2} + \binom{2}{1}$ yield $(U_2(1), \dots, U_2(5)) = (1, 2, 4, 5, 7)$. The non-additivity inequalities and impossibility statements follow directly from the distinct fiber cardinalities and $P_D(1), P_D(2), P_D(4)$.
+
+For~(ii), the affine counts for $\exactE_D$ come from~\cite[Section~3]{Yang2026CBS7} (and~\cite{Yang2026CBS8} for all $D \ge 3$), and dividing by $N_{D - 1}(n) \sim n^{D - 1}/(D - 1)!$ yields~\eqref{eq:ed-density}. For $q = t = m = 1$ with word $GG$, a library consists of $a \in \FF_2$ and $P(x) = \alpha x \oplus \gamma$ with $\alpha, \gamma \in \FF_2$ ($8$ libraries in total). Applying $U_{(a, P)}$ twice gives net shift $a \oplus a = 0$ and constant phase $P(x) \oplus P(x \oplus a) = \alpha a$, which equals $1$ on the $2$ libraries with $a = \alpha = 1$, $\gamma \in \FF_2$, and equals $0$ on the remaining $6$ libraries.
+
+For~(iii), this is~\cite[Lemma~3.7 and Theorem~3.8]{Yang2026CBS7} (with the tightened threshold $n \ge 2c + 1$ in~\cite[Proposition~5.4]{Yang2026CBS8}). To record the completeness step beyond $33$ explicitly, set $S_m := \sum_{j = 1}^{m} T_j = \binom{m + 2}{3}$. At $m = 8$, $S_8 = 120$, subset sums of $\{T_1, \dots, T_8\} = \{1, 3, 6, 10, 15, 21, 28, 36\}$ omit precisely $\holes_3$ in $[0, 33]$ and cover every integer in $[34, 86] = [34, S_8 - 34]$. Because $T_9 = 45 \le 53 = S_8 - 67$ and
+\[
+(S_{m + 1} - T_{m + 2}) - (S_m - T_{m + 1}) = 2 T_{m + 1} - T_{m + 2} = \frac{(m - 1)(m + 2)}{2} > 0 \qquad (m \ge 8),
+\]
+the inequality $T_{m + 1} \le S_m - 67$ persists for all $m \ge 8$, so induction (cf.~\cite{Brown1961}) shows $[34, S_m - 34]$ is covered for every $m \ge 8$. Combining binary words for $c \notin \holes_3$ with the oversized-prefix bound of~\cite[Theorem~3.8]{Yang2026CBS7} for $c \in \holes_3$ gives~(iii).
+
+For~(iv), the dips $\Fnest{3}(8) = 15 > 14 = \Fnest{3}(9)$ and $\Fnest{3}(18) = 36 > 34 = \Fnest{3}(19)$ (originally noted in~\cite[Remark~4.9]{Yang2026Macaulay}), the boundary dip at $N_D(n) - 2$, and the $D \ge 9$ drop in $\lvert \exactE_D \cap \band{D}{n} \rvert$ follow from~\cite[Sections~3--4]{Yang2026CBS7}. For $D_{t, q}$ (using $D_{-1, q} := 0$ from Section~\ref{subsec:domain-one}), Pascal's identity gives $D_{t, q + 1} - D_{t, q} = D_{t - 1, q}$ for all $t \ge 0$ (equal to $0$ when $t = 0$, and equal to $\sum_{j = 0}^{t - 1} \binom{q}{j} \ge \binom{q}{0} = 1 > 0$ for every $t \ge 1$) and $D_{t + 1, q} - D_{t, q} = \binom{q}{t + 1}$ (strictly positive when $0 \le t < q$, zero when $t \ge q$). For $\ext_g = (I - N_g)^{-1}$ on $\ZZ^{D + 2}$, $N_g$ maps $e_{i - 1} \mapsto e_i$ for $g \le i \le D + 1$ and vanishes on all other basis vectors, so $N_g^{D + 2 - g} e_{g - 1} = e_{D + 1} \neq 0$ while $N_g^{D + 3 - g} = 0$. Since $\ext_g - I = N_g \ext_g$ with $\ext_g$ invertible and commuting with $N_g$, $\ext_g - I$ has exact nilpotence index $D + 3 - g$. Over $\ZZ$, expanding $(I - N_g)^{-k}$ gives $(\ext_g^k)_{g, g - 1} = k$ for every $k \ge 1$, so $\ext_g$ has infinite order. Over $\FF_2$, $(I - N_g)^{2^r} = I + N_g^{2^r}$, so the multiplicative order of $I - N_g$ (and of its inverse $\ext_g$) modulo $2$ is the least power $2^r \ge D + 3 - g$. Since $1 \le g \le D$ implies $D + 3 - g \ge 3$, this order is at least $4$ (for example, $g = 1$ and $D \in \{3, 4, 5\}$ give $D + 2 \in \{5, 6, 7\}$ and mod-$2$ order $8$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact band counts $\lvert \exactE_D \cap \band{D}{n} \rvert$ across the boundary $n = D$ for $D \in \{8, 9, 10\}$~\cite{Yang2026CBS7}.}
+\label{tab:d8-d10}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Degree $D$ & $n = D - 1$ & $n = D$ & $n = D + 1$ & Affine slope $s_D$ \\
+\midrule
+$8$ & $46$ & $46$ & $52$ & $6$ \\
+$9$ & $56$ & $55$ & $61$ & $6$ \\
+$10$ & $71$ & $70$ & $77$ & $7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[All-degree fixed-complement characterization]\label{rem:allD-holes}
+For general $D \ge 3$, define the finite-sum set $\mathcal{R}_D := \{\sum_{\ell \in S} N_{D - 1}(\ell) : S \subset \NN_{>0} \text{ finite}\}$ and its complement $\holes_D := \ZZ_{\ge 0} \setminus \mathcal{R}_D$. By the same binary-word and oversized-prefix mechanism---established in full in~\cite[Theorem~5.2 and Proposition~5.4]{Yang2026CBS8}---one has $\delta_D(N_D(n) - c) = O_c(1)$ if and only if $c \in \mathcal{R}_D$, and more precisely $\delta_D(N_D(n) - c)$ is eventually affine in $n$ with slope equal to the hole run length $\min\{r \ge 0 : c + r \in \mathcal{R}_D\}$.
+\end{remark}
+
+\subsection{Maximal simultaneous-adjunction subsystem}\label{subsec:B2}
+
+Theorem~\ref{thm:B1} obstructs preservation of native invariants, leaving open how large a subsystem of the two Galois adjunctions in Remark~\ref{rem:B0}(i) can be intertwined simultaneously. Fix integers $D \ge 2$ and $q \ge 1$. On the Macaulay side, set $C := \{0, 1, \dots, N_D(q + 1)\}$ equipped with $P_D : C \to C$ and the truncated right adjoint
+\begin{equation}\label{eq:b2-trunc-J}
+J(y) := \max\{x \in C : P_D(x) \le y\} = \min\bigl(J_D(y),\, N_D(q + 1)\bigr) \qquad (y \in C),
+\end{equation}
+and define the band-height map $b : C \to \{0, 1, \dots, q + 1\}$ by $b(0) := 0$ and $b(x) := r$ whenever $x \in \band{D}{r}$ ($1 \le r \le q + 1$). On the Reed--Muller side, let $\mathcal{L}_q$ be the lattice of $\FF_2$-linear subspaces of $\FF_2^{\FF_2^q}$ equipped with $\mathcal{D}$ and $\mathcal{U}$ from Remark~\ref{rem:B0}(i), put $F_0 := \{0\}$ and $F_r := \RM(r - 1, q)$ for $1 \le r \le q + 1$, and define the degree height $h(W) := \min\{r \in \{0, \dots, q + 1\} : W \subseteq F_r\}$ for $W \in \mathcal{L}_q$.
+
+\begin{theorem}[Maximal simultaneous-adjunction subsystem, B2]\label{thm:B2}
+Fix integers $D \ge 2$ and $q \ge 1$.
+\begin{enumerate}
+\item Let $\mathcal{X} \subseteq \mathcal{L}_q$ be any nonempty collection closed under both $\mathcal{D}$ and $\mathcal{U}$, and let $f : \mathcal{X} \to C$ be any map (with no monotonicity assumed) satisfying
+\begin{equation}\label{eq:b2-intertwine-fwd}
+f \circ \mathcal{D} = P_D \circ f
+\qquad \text{and} \qquad
+f \circ \mathcal{U} = J \circ f
+\qquad \text{on } \mathcal{X}.
+\end{equation}
+Then necessarily $\mathcal{X} = \{F_0, F_1, \dots, F_{q + 1}\}$ and $f(F_r) = N_D(r)$ for every $0 \le r \le q + 1$. Conversely, this pair $(\mathcal{X}, f)$ satisfies~\eqref{eq:b2-intertwine-fwd}.
+\item In the reverse direction, the unique map $g : C \to \mathcal{L}_q$ (with no monotonicity assumed) satisfying $g \circ P_D = \mathcal{D} \circ g$ and $g \circ J = \mathcal{U} \circ g$ is $g(x) = F_{b(x)}$ for all $x \in C$. Moreover, $g \circ f = \id_{\mathcal{X}}$ and $(f \circ g)(x) = N_D(b(x))$ for every $x \in C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First verify the band-height transport identities on $C$. For every $d \ge 1$ and $m \ge 1$, we have $\Phid{d}(N_d(m)) = N_{d + 1}(m)$ and
+\begin{equation}\label{eq:b2-phi-step}
+\Phid{d}\bigl(N_d(m) + 1\bigr) = N_{d + 1}(m) + m + 1.
+\end{equation}
+At $d = 1$,~\eqref{eq:b2-phi-step} reads $\binom{m + 2}{2} = \binom{m + 1}{2} + m + 1$. For $d \ge 2$, since $N_d(m) + 1 \in \band{d}{m + 1}$ and the hockey-stick identity gives $N_{d - 1}(m + 1) - 1 = \sum_{j = 1}^{d - 1} \binom{m + j - 1}{j}$ (a valid $(d - 1)$-Macaulay expansion since $m + d - 2 > \dots > m \ge 1$), applying $U_{d - 1}$ termwise yields
+\[
+U_{d - 1}\bigl(N_{d - 1}(m + 1) - 1\bigr) = \sum_{j = 1}^{d - 1} \binom{m + j}{j + 1} = \binom{m + d}{d} - m - 1 = N_d(m + 1) - m - 1,
+\]
+and subtracting from $N_{d + 1}(m + 1)$ in~\eqref{eq:comp-phi} gives~\eqref{eq:b2-phi-step}. Applying~\eqref{eq:b2-phi-step} with $d = D - 1$ yields (together with Remark~\ref{rem:B0}(i)) $P_D(0) = 0$, $P_D(N_D(r)) = N_D(r - 1)$ and $P_D(N_D(r) + 1) = N_D(r - 1) + 1$ for every $r \ge 1$, and $J(N_D(r)) = N_D(\min(q + 1, r + 1))$ for every $0 \le r \le q + 1$. Because $P_D$ is nondecreasing, $P_D$ maps $\band{D}{1} = \{1\}$ to $0$ and maps $\band{D}{r}$ into $\band{D}{r - 1}$ for every $r \ge 2$, so $b(P_D(x)) = \max(0, b(x) - 1)$ for all $x \in C$. Likewise, $J(0) = N_D(1) = 1$, $J$ maps $\band{D}{q + 1}$ to $N_D(q + 1)$, and for $x \in \band{D}{r}$ ($1 \le r \le q$) we have $P_D(N_D(r) + 1) = N_D(r - 1) + 1 \le x \le N_D(r)$, so $N_D(r) + 1 \le J(x) \le J(N_D(r)) = N_D(r + 1)$ and $J(x) \in \band{D}{r + 1}$. Hence $b(J(x)) = \min(q + 1, b(x) + 1)$ for all $x \in C$. For every $x \ge 1$, $\Phid{D - 1}(1) = N_D(1) = 1 \le x$ forces $L_D(x) \ge 1$ and $P_D(x) = x - L_D(x) \le x - 1$, so $0$ is the unique fixed point of $P_D$ in $C$.
+
+On $\mathcal{L}_q$, writing elements in ANF, each coordinate derivative $\partial_i$ decreases the maximum degree of a nonzero nonconstant subspace by at least $1$, and choosing $x_i$ appearing in a maximum-degree monomial shows that $\mathcal{D}$ decreases that maximum degree by exactly $1$, giving $h(\mathcal{D}(W)) = \max(0, h(W) - 1)$ for all $W \in \mathcal{L}_q$. From Remark~\ref{rem:B0}(i), $\mathcal{D}(F_r) = F_{\max(0, r - 1)}$ and $\mathcal{U}(F_r) = F_{\min(q + 1, r + 1)}$ for all $0 \le r \le q + 1$.
+
+We isolate a flag characterization. Claim: if $W \in \mathcal{L}_q$ satisfies
+\begin{equation}\label{eq:b2-star}
+h\bigl(\mathcal{U}^k(W)\bigr) = \min\bigl(q + 1,\, h(W) + k\bigr) \qquad \text{for every } k \ge 0,
+\end{equation}
+then $W \in \{F_0, \dots, F_{q + 1}\}$. Suppose for contradiction that $W \notin \{F_0, \dots, F_{q + 1}\}$ and set $v := \max\{r \in \{0, \dots, q + 1\} : F_r \subseteq W\}$. Then $F_v \subsetneq W \subseteq F_{h(W)}$, so $0 \le v < h(W) \le q + 1$ and $v \le q - 1$ (since $\dim_{\FF_2}(F_{q + 1} / F_q) = \binom{q}{q} = 1$ prevents $v = q$). Put $k := q - v \ge 1$. Because $h(W) + k \ge v + 1 + q - v = q + 1$,~\eqref{eq:b2-star} gives $h(\mathcal{U}^k(W)) = q + 1$, so $\mathcal{U}^k(W)$ contains a function $u$ of ANF degree $q$, whose top-degree monomial is $x_1 \cdots x_q$ with coefficient $1$. For any subset $S \subseteq [q]$ of cardinality $v$, its complement $S^c := [q] \setminus S$ has cardinality $k$, and the commuting product $\partial_{S^c} := \prod_{i \in S^c} \partial_i$ maps $\mathcal{U}^k(W)$ into $W$ by iterating $\mathcal{D}(\mathcal{U}(Z)) \subseteq Z$ from the adjunction $\mathcal{D} \dashv \mathcal{U}$. Evaluating $\partial_{S^c}(u)$ yields $\prod_{j \in S} x_j$ plus a remainder $r_S$ obtained by applying $k$ distinct coordinate derivatives to monomials of degree at most $q - 1$, so $r_S \in F_v \subseteq W$ (with $r_S = 0$ when $v = 0$). Hence $\prod_{j \in S} x_j \in W$ for every $v$-element subset $S \subseteq [q]$. Combining with $F_v \subseteq W$ gives $F_{v + 1} \subseteq W$, contradicting the maximality of $v$. This proves the claim.
+
+For~(i), pick any $W_0 \in \mathcal{X}$. Since $h(\mathcal{D}^{q + 1}(W_0)) = 0$, closure under $\mathcal{D}$ gives $F_0 = \{0\} \in \mathcal{X}$, and closure under $\mathcal{U}$ gives $F_r = \mathcal{U}^r(F_0) \in \mathcal{X}$ for all $0 \le r \le q + 1$. Since $P_D(f(F_0)) = f(\mathcal{D}(F_0)) = f(F_0)$ and $0$ is the unique fixed point of $P_D$, we get $f(F_0) = 0$. Inducting on $r$ gives $f(F_r) = f(\mathcal{U}^r(F_0)) = J^r(0) = N_D(r)$ for $0 \le r \le q + 1$. Now take any $W \in \mathcal{X}$ and write $r := h(W)$. Then $\mathcal{D}^r(W) = F_0$ gives $P_D^r(f(W)) = 0$, so $b(f(W)) \le r$. If $r \ge 1$, then $h(\mathcal{D}^{r - 1}(W)) = 1$, and because $\dim_{\FF_2}(F_1) = 1$, the sole nonzero subspace of $F_1$ is $F_1$ itself. Hence $P_D^{r - 1}(f(W)) = f(F_1) = N_D(1) = 1 \neq 0$, giving $b(f(W)) \ge r$. Therefore $b(f(W)) = h(W)$ for every $W \in \mathcal{X}$. Applying this identity to $\mathcal{U}^k(W) \in \mathcal{X}$ yields
+\[
+\begin{aligned}
+h\bigl(\mathcal{U}^k(W)\bigr) &= b\bigl(f(\mathcal{U}^k(W))\bigr) = b\bigl(J^k(f(W))\bigr) \\
+&= \min\bigl(q + 1,\, b(f(W)) + k\bigr) = \min\bigl(q + 1,\, h(W) + k\bigr)
+\end{aligned}
+\]
+for every $k \ge 0$, so the claim forces $W \in \{F_0, \dots, F_{q + 1}\}$. Direct substitution into the endpoint formulas confirms the converse.
+
+For~(ii), let $g : C \to \mathcal{L}_q$ satisfy $g \circ P_D = \mathcal{D} \circ g$ and $g \circ J = \mathcal{U} \circ g$. From $P_D(0) = 0$ we get $g(0) = \mathcal{D}^{q + 1}(g(0)) = F_0$, and hence $g(N_D(r)) = g(J^r(0)) = \mathcal{U}^r(F_0) = F_r$ for $0 \le r \le q + 1$. For any $x \in C$ with $r := b(x)$, $P_D^r(x) = 0$ gives $\mathcal{D}^r(g(x)) = F_0$ and $h(g(x)) \le r$. When $r \ge 1$, $P_D^{r - 1}(x) \in \band{D}{1} = \{N_D(1)\}$ gives $\mathcal{D}^{r - 1}(g(x)) = F_1 \neq F_0$ and $h(g(x)) \ge r$. Thus $h(g(x)) = b(x)$ for every $x \in C$. For every $k \ge 0$, $h(\mathcal{U}^k(g(x))) = h(g(J^k(x))) = b(J^k(x)) = \min(q + 1, h(g(x)) + k)$, so the claim puts $g(x) \in \{F_0, \dots, F_{q + 1}\}$ and $h(g(x)) = b(x)$ forces $g(x) = F_{b(x)}$. Conversely, the transport formulas for $b$ and $F_r$ show that $g(x) = F_{b(x)}$ intertwines both pairs of operators, with $g(f(F_r)) = F_{b(N_D(r))} = F_r$ and $f(g(x)) = f(F_{b(x)}) = N_D(b(x))$.
+\end{proof}
